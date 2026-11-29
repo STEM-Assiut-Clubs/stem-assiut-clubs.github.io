@@ -63,7 +63,7 @@ Object.assign(T.en, {
   qzRight: "Correct", qzWrong: "Wrong", qzCorrectAns: "Correct answer", qzYour: "Your answer", qzLoadErr: "Couldn't open this quiz.", qzNoAnswer: "No answer",
   err_attempts_done: "You've used all your attempts for this quiz.", err_invalid_questions: "Each question needs text, at least 2 options and one correct answer.",
   addQuiz: "+ Quiz", fhQuiz: "Quiz", question: "Question", option: "Option", correctMark: "Correct answer", addQuestion: "+ Question", addOption: "+ Option",
-  explainLbl: "Explanation (optional)", results: "Results", noAttempts: "Nobody has taken this quiz yet.", qSection: "Quizzes",
+  explainLbl: "Explanation (optional)", opens: "Opens", noOpens: "Nobody has opened this link yet.", opensSum: "{n} opens by {p} students", results: "Results", noAttempts: "Nobody has taken this quiz yet.", qSection: "Quizzes",
   uploadFile: `Pick a file from your device (max ${MAX_MB} MB)`, uploading: "Uploading…", bigBox: `File bigger than ${MAX_MB} MB`, pasteLink: "Paste the link here", bigTitle: "Add it from Google Drive:", bigS1: "Upload the file to your Google Drive.", bigS2: "Tap Share and set it to “Anyone with the link” (Viewer).", bigS3: "Copy the link and paste it below, then save.", deleteAcct: "Delete account", confirmDelete: "Delete this account for good? The person will be signed out and their quiz results stay in the sheet.", userDeleted: "Account deleted", err_is_super: "Remove their main-admin role first, then delete the account.", langTitle: "Language", welcomeHi: "Welcome", welcomePick: "Pick a club to see its grade 10 and 11 content", allClubs: "All clubs", welcomeNote: "Grades 10 · 11", err_no_file: "Choose a file from your device first.", upPrep: "Preparing the file…", upSaving: "Saving to Drive…", uploaded: "Uploaded ✓", err_too_big: `File is too big (max ${MAX_MB} MB).`, err_invalid_file: "This file type isn't allowed.",
   reqTitle: "Shared sessions", reqEvent: "Request shared event", reqMat: "Request shared material", reqNote: "Note to the main admin (optional)", reqSend: "Send request",
   reqSent: "Request sent ✓", reqHint: "A session shared between clubs needs the main admin's approval. Pick your club plus the other clubs.",
@@ -79,7 +79,7 @@ Object.assign(T.ar, {
   qzRight: "صح", qzWrong: "غلط", qzCorrectAns: "الإجابة الصح", qzYour: "إجابتك", qzLoadErr: "مقدرناش نفتح الكويز ده.", qzNoAnswer: "من غير إجابة",
   err_attempts_done: "خلّصت كل محاولاتك في الكويز ده.", err_invalid_questions: "كل سؤال لازم يبقى له نص واختيارين على الأقل وإجابة صح واحدة.",
   addQuiz: "+ كويز", fhQuiz: "كويز", question: "سؤال", option: "اختيار", correctMark: "الإجابة الصح", addQuestion: "+ سؤال", addOption: "+ اختيار",
-  explainLbl: "شرح (اختياري)", results: "النتائج", noAttempts: "لسه محدش حل الكويز ده.", qSection: "الكويزات",
+  explainLbl: "شرح (اختياري)", opens: "الفتحات", noOpens: "لسه محدش فتح اللينك ده.", opensSum: "{n} فتحة من {p} طالب", results: "النتائج", noAttempts: "لسه محدش حل الكويز ده.", qSection: "الكويزات",
   uploadFile: `اختار ملف من جهازك (حد أقصى ${MAX_MB} ميجا)`, uploading: "جاري الرفع…", bigBox: `ملف أكبر من ${MAX_MB} ميجا`, pasteLink: "ضع اللينك هنا", bigTitle: "ضيفه من جوجل درايف:", bigS1: "ارفع الملف على جوجل درايف بتاعك.", bigS2: "دوس مشاركة (Share) واختار “أي شخص معه الرابط” (Viewer).", bigS3: "انسخ اللينك والصقه تحت وبعدين احفظ.", deleteAcct: "حذف الحساب", confirmDelete: "تحذف الحساب ده نهائي؟ صاحبه هيتسجل خروجه ونتايج الكويزات بتاعته هتفضل في الشيت.", userDeleted: "الحساب اتحذف", err_is_super: "شيل منه صلاحية المشرف العام الأول، وبعدين احذف الحساب.", langTitle: "اللغة", welcomeHi: "أهلاً", welcomePick: "اختار النادي عشان تشوف محتوى الصف العاشر والحادي عشر", allClubs: "كل النوادي", welcomeNote: "الصف 10 · 11", err_no_file: "اختار ملف من جهازك الأول.", upPrep: "بجهّز الملف…", upSaving: "بيتحفظ على درايف…", uploaded: "اترفع ✓", err_too_big: `الملف كبير (الحد الأقصى ${MAX_MB} ميجا).`, err_invalid_file: "نوع الملف ده مش مسموح.",
   reqTitle: "الجلسات المشتركة", reqEvent: "اطلب موعد مشترك", reqMat: "اطلب مادة مشتركة", reqNote: "ملاحظة للمشرف العام (اختياري)", reqSend: "ابعت الطلب",
   reqSent: "الطلب اتبعت ✓", reqHint: "الجلسة المشتركة بين النوادي لازم المشرف العام يوافق عليها. اختار ناديك مع النوادي التانية.",
@@ -169,7 +169,7 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 32";
+const VERSION = "final version 33";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#6D3FC7", tint: "#F1EBFC" }, { id: "physics", color: "#1F5FD1", tint: "#E8F0FD" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
@@ -198,7 +198,7 @@ const visibleIds = () => {
 const visClubs = () => CLUB_LIST.filter((c) => visibleIds().includes(c.id));
 const gate = () => (!CFG.API_URL ? "" : !S.user ? "login" : S.user.temp ? "password" : "");
 const seesItem = (x) => !CFG.API_URL || S.user?.role?.super || x.clubs.includes("*") || x.clubs.some((c) => visibleIds().includes(c));
-const newAdm = () => ({ pwShown: null, sec: "content", form: null, req: false, uploading: "", prog: null, big: false, reqs: [], qres: null, kind: "", editId: "", busy: false, err: "", inbox: { state: "idle", list: [] }, users: { state: "idle", list: [] }, tsec: "admins", drafts: {}, roleEdit: null });
+const newAdm = () => ({ pwShown: null, sec: "content", form: null, req: false, uploading: "", prog: null, big: false, reqs: [], qres: null, opens: null, ocnt: {}, kind: "", editId: "", busy: false, err: "", inbox: { state: "idle", list: [] }, users: { state: "idle", list: [] }, tsec: "admins", drafts: {}, roleEdit: null });
 S.adm = newAdm();
 S.pw = { old: "", new: "", err: "", busy: false };
 S.preview = false;
@@ -706,6 +706,8 @@ document.addEventListener("click", (e) => {
     setTimeout(() => { dl.textContent = old; }, 4000);
     return;
   }
+  const tr = e.target.closest("[data-rid]");
+  if (tr && tr.dataset.rid && S.user && CFG.API_URL && !isAdmin()) api("trackOpen", { token: S.user.token, id: tr.dataset.rid, title: tr.dataset.title || "", club: tr.dataset.rclub || "" }).catch(() => {});
   const b = e.target.closest("[data-view]");
   if (b) openViewer(b.dataset.view, b.dataset.title);
 });
@@ -719,8 +721,8 @@ function resTile(r) {
     else url = url.replace(FILL_USER, encodeURIComponent(S.user.username));
   }
   r = { ...r, url };
-  if (viewInfo(url)) return `<button class="card" data-view="${esc(url)}" data-title="${esc(r.title)}"><div class="ico">${icon(r.type)}</div><div class="grow"><b dir="auto">${esc(r.title)}</b><span dir="auto">${esc(r.desc)}</span></div></button>`;
-  return `<a class="card" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener"><div class="ico">${icon(r.type)}</div><div class="grow"><b dir="auto">${esc(r.title)}</b><span dir="auto">${esc(r.desc)}</span></div></a>`;
+  if (viewInfo(url)) return `<button class="card" data-view="${esc(url)}" data-title="${esc(r.title)}" data-rid="${esc(r.id || "")}" data-rclub="${esc(r.clubs?.[0] || "")}"><div class="ico">${icon(r.type)}</div><div class="grow"><b dir="auto">${esc(r.title)}</b><span dir="auto">${esc(r.desc)}</span></div></button>`;
+  return `<a class="card" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener" data-rid="${esc(r.id || "")}" data-rclub="${esc(r.clubs?.[0] || "")}" data-title="${esc(r.title)}"><div class="ico">${icon(r.type)}</div><div class="grow"><b dir="auto">${esc(r.title)}</b><span dir="auto">${esc(r.desc)}</span></div></a>`;
 }
 function evTile(e) {
   const mon = new Intl.DateTimeFormat(locale(), { month: "short" }).format(e.date);
@@ -1008,11 +1010,29 @@ async function admQuizResults(it) {
   render(true);
 }
 
+async function admOpens(id, title) {
+  const A = S.adm;
+  A.opens = { state: "loading", title, list: [], total: 0, people: 0 }; render();
+  try {
+    const r = await api("adminOpens", { token: S.user.token, id });
+    if (r.error === "auth") { signOut(); return; }
+    A.opens = r.ok ? { state: "ok", title: r.title || title, list: r.opens || [], total: r.total || 0, people: r.people || 0 } : { state: "error", title, list: [], total: 0, people: 0 };
+  } catch { A.opens = { state: "error", title, list: [], total: 0, people: 0 }; }
+  render(true);
+}
+async function loadOpenCounts() {
+  if (!CFG.API_URL || !isAdmin()) return;
+  try {
+    const r = await api("adminOpenCounts", { token: S.user.token });
+    if (r.ok) { S.adm.ocnt = r.counts || {}; if (S.tab === "admin" && !document.activeElement?.closest?.("input,textarea,select")) render(true); }
+  } catch {}
+}
 async function loadAdminInbox() {
   if (!CFG.API_URL || !isAdmin()) return;
   const A = S.adm;
   if (!A.inbox.list.length) { A.inbox.state = "loading"; if (S.tab === "admin") render(true); }
   try {
+    loadOpenCounts();
     const r = await api("adminInbox", { token: S.user.token });
     if (r.ok) { A.inbox = { state: "ok", list: r.messages || [] }; A.reqs = r.requests || []; }
     else if (r.error === "auth") { signOut(); return; }
@@ -1165,7 +1185,7 @@ function admContent() {
   const legacy = isSuper() && (S.events.some((e) => !e.id) || S.resources.some((r) => !r.id && !r.native));
   const btn = (act, kind, id, label, cls) => `<button class="mini${cls ? " " + cls : ""}" data-adm="${act}" data-kind="${kind}" data-id="${esc(id)}">${label}</button>`;
   const evRow = (e) => `<div class="card" style="flex-wrap:wrap"><div class="grow"><b dir="auto">${esc(e.title)}</b><span dir="auto">${esc([shortDate(e.date), e.time, clubsLabel(e), gradesLabel(e)].filter(Boolean).join(" · "))}</span></div><div class="row-actions">${btn("edit", "event", e.id, t("edit"))}${btn("del", "event", e.id, t("del"), "danger")}</div></div>`;
-  const resRow = (r) => `<div class="card" style="flex-wrap:wrap"><div class="grow"><b dir="auto">${esc(r.title)}</b><span dir="auto">${esc([t(TYPE_KEY[r.type] || "refs"), clubsLabel(r), gradesLabel(r), shortDate(r.date)].filter(Boolean).join(" · "))}</span></div><div class="row-actions">${btn("edit", "resource", r.id, t("edit"))}${btn("del", "resource", r.id, t("del"), "danger")}</div></div>`;
+  const resRow = (r) => `<div class="card" style="flex-wrap:wrap"><div class="grow" style="flex:1 1 150px"><b dir="auto">${esc(r.title)}</b><span dir="auto">${esc([t(TYPE_KEY[r.type] || "refs"), clubsLabel(r), gradesLabel(r), shortDate(r.date)].filter(Boolean).join(" · "))}</span></div><div class="row-actions">${btn("opens", "resource", r.id, `${t("opens")}${A.ocnt[r.id] ? " · " + A.ocnt[r.id].n : ""}`)}${btn("edit", "resource", r.id, t("edit"))}${btn("del", "resource", r.id, t("del"), "danger")}</div></div>`;
   const qzRow = (q) => `<div class="card" style="flex-wrap:wrap"><div class="grow"><b dir="auto">${esc(q.title)}</b><span dir="auto">${esc([`${q.count} ${t("questionsWord")}`, clubsLabel(q), gradesLabel(q)].filter(Boolean).join(" · "))}</span></div><div class="row-actions">${btn("qedit", "quiz", q.qid, t("edit"))}${btn("qres", "quiz", q.qid, t("results"))}${btn("del", "quiz", q.qid, t("del"), "danger")}</div></div>`;
   const shared = isSuper() ? "" : `<h2>${t("reqTitle")}</h2><p class="note" style="text-align:start;padding:0">${t("reqHint")}</p>
     <div class="grid"><button class="btn ghost" data-adm="add" data-kind="event" data-req="1" style="margin:0">${t("reqEvent")}</button><button class="btn ghost" data-adm="add" data-kind="resource" data-req="1" style="margin:0">${t("reqMat")}</button></div>
@@ -1176,6 +1196,12 @@ function admContent() {
   <h2>${t("resSection")}</h2>${res.map(resRow).join("") || `<p class="note">${t("nothingYet")}</p>`}
   <h2>${t("qSection")}</h2>${qzs.map(qzRow).join("") || `<p class="note">${t("nothingYet")}</p>`}
   ${shared}`;
+}
+function opensScreen() {
+  const R = S.adm.opens;
+  const rows = R.list.map((x) => { const d = new Date(x.when); return `<div class="card"><div class="grow"><b dir="auto">${esc(x.name)}</b><span dir="ltr">@${esc(x.username)}${x.grade ? " · G" + esc(x.grade) : ""}${!isNaN(d) ? " · " + esc(new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(d)) : ""}</span></div>${x.times > 1 ? `<span class="badge" dir="ltr">×${x.times}</span>` : ""}</div>`; }).join("");
+  const sum = R.state === "ok" ? `<p class="note" style="text-align:start;padding:0">${t("opensSum").replace("{n}", R.total).replace("{p}", R.people)}</p>` : "";
+  return `<button class="btn ghost" data-adm="opens-close" style="margin:0">${t("back")}</button><h2 dir="auto">${esc(R.title)}</h2>${sum}${R.state === "loading" ? `${skel()}` : R.state === "error" ? `<div class="warn">${t("supportErr")}</div>` : rows || `<p class="note">${t("noOpens")}</p>`}`;
 }
 function qresScreen() {
   const R = S.adm.qres;
@@ -1234,6 +1260,7 @@ function adminScreen() {
   if (!isAdmin()) return `<p class="note">${t("noAccess")}</p>`;
   const A = S.adm;
   if (A.qres) return qresScreen();
+  if (A.opens) return opensScreen();
   if (A.form) return adminForm();
   const secs = [["content", "adm_content"], ...(isSuper() ? [["requests", "adm_requests"]] : []), ["inbox", "adm_inbox"], ...(isSuper() ? [["team", "adm_team"]] : [])];
   const nm = S.adm.inbox.list.filter((m) => !m.reply).length;
@@ -1393,6 +1420,8 @@ document.addEventListener("click", (e) => {
   else if (d.adm === "qedit") admEditQuiz(d.id);
   else if (d.adm === "qres") { const it = S.quizzes.find((x) => x.qid === d.id); if (it) admQuizResults(it); }
   else if (d.adm === "qres-close") { A.qres = null; render(); }
+  else if (d.adm === "opens") { const it = S.resources.find((x) => x.id === d.id); admOpens(d.id, it?.title || ""); }
+  else if (d.adm === "opens-close") { A.opens = null; render(); loadOpenCounts(); }
   else if (d.adm === "del") admDelete(d.kind, d.id);
   else if (d.adm === "cancel") { A.form = null; A.err = ""; A.req = false; render(); }
   else if (d.adm === "reply") admReply(d.id);
@@ -1553,7 +1582,7 @@ let lastScreen = "", lastTheme = "";
 const skel = (n = 3) => `<div class="skels" aria-busy="true" aria-label="${esc(t("loadingRes"))}">${Array.from({ length: n }, () => '<div class="skel"></div>').join("")}</div>`;
 function render(keep) {
   const A = S.adm || {};
-  const key = [S.tab, S.club, S.grade, A.sec, A.tsec, A.form ? "f" : "", A.qres ? "q" : "", S.qz ? "z" : "", S.user ? "u" : "n"].join("|");
+  const key = [S.tab, S.club, S.grade, A.sec, A.tsec, A.form ? "f" : "", A.qres ? "q" : "", A.opens ? "o" : "", S.qz ? "z" : "", S.user ? "u" : "n"].join("|");
   const root = document.documentElement;
   const themeChanged = lastTheme && lastTheme !== S.theme;
   lastTheme = S.theme;
@@ -1703,7 +1732,7 @@ async function checkUpdate() {
     const v = (await r.json()).version;
     if (!v || v === VERSION) { sessionStorage.removeItem("updTry"); return; }
     // never interrupt someone who is typing, taking a quiz or editing
-    if (S.adm?.form || S.adm?.qres || S.qz?.state === "ready" || document.activeElement?.closest?.("input,textarea,select")) return;
+    if (S.adm?.form || S.adm?.qres || S.adm?.opens || S.qz?.state === "ready" || document.activeElement?.closest?.("input,textarea,select")) return;
     if (sessionStorage.getItem("updTry") === v) return; // tried once this session already, avoid reload loops
     sessionStorage.setItem("updTry", v);
     await Promise.all(["index.html", "style.css", "app.js", "config.js", "manifest.webmanifest", "sw.js"].map((u) => fetch(u, { cache: "reload" }).catch(() => {})));
