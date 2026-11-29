@@ -63,7 +63,7 @@ Object.assign(T.en, {
   qzRight: "Correct", qzWrong: "Wrong", qzCorrectAns: "Correct answer", qzYour: "Your answer", qzLoadErr: "Couldn't open this quiz.", qzNoAnswer: "No answer",
   err_attempts_done: "You've used all your attempts for this quiz.", err_invalid_questions: "Each question needs text, at least 2 options and one correct answer.",
   addQuiz: "+ Quiz", fhQuiz: "Quiz", question: "Question", option: "Option", correctMark: "Correct answer", addQuestion: "+ Question", addOption: "+ Option",
-  explainLbl: "Explanation (optional)", opens: "Opens", noOpens: "Nobody has opened this link yet.", opensSum: "{n} opens by {p} students", results: "Results", noAttempts: "Nobody has taken this quiz yet.", qaPicked: "Answered", qaRight: "Right answer", qaNone: "No answer", qaLate: "Time ran out", qaByStudent: "By student", qaByQuestion: "By question", qaTap: "Tap a student to see their answers.", qaRightCount: "{n} of {t} got it right", qSection: "Quizzes",
+  explainLbl: "Explanation (optional)", opens: "Opens", noOpens: "Nobody has opened this link yet.", opensSum: "{n} opens by {p} students", results: "Results", noAttempts: "Nobody has taken this quiz yet.", qtMcq: "Multiple choice", qtShort: "Short answer", qtLong: "Paragraph", qTypeLbl: "Question type", qPicAdd: "Add a picture", qPicRemove: "Remove picture", qPicAlt: "Question picture", qPicType: "Pictures must be PNG or JPG.", qPicBig: "The picture is too big (max 8 MB).", qTextOpt: "Question text (optional with a picture)", qtShortPrev: "Students type a short answer here", qtLongPrev: "Students write a paragraph here", qModel: "Model answer (only admins see it, optional)", qModelShort: "Model answer", qWrittenNote: "Written answers are marked by an admin from the Results screen.", qzShortPh: "Your answer", qzLongPh: "Write your answer…", qzPendingOne: "Waiting for marking", qzPendingShort: "some answers waiting for marking", qzPendingNote: "{n} written answer(s) will be marked by the admin. Your score will go up if they are right.", qaMarkRight: "Right", qaMarkWrong: "Wrong", qaToMark: "{n} to mark", qPoints: "Points", qTotal: "Total: {n} points", qPt1: "1 point", qPtN: "{n} points", qaPicked: "Answered", qaRight: "Right answer", qaNone: "No answer", qaLate: "Time ran out", qaByStudent: "By student", qaByQuestion: "By question", qaTap: "Tap a student to see their answers.", qaRightCount: "{n} of {t} got it right", qSection: "Quizzes",
   uploadFile: `Pick a file from your device (max ${MAX_MB} MB)`, uploading: "Uploading…", bigBox: `File bigger than ${MAX_MB} MB`, pasteLink: "Paste the link here", bigTitle: "Add it from Google Drive:", bigS1: "Upload the file to your Google Drive.", bigS2: "Tap Share and set it to “Anyone with the link” (Viewer).", bigS3: "Copy the link and paste it below, then save.", deleteAcct: "Delete account", confirmDelete: "Delete this account for good? The person will be signed out and their quiz results stay in the sheet.", userDeleted: "Account deleted", err_is_super: "Remove their main-admin role first, then delete the account.", langTitle: "Language", welcomeHi: "Welcome", welcomePick: "Pick a club to see its grade 10 and 11 content", allClubs: "All clubs", welcomeNote: "Grades 10 · 11", err_no_file: "Choose a file from your device first.", upPrep: "Preparing the file…", upSaving: "Saving to Drive…", uploaded: "Uploaded ✓", err_too_big: `File is too big (max ${MAX_MB} MB).`, err_invalid_file: "This file type isn't allowed.",
   reqTitle: "Shared sessions", reqEvent: "Request shared event", reqMat: "Request shared material", reqNote: "Note to the main admin (optional)", reqSend: "Send request",
   reqSent: "Request sent ✓", reqHint: "A session shared between clubs needs the main admin's approval. Pick your club plus the other clubs.",
@@ -79,7 +79,7 @@ Object.assign(T.ar, {
   qzRight: "صح", qzWrong: "غلط", qzCorrectAns: "الإجابة الصح", qzYour: "إجابتك", qzLoadErr: "مقدرناش نفتح الكويز ده.", qzNoAnswer: "من غير إجابة",
   err_attempts_done: "خلّصت كل محاولاتك في الكويز ده.", err_invalid_questions: "كل سؤال لازم يبقى له نص واختيارين على الأقل وإجابة صح واحدة.",
   addQuiz: "+ كويز", fhQuiz: "كويز", question: "سؤال", option: "اختيار", correctMark: "الإجابة الصح", addQuestion: "+ سؤال", addOption: "+ اختيار",
-  explainLbl: "شرح (اختياري)", opens: "الفتحات", noOpens: "لسه محدش فتح اللينك ده.", opensSum: "{n} فتحة من {p} طالب", results: "النتائج", noAttempts: "لسه محدش حل الكويز ده.", qaPicked: "إجابته", qaRight: "الإجابة الصح", qaNone: "مجاوبش", qaLate: "الوقت خلص", qaByStudent: "حسب الطالب", qaByQuestion: "حسب السؤال", qaTap: "دوس على أي طالب عشان تشوف إجاباته.", qaRightCount: "{n} من {t} جاوبوا صح", qSection: "الكويزات",
+  explainLbl: "شرح (اختياري)", opens: "الفتحات", noOpens: "لسه محدش فتح اللينك ده.", opensSum: "{n} فتحة من {p} طالب", results: "النتائج", noAttempts: "لسه محدش حل الكويز ده.", qtMcq: "اختيار من متعدد", qtShort: "إجابة قصيرة", qtLong: "فقرة", qTypeLbl: "نوع السؤال", qPicAdd: "ضيف صورة", qPicRemove: "شيل الصورة", qPicAlt: "صورة السؤال", qPicType: "الصورة لازم تكون PNG أو JPG.", qPicBig: "الصورة كبيرة أوي (أقصى حاجة 8 ميجا).", qTextOpt: "نص السؤال (اختياري لو فيه صورة)", qtShortPrev: "الطالب يكتب إجابة قصيرة هنا", qtLongPrev: "الطالب يكتب فقرة هنا", qModel: "الإجابة النموذجية (الأدمن بس يشوفها، اختياري)", qModelShort: "الإجابة النموذجية", qWrittenNote: "الإجابات المكتوبة الأدمن بيصححها من شاشة النتائج.", qzShortPh: "إجابتك", qzLongPh: "اكتب إجابتك…", qzPendingOne: "مستني التصحيح", qzPendingShort: "فيه إجابات مستنية التصحيح", qzPendingNote: "{n} إجابة مكتوبة الأدمن هيصححها. درجتك هتزيد لو صح.", qaMarkRight: "صح", qaMarkWrong: "غلط", qaToMark: "{n} للتصحيح", qPoints: "الدرجات", qTotal: "المجموع: {n} درجة", qPt1: "درجة واحدة", qPtN: "{n} درجات", qaPicked: "إجابته", qaRight: "الإجابة الصح", qaNone: "مجاوبش", qaLate: "الوقت خلص", qaByStudent: "حسب الطالب", qaByQuestion: "حسب السؤال", qaTap: "دوس على أي طالب عشان تشوف إجاباته.", qaRightCount: "{n} من {t} جاوبوا صح", qSection: "الكويزات",
   uploadFile: `اختار ملف من جهازك (حد أقصى ${MAX_MB} ميجا)`, uploading: "جاري الرفع…", bigBox: `ملف أكبر من ${MAX_MB} ميجا`, pasteLink: "ضع اللينك هنا", bigTitle: "ضيفه من جوجل درايف:", bigS1: "ارفع الملف على جوجل درايف بتاعك.", bigS2: "دوس مشاركة (Share) واختار “أي شخص معه الرابط” (Viewer).", bigS3: "انسخ اللينك والصقه تحت وبعدين احفظ.", deleteAcct: "حذف الحساب", confirmDelete: "تحذف الحساب ده نهائي؟ صاحبه هيتسجل خروجه ونتايج الكويزات بتاعته هتفضل في الشيت.", userDeleted: "الحساب اتحذف", err_is_super: "شيل منه صلاحية المشرف العام الأول، وبعدين احذف الحساب.", langTitle: "اللغة", welcomeHi: "أهلاً", welcomePick: "اختار النادي عشان تشوف محتوى الصف العاشر والحادي عشر", allClubs: "كل النوادي", welcomeNote: "الصف 10 · 11", err_no_file: "اختار ملف من جهازك الأول.", upPrep: "بجهّز الملف…", upSaving: "بيتحفظ على درايف…", uploaded: "اترفع ✓", err_too_big: `الملف كبير (الحد الأقصى ${MAX_MB} ميجا).`, err_invalid_file: "نوع الملف ده مش مسموح.",
   reqTitle: "الجلسات المشتركة", reqEvent: "اطلب موعد مشترك", reqMat: "اطلب مادة مشتركة", reqNote: "ملاحظة للمشرف العام (اختياري)", reqSend: "ابعت الطلب",
   reqSent: "الطلب اتبعت ✓", reqHint: "الجلسة المشتركة بين النوادي لازم المشرف العام يوافق عليها. اختار ناديك مع النوادي التانية.",
@@ -169,7 +169,7 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 35";
+const VERSION = "final version 37";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#6D3FC7", tint: "#F1EBFC" }, { id: "physics", color: "#1F5FD1", tint: "#E8F0FD" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
@@ -417,7 +417,7 @@ function resultTile(x) {
   const pct = m && +m[2] ? Math.round((+m[1] / +m[2]) * 100) : null;
   const d = new Date(x.when);
   const when = x.when && !isNaN(d) ? new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short" }).format(d) : "";
-  return `<div class="card"><div class="ico">${pct === null ? icon("quiz") : `<b class="pct">${pct}%</b>`}</div><div class="grow"><b dir="auto">${esc(x.quiz)}</b><span dir="auto">${esc(x.score)}${when ? " · " + when : ""}</span></div></div>`;
+  return `<div class="card"><div class="ico">${pct === null ? icon("quiz") : `<b class="pct">${pct}%</b>`}</div><div class="grow"><b dir="auto">${esc(x.quiz)}</b><span dir="auto">${esc(x.score)}${x.pending ? " · " + t("qzPendingShort") : ""}${when ? " · " + when : ""}</span></div></div>`;
 }
 function resultsBlock() {
   if (!CFG.API_URL) return "";
@@ -838,7 +838,12 @@ const admErr = (r) => T[S.lang]["err_" + r.error] || t("err_generic");
 const pendingReqs = () => S.adm.reqs.filter((r) => r.status === "pending").length;
 const unansweredAdm = () => S.adm.inbox.list.filter((m) => !m.reply).length + (isSuper() ? pendingReqs() : 0);
 const shortDate = (d) => (d && !isNaN(d) ? new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short", year: "numeric" }).format(d) : "");
-const newQ = () => ({ q: "", options: ["", "", "", ""], correct: 0, explain: "" });
+const newQ = (type) => ({ type: type || "mcq", points: 1, q: "", img: "", model: "", options: ["", "", "", ""], correct: 0, explain: "" });
+// pictures in questions are Google Drive files; this address shows them as an image
+const qImg = (id, w) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w || 1200}`;
+const qPts = (q) => { const n = parseInt(q?.points, 10); return n >= 1 && n <= 100 ? n : 1; };
+const qType = (q) => (q.type === "short" || q.type === "long" ? q.type : "mcq");
+const qImgHtml = (q) => q.img ? `<img class="q-img" src="${esc(qImg(q.img))}" alt="${esc(t("qPicAlt"))}" loading="lazy">` : "";
 const toggle = (arr, v, on) => (on ? [...new Set([...arr, v])] : arr.filter((x) => x !== v));
 
 async function refreshMe() {
@@ -923,12 +928,12 @@ async function admSaveQuiz() {
     } catch { A.err = t("err_generic"); }
     A.busy = false; render(true); return;
   }
-  const okQ = f.questions.length && f.questions.every((q) => q.q.trim() && q.options.filter((o) => o.trim()).length >= 2 && q.options[q.correct]?.trim());
+  const okQ = f.questions.length && !f.questions.some((q) => q._up) && f.questions.every((q) => (q.q.trim() || q.img) && (qType(q) !== "mcq" || (q.options.filter((o) => o.trim()).length >= 2 && q.options[q.correct]?.trim())));
   if (!f.title.trim()) { A.err = t("err_invalid_title"); render(true); return; }
   if (!okQ) { A.err = t("err_invalid_questions"); render(true); return; }
   A.busy = true; render(true);
   try {
-    const r = await api("adminQuizSave", { token: S.user.token, id: A.editId || undefined, item: { club: f.clubs.join("+"), title: f.title, lo: f.lo, grade: gradeStr(f), attempts: +f.attempts || 0, minutes: +f.minutes || 0, questions: f.questions } });
+    const r = await api("adminQuizSave", { token: S.user.token, id: A.editId || undefined, item: { club: f.clubs.join("+"), title: f.title, lo: f.lo, grade: gradeStr(f), attempts: +f.attempts || 0, minutes: +f.minutes || 0, questions: f.questions.map(({ _up, ...q }) => ({ ...q, points: qPts(q) })) } });
     if (r.ok) { A.form = null; A.busy = false; toast(t("saved"), 2000); render(); loadAll(); return; }
     if (r.error === "auth") { signOut(); return; }
     if (r.error === "forbidden") refreshMe();
@@ -991,6 +996,24 @@ async function admUpload(file) {
   } catch { A.prog = null; A.err = t("err_generic"); }
   A.uploading = ""; render(true); paintProg();
 }
+// a picture for one question: uploaded to Drive like other files, then shown from there
+async function qImgUpload(i, file) {
+  const A = S.adm, q = A.form?.questions?.[i];
+  if (!q || !file) return;
+  const ext = (file.name.split(".").pop() || "").toLowerCase();
+  if (!["png", "jpg", "jpeg"].includes(ext)) { A.err = t("qPicType"); render(true); return; }
+  if (file.size > 8 * 1024 * 1024) { A.err = t("qPicBig"); render(true); return; }
+  A.err = ""; q._up = true; render(true);
+  try {
+    const data = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(",")[1] || ""); fr.onerror = () => rej(new Error("read")); fr.readAsDataURL(file); });
+    const r = await api("adminUpload", { token: S.user.token, name: file.name, data, club: upClub() });
+    const id = r.ok && /\/d\/([\w-]+)/.exec(r.url || "")?.[1];
+    if (id) q.img = id;
+    else if (r.error === "auth") { signOut(); return; }
+    else A.err = admErr(r) + (r.detail ? " (" + r.detail + ")" : "");
+  } catch { A.err = t("err_generic"); }
+  q._up = false; render(true);
+}
 async function admDecide(id, ok) {
   try {
     const r = await api("adminDecide", { token: S.user.token, id, approve: ok });
@@ -999,12 +1022,27 @@ async function admDecide(id, ok) {
     toast(admErr(r), 3000);
   } catch { toast(t("err_generic"), 3000); }
 }
+// an admin marks one written answer right (1) or wrong (0); pressing the same choice again clears it
+async function qMark(i, k, v) {
+  const R = S.adm.qres, x = R?.list[i];
+  if (!x || !x.rid) { toast(t("err_generic"), 2500); return; }
+  const before = { ...(x.marks || {}) }, val = x.marks?.[k] === v ? null : v;
+  x.marks = { ...(x.marks || {}) }; if (val === null) delete x.marks[k]; else x.marks[k] = val;
+  render(true);
+  try {
+    const r = await api("adminQuizMark", { token: S.user.token, id: R.qid, rid: x.rid, marks: { [k]: val } });
+    if (r.ok) { x.score = r.score; x.marks = r.marks || x.marks; x.pending = r.pending; render(true); return; }
+    if (r.error === "auth") { signOut(); return; }
+    x.marks = before; toast(admErr(r), 3000);
+  } catch { x.marks = before; toast(t("err_generic"), 3000); }
+  render(true);
+}
 async function admQuizResults(it) {
   const A = S.adm;
   A.qres = { state: "loading", title: it.title, list: [] }; render();
   try {
     const r = await api("adminQuizResults", { token: S.user.token, id: it.qid });
-    A.qres = r.ok ? { state: "ok", title: r.title, list: r.results || [], questions: r.questions || [], open: -1, view: "people" } : { state: "error", title: it.title, list: [] };
+    A.qres = r.ok ? { state: "ok", qid: it.qid, title: r.title, list: r.results || [], questions: r.questions || [], open: -1, view: "people" } : { state: "error", title: it.title, list: [] };
     if (r.error === "auth") { signOut(); return; }
   } catch { A.qres = { state: "error", title: it.title, list: [] }; }
   render(true);
@@ -1129,12 +1167,27 @@ function adminForm() {
 function quizForm() {
   const A = S.adm, f = A.form;
   const boxes = clubBoxes(f, clubPool(), isSuper());
-  const qs = f.questions.map((q, i) => `<div class="lo" style="padding:14px;display:flex;flex-direction:column;gap:8px">
-    <div style="display:flex;justify-content:space-between;align-items:center"><b>${t("question")} ${i + 1}</b>${f.questions.length > 1 ? `<button type="button" class="mini danger" data-adm="q-del" data-qi="${i}">${t("del")}</button>` : ""}</div>
-    <textarea class="ta" data-aq="q" data-qi="${i}" rows="2" maxlength="300" dir="auto" placeholder="${esc(t("question"))}">${esc(q.q)}</textarea>
-    ${q.options.map((o, j) => `<div class="qrow"><input type="radio" name="qc-${i}" data-aq="correct" data-qi="${i}" value="${j}"${q.correct === j ? " checked" : ""} aria-label="${esc(t("correctMark"))}"><input class="qo" data-aq="opt" data-qi="${i}" data-oj="${j}" value="${esc(o)}" maxlength="150" dir="auto" placeholder="${esc(t("option"))} ${j + 1}">${q.options.length > 2 ? `<button type="button" class="mini" data-adm="opt-del" data-qi="${i}" data-oj="${j}" aria-label="${esc(t("del"))}">×</button>` : ""}</div>`).join("")}
+  const qs = f.questions.map((q, i) => {
+    const ty = qType(q);
+    const types = [["mcq", t("qtMcq")], ["short", t("qtShort")], ["long", t("qtLong")]].map(([v, l]) => `<option value="${v}"${ty === v ? " selected" : ""}>${l}</option>`).join("");
+    const pic = q.img
+      ? `<div class="q-pic">${qImgHtml(q)}<button type="button" class="mini danger" data-adm="q-img-del" data-qi="${i}">${t("qPicRemove")}</button></div>`
+      : `<label class="btn ghost q-pick" style="margin:0">${q._up ? t("upSaving") : "🖼️ " + t("qPicAdd")}<input type="file" accept="image/png,image/jpeg" data-aq-img="${i}" hidden${q._up ? " disabled" : ""}></label>`;
+    const body = ty === "mcq"
+      ? `${q.options.map((o, j) => `<div class="qrow"><input type="radio" name="qc-${i}" data-aq="correct" data-qi="${i}" value="${j}"${q.correct === j ? " checked" : ""} aria-label="${esc(t("correctMark"))}"><input class="qo" data-aq="opt" data-qi="${i}" data-oj="${j}" value="${esc(o)}" maxlength="150" dir="auto" placeholder="${esc(t("option"))} ${j + 1}">${q.options.length > 2 ? `<button type="button" class="mini" data-adm="opt-del" data-qi="${i}" data-oj="${j}" aria-label="${esc(t("del"))}">×</button>` : ""}</div>`).join("")}
     ${q.options.length < 6 ? `<button type="button" class="mini" data-adm="opt-add" data-qi="${i}">${t("addOption")}</button>` : ""}
-    <input data-aq="explain" data-qi="${i}" value="${esc(q.explain)}" maxlength="300" dir="auto" placeholder="${esc(t("explainLbl"))}"></div>`).join("");
+    <input data-aq="explain" data-qi="${i}" value="${esc(q.explain || "")}" maxlength="300" dir="auto" placeholder="${esc(t("explainLbl"))}">`
+      : `<div class="q-prev">${ty === "long" ? `<div class="q-prev-box tall">${t("qtLongPrev")}</div>` : `<div class="q-prev-box">${t("qtShortPrev")}</div>`}</div>
+    <input data-aq="model" data-qi="${i}" value="${esc(q.model || "")}" maxlength="500" dir="auto" placeholder="${esc(t("qModel"))}">
+    <p class="note" style="text-align:start;padding:0;margin:0">${t("qWrittenNote")}</p>`;
+    return `<div class="lo" style="padding:14px;display:flex;flex-direction:column;gap:8px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${t("question")} ${i + 1}</b>${f.questions.length > 1 ? `<button type="button" class="mini danger" data-adm="q-del" data-qi="${i}">${t("del")}</button>` : ""}</div>
+    <div class="q-meta"><div><label class="q-lbl" for="qt-${i}">${t("qTypeLbl")}</label><select id="qt-${i}" data-aq-type="${i}">${types}</select></div>
+    <div class="q-pts"><label class="q-lbl" for="qp-${i}">${t("qPoints")}</label><input id="qp-${i}" type="number" inputmode="numeric" min="1" max="100" step="1" data-aq="points" data-qi="${i}" value="${qPts(q)}"></div></div>
+    <textarea class="ta" data-aq="q" data-qi="${i}" rows="2" maxlength="300" dir="auto" placeholder="${esc(t(q.img ? "qTextOpt" : "question"))}">${esc(q.q)}</textarea>
+    ${pic}
+    ${body}</div>`;
+  }).join("");
   const link = f.mode === "link";
   const modeSeg = A.editId ? "" : `<div class="seg" role="group" aria-label="${esc(t("fhQuiz"))}">${[["questions", "qzModeQ"], ["link", "qzModeLink"]].map(([m, k]) => `<button type="button" data-adm="qmode" data-v="${m}" class="${f.mode === m ? "on" : ""}" aria-pressed="${f.mode === m}">${t(k)}</button>`).join("")}</div>`;
   const mins = [0, 5, 10, 15, 20, 30, 45, 60, 90, 120]; if (!mins.includes(+f.minutes)) mins.push(+f.minutes);
@@ -1155,6 +1208,7 @@ function quizForm() {
     ${minSel}
     <label for="af-attempts">${t("attemptsLbl")}</label><select id="af-attempts" data-af="attempts">${[["0", t("attemptsUnl")], ["1", "1"], ["2", "2"], ["3", "3"]].map(([v, l]) => `<option value="${v}"${String(f.attempts) === v ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>
     ${qs}
+    <p class="note" style="text-align:start;padding:0" id="q-total">${t("qTotal").replace("{n}", f.questions.reduce((a, q) => a + qPts(q), 0))}</p>
     ${f.questions.length < 40 ? `<button type="button" class="btn ghost" data-adm="q-add" style="margin-top:0">${t("addQuestion")}</button>` : ""}
     ${A.err ? `<div class="warn" role="alert">${esc(A.err)}</div>` : ""}
     <button class="btn" type="submit"${A.busy ? " disabled" : ""}>${A.busy ? t("saving") : t("save")}</button>
@@ -1207,7 +1261,15 @@ function qresScreen() {
   const R = S.adm.qres, Q = R.questions || [];
   const when = (w) => { const d = new Date(w); return isNaN(d) ? "" : new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(d); };
   const letter = (k) => String.fromCharCode(65 + k);
-  const answersOf = (x) => Q.map((q, k) => {
+  const answersOf = (x, i) => Q.map((q, k) => {
+    if (qType(q) !== "mcq") {
+      const txt = Array.isArray(x.answers) ? String(x.answers[k] ?? "") : "", m = x.marks?.[k];
+      const cls = m === 1 ? "ok" : m === 0 ? "no" : "wait";
+      return `<div class="qa ${cls}"><b dir="auto">${k + 1}. ${esc(q.q)} <small class="q-ptag">${t(qPts(q) === 1 ? "qPt1" : "qPtN").replace("{n}", qPts(q))}</small></b>${q.img ? `<img class="q-img sm" src="${esc(qImg(q.img, 600))}" alt="">` : ""}
+      <span dir="auto" class="qa-text">${txt.trim() ? esc(txt) : `<i>${t("qaNone")}</i>`}</span>
+      ${q.model ? `<span dir="auto" class="qa-model">${t("qModelShort")}: ${esc(q.model)}</span>` : ""}
+      ${txt.trim() ? `<div class="qa-mark"><button class="mini${m === 1 ? " on-ok" : ""}" data-adm="qmark" data-i="${i}" data-k="${k}" data-v="1">✓ ${t("qaMarkRight")}</button><button class="mini${m === 0 ? " on-no" : ""}" data-adm="qmark" data-i="${i}" data-k="${k}" data-v="0">✗ ${t("qaMarkWrong")}</button></div>` : ""}</div>`;
+    }
     const p = Array.isArray(x.answers) ? Number(x.answers[k]) : NaN;
     const none = isNaN(p) || p < 0, ok = !none && p === q.correct;
     return `<div class="qa ${ok ? "ok" : "no"}"><b dir="auto">${k + 1}. ${esc(q.q)}</b>
@@ -1216,13 +1278,19 @@ function qresScreen() {
   }).join("");
   const people = R.list.map((x, i) => {
     const open = R.open === i, has = Array.isArray(x.answers) && Q.length;
-    const head = `<div class="grow"><b dir="auto">${esc(x.name)}</b><span dir="ltr">@${esc(x.username)}${when(x.when) ? " · " + esc(when(x.when)) : ""}</span></div>${x.cancelled ? `<span class="badge no">${t("qzCancelled")}</span>` : x.timedOut ? `<span class="badge no">${t("qaLate")}</span>` : ""}<span class="badge" dir="ltr">${esc(x.score)}</span>`;
+    const head = `<div class="grow"><b dir="auto">${esc(x.name)}</b><span dir="ltr">@${esc(x.username)}${when(x.when) ? " · " + esc(when(x.when)) : ""}</span></div>${x.cancelled ? `<span class="badge no">${t("qzCancelled")}</span>` : x.timedOut ? `<span class="badge no">${t("qaLate")}</span>` : ""}${x.pending ? `<span class="badge wait">${t("qaToMark").replace("{n}", x.pending)}</span>` : ""}<span class="badge" dir="ltr">${esc(x.score)}</span>`;
     if (!has) return `<div class="card">${head}</div>`;
-    return `<div class="qres-item"><button class="card" data-adm="qres-pick" data-i="${i}" aria-expanded="${open}">${head}<span class="chev" aria-hidden="true">${open ? "▴" : "▾"}</span></button>${open ? `<div class="qa-list">${answersOf(x)}</div>` : ""}</div>`;
+    return `<div class="qres-item"><button class="card" data-adm="qres-pick" data-i="${i}" aria-expanded="${open}">${head}<span class="chev" aria-hidden="true">${open ? "▴" : "▾"}</span></button>${open ? `<div class="qa-list">${answersOf(x, i)}</div>` : ""}</div>`;
   }).join("");
   // per question: how many students picked each option
   const done = R.list.filter((x) => Array.isArray(x.answers));
   const perQ = Q.map((q, k) => {
+    if (qType(q) !== "mcq") {
+      const right = done.filter((x) => x.marks?.[k] === 1).length, wrong = done.filter((x) => x.marks?.[k] === 0).length;
+      const wait = done.filter((x) => x.marks?.[k] === undefined && String(x.answers[k] ?? "").trim()).length;
+      return `<div class="lo" style="padding:14px;display:flex;flex-direction:column;gap:6px"><b dir="auto">${k + 1}. ${esc(q.q)}</b><span style="font-size:12px;color:var(--muted)">${t(qType(q) === "long" ? "qtLong" : "qtShort")}</span>
+        <div class="qa-bar ok"><span>✓ ${t("qaMarkRight")}</span><b>${right}</b></div><div class="qa-bar"><span>✗ ${t("qaMarkWrong")}</span><b>${wrong}</b></div>${wait ? `<div class="qa-bar"><span>${t("qzPendingOne")}</span><b>${wait}</b></div>` : ""}</div>`;
+    }
     const cnt = q.options.map(() => 0); let none = 0;
     done.forEach((x) => { const p = Number(x.answers[k]); if (isNaN(p) || p < 0 || p >= cnt.length) none++; else cnt[p]++; });
     const right = cnt[q.correct] || 0;
@@ -1306,7 +1374,7 @@ async function openQuiz(id) {
     const r = await api("quizGet", { token: S.user.token, id });
     if (S.qz !== Q) return;
     if (r.ok) {
-      Object.assign(Q, { title: r.quiz.title, questions: r.quiz.questions, attempts: r.quiz.attempts, used: r.quiz.used, minutes: +r.quiz.minutes || 0, answers: r.quiz.questions.map(() => -1) });
+      Object.assign(Q, { title: r.quiz.title, questions: r.quiz.questions, attempts: r.quiz.attempts, used: r.quiz.used, minutes: +r.quiz.minutes || 0, answers: r.quiz.questions.map((q) => (qType(q) === "mcq" ? -1 : "")) });
       if (Q.attempts && Q.used >= Q.attempts) { Q.state = "error"; Q.err = t("err_attempts_done"); } else { Q.state = "ready"; Q.endAt = Q.minutes ? Date.now() + Q.minutes * 60000 : 0; qzMark(Q); }
     } else if (r.error === "auth") { signOut(); return; }
     else { Q.state = "error"; Q.err = t("qzLoadErr"); }
@@ -1314,9 +1382,10 @@ async function openQuiz(id) {
   render();
 }
 const fmtClock = (ms) => { const sec = Math.ceil(ms / 1000), m = Math.floor(sec / 60), r = sec % 60; return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0"); };
+const qzAllAnswered = (Q) => Q.answers.every((a) => (typeof a === "string" ? a.trim() !== "" : a >= 0));
 async function submitQuiz(timedOut) {
   const Q = S.qz;
-  if (!Q || Q.state !== "ready" || isAdmin() || (!timedOut && Q.answers.some((a) => a < 0))) return;
+  if (!Q || Q.state !== "ready" || isAdmin() || (!timedOut && !qzAllAnswered(Q))) return;
   Q.state = "submitting"; render(true);
   try {
     const r = await api("quizSubmit", { token: S.user.token, id: Q.id, answers: Q.answers, timedOut: !!timedOut });
@@ -1333,13 +1402,17 @@ function quizResult() {
   const nf = new Intl.NumberFormat(locale());
   const items = Q.questions.map((q, i) => {
     const d = R.details[i] || {}, mine = Q.answers[i];
+    if (d.written) return `<div class="lo" style="padding:14px;display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;gap:8px;justify-content:space-between;align-items:flex-start"><b dir="auto" style="font-size:14px">${nf.format(i + 1)}. ${esc(q.q)}</b><span class="badge">${d.pending ? t("qzPendingOne") : t("qzNoAnswer")}</span></div>${qImgHtml(q)}
+      <span dir="auto" style="font-size:13px;color:var(--muted);white-space:pre-wrap">${t("qzYour")}: ${esc(mine || t("qzNoAnswer"))}</span></div>`;
     return `<div class="lo" style="padding:14px;display:flex;flex-direction:column;gap:6px">
-      <div style="display:flex;gap:8px;justify-content:space-between;align-items:flex-start"><b dir="auto" style="font-size:14px">${nf.format(i + 1)}. ${esc(q.q)}</b><span class="badge ${d.ok ? "ok" : "no"}">${d.ok ? t("qzRight") : t("qzWrong")}</span></div>
+      <div style="display:flex;gap:8px;justify-content:space-between;align-items:flex-start"><b dir="auto" style="font-size:14px">${nf.format(i + 1)}. ${esc(q.q)}</b><span class="badge ${d.ok ? "ok" : "no"}">${d.ok ? t("qzRight") : t("qzWrong")}</span></div>${qImgHtml(q)}
       <span dir="auto" style="font-size:13px;color:var(--muted)">${t("qzYour")}: ${esc(q.options[mine] ?? t("qzNoAnswer"))}</span>
       ${d.ok ? "" : `<span dir="auto" style="font-size:13px"><b>${t("qzCorrectAns")}:</b> ${esc(q.options[d.right] ?? "")}</span>`}
       ${d.explain ? `<span dir="auto" style="font-size:13px;color:var(--muted)">${esc(d.explain)}</span>` : ""}</div>`;
   }).join("");
   return `<div class="hero"><small>${t("qzScore")}</small><b dir="ltr">${nf.format(R.correct)} / ${nf.format(R.total)} (${nf.format(pct)}%)</b><span dir="auto">${esc(Q.title)}</span></div>
+    ${R.pending ? `<div class="warn" role="note">${t("qzPendingNote").replace("{n}", nf.format(R.pending))}</div>` : ""}
     ${items}
     ${canRetry ? `<button class="btn" data-qz="${esc(Q.id)}">${t("qzRetake")}</button>` : ""}
     <button class="btn ghost" data-go="quizzes" style="margin-top:0">${t("qzBack")}</button>`;
@@ -1354,11 +1427,19 @@ function quizScreen() {
   if (Q.state === "cancelled") return quizCancelled();
   const nf = new Intl.NumberFormat(locale());
   const left = Q.attempts ? `${t("attemptsLeft")}: ${nf.format(Q.attempts - Q.used)}` : "";
-  const items = Q.questions.map((q, i) => `<div class="lo" style="padding:14px;display:flex;flex-direction:column;gap:8px"><b dir="auto" style="font-size:15px">${nf.format(i + 1)}. ${esc(q.q)}</b>
-    ${q.options.map((o, j) => `<label class="opt"><input type="radio" name="qz${i}" data-qza="${i}" value="${j}"${Q.answers[i] === j ? " checked" : ""}><span dir="auto">${esc(o)}</span></label>`).join("")}</div>`).join("");
-  const ready = Q.answers.every((a) => a >= 0);
+  const items = Q.questions.map((q, i) => {
+    const ty = qType(q);
+    const ans = ty === "mcq"
+      ? q.options.map((o, j) => `<label class="opt"><input type="radio" name="qz${i}" data-qza="${i}" value="${j}"${Q.answers[i] === j ? " checked" : ""}><span dir="auto">${esc(o)}</span></label>`).join("")
+      : ty === "long"
+        ? `<textarea class="ta qz-text" data-qzt="${i}" rows="6" maxlength="2000" dir="auto" placeholder="${esc(t("qzLongPh"))}">${esc(Q.answers[i])}</textarea>`
+        : `<input class="qz-text" data-qzt="${i}" maxlength="300" dir="auto" placeholder="${esc(t("qzShortPh"))}" value="${esc(Q.answers[i])}">`;
+    return `<div class="lo" style="padding:14px;display:flex;flex-direction:column;gap:8px"><div class="q-head">${q.q ? `<b dir="auto" style="font-size:15px">${nf.format(i + 1)}. ${esc(q.q)}</b>` : `<b style="font-size:15px">${nf.format(i + 1)}.</b>`}<span class="q-ptag">${t(qPts(q) === 1 ? "qPt1" : "qPtN").replace("{n}", nf.format(qPts(q)))}</span></div>${qImgHtml(q)}
+    ${ans}</div>`;
+  }).join("");
+  const ready = qzAllAnswered(Q);
   const timed = Q.minutes > 0;
-  return `<div class="hero"><small>${t("quizzes")}</small><b dir="auto">${esc(Q.title)}</b><span>${nf.format(Q.questions.length)} ${t("questionsWord")}${timed ? " · " + nf.format(Q.minutes) + " " + t("minWord") : ""}${left ? " · " + esc(left) : ""}</span></div>
+  return `<div class="hero"><small>${t("quizzes")}</small><b dir="auto">${esc(Q.title)}</b><span>${nf.format(Q.questions.length)} ${t("questionsWord")} · ${t("qPtN").replace("{n}", nf.format(Q.questions.reduce((a, q) => a + qPts(q), 0)))}${timed ? " · " + nf.format(Q.minutes) + " " + t("minWord") : ""}${left ? " · " + esc(left) : ""}</span></div>
     ${timed && Q.state === "ready" ? `<div class="qz-timer" id="qz-timer" role="timer" aria-label="${esc(t("qzTimeLeft"))}"><span>${t("qzTimeLeft")}</span><b dir="ltr" id="qz-time">${fmtClock(Math.max(0, (Q.endAt || Date.now()) - Date.now()))}</b></div>` : ""}
     ${isAdmin() ? "" : `<div class="warn" role="note">${t("qzWarnNote")}${timed ? " " + t("qzTimeNote").replace("{n}", nf.format(Q.minutes)) : ""}</div>`}
     ${items}
@@ -1447,6 +1528,7 @@ document.addEventListener("click", (e) => {
   else if (d.adm === "qres") { const it = S.quizzes.find((x) => x.qid === d.id); if (it) admQuizResults(it); }
   else if (d.adm === "qres-close") { A.qres = null; render(); }
   else if (d.adm === "qres-pick") { const i = +d.i; A.qres.open = A.qres.open === i ? -1 : i; render(true); }
+  else if (d.adm === "qmark") qMark(+d.i, +d.k, +d.v);
   else if (d.adm === "qres-view") { A.qres.view = d.v; A.qres.open = -1; render(true); }
   else if (d.adm === "opens") { const it = S.resources.find((x) => x.id === d.id); admOpens(d.id, it?.title || ""); }
   else if (d.adm === "opens-close") { A.opens = null; render(); loadOpenCounts(); }
@@ -1457,6 +1539,7 @@ document.addEventListener("click", (e) => {
   else if (d.adm === "qmode") { A.form.mode = d.v === "link" ? "link" : "questions"; A.err = ""; render(true); }
   else if (d.adm === "q-add") { A.form.questions.push(newQ()); render(true); }
   else if (d.adm === "q-del") { A.form.questions.splice(qi, 1); render(true); }
+  else if (d.adm === "q-img-del") { A.form.questions[qi].img = ""; render(true); }
   else if (d.adm === "opt-add") { A.form.questions[qi].options.push(""); render(true); }
   else if (d.adm === "opt-del") { const q = A.form.questions[qi]; q.options.splice(oj, 1); if (q.correct === oj) q.correct = 0; else if (q.correct > oj) q.correct -= 1; render(true); }
   else if (d.adm === "role-edit") { const u = A.users.list.find((x) => x.username === d.u); if (u) { const r = parseRoleStr(u.role); A.roleEdit = { username: u.username, super: r.super, clubs: r.clubs.filter((c) => clubInfo(c)) }; render(true); } }
@@ -1472,10 +1555,16 @@ document.addEventListener("input", (e) => {
   if (d.pw) S.pw[d.pw] = el.value;
   else if (d.af && A.form) A.form[d.af] = el.value;
   else if (d.ar) A.drafts[d.ar] = el.value;
+  else if (d.qzt !== undefined && S.qz) {
+    S.qz.answers[+d.qzt] = el.value;
+    const ready = qzAllAnswered(S.qz);
+    const b = document.getElementById("qz-submit"); if (b) b.disabled = !ready || isAdmin();
+    const h = document.getElementById("qz-hint"); if (h) h.hidden = ready;
+  }
   else if (d.aq && A.form?.questions) {
     const q = A.form.questions[+d.qi];
     if (!q) return;
-    if (d.aq === "q") q.q = el.value; else if (d.aq === "explain") q.explain = el.value;
+    if (d.aq === "q") q.q = el.value; else if (d.aq === "explain") q.explain = el.value; else if (d.aq === "model") q.model = el.value; else if (d.aq === "points") { q.points = el.value; const tt = document.getElementById("q-total"); if (tt) tt.textContent = t("qTotal").replace("{n}", A.form.questions.reduce((a, x) => a + qPts(x), 0)); }
     else if (d.aq === "opt") q.options[+d.oj] = el.value;
     else if (d.aq === "correct" && el.checked) q.correct = +el.value;
   }
@@ -1515,9 +1604,13 @@ document.addEventListener("change", async (e) => {
   else if (el.hasAttribute?.("data-af-file")) admUpload(el.files && el.files[0]);
   else if (d.arc && A.roleEdit) {
     if (d.arc === "super") A.roleEdit.super = el.checked; else A.roleEdit.clubs = toggle(A.roleEdit.clubs, d.arc, el.checked);
+  } else if (d.aqType !== undefined && A.form?.questions) {
+    const q = A.form.questions[+d.aqType]; if (q) { q.type = el.value; if (!q.options?.length) q.options = ["", "", "", ""]; document.activeElement?.blur?.(); render(true); }
+  } else if (d.aqImg !== undefined && A.form?.questions) {
+    qImgUpload(+d.aqImg, el.files && el.files[0]);
   } else if (d.qza !== undefined && S.qz) {
     S.qz.answers[+d.qza] = +el.value;
-    const ready = S.qz.answers.every((a) => a >= 0);
+    const ready = qzAllAnswered(S.qz);
     const b = document.getElementById("qz-submit"); if (b) b.disabled = !ready || isAdmin();
     const h = document.getElementById("qz-hint"); if (h) h.hidden = ready;
   }
@@ -1628,7 +1721,7 @@ function render(keep) {
 }
 function renderCore(keep) {
   // a background refresh must never drop the keyboard or wipe what someone is typing
-  if (keep && document.activeElement?.closest?.("[data-pw],[data-ar],[data-af],[data-aq],#f-user,#f-name,#f-pass,#f-msg")) return;
+  if (keep && document.activeElement?.closest?.("[data-pw],[data-ar],[data-af],[data-aq],[data-qzt],#f-user,#f-name,#f-pass,#f-msg")) return;
   const vis = visClubs();
   if (vis.length && !vis.some((c) => c.id === S.club)) { S.club = vis[0].id; store.set("club", S.club); }
   if (GRADES.length && !GRADES.includes(S.grade)) S.grade = GRADES[0];
