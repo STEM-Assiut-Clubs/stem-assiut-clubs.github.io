@@ -459,3 +459,8 @@ textarea.qz-text{resize:vertical}
 .q-meta select,.q-meta input{width:100%;box-sizing:border-box}
 .q-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .q-ptag{flex:none;font-size:12px;font-weight:600;color:var(--muted);background:var(--soft);border-radius:999px;padding:3px 9px;white-space:nowrap}
+
+.q-up{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--soft);display:flex;flex-direction:column;gap:8px}
+.q-up-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink)}
+.q-up-bar{height:8px;border-radius:999px;background:color-mix(in srgb,var(--accent) 15%,var(--surface));overflow:hidden}
+.q-up-fill{height:100%;width:0;border-radius:999px;background:var(--accent);transition:width .25s ease}
