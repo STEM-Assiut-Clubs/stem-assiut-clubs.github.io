@@ -63,7 +63,7 @@ Object.assign(T.en, {
   qzRight: "Correct", qzWrong: "Wrong", qzCorrectAns: "Correct answer", qzYour: "Your answer", qzLoadErr: "Couldn't open this quiz.", qzNoAnswer: "No answer",
   err_attempts_done: "You've used all your attempts for this quiz.", err_invalid_questions: "Each question needs text, at least 2 options and one correct answer.",
   addQuiz: "+ Quiz", fhQuiz: "Quiz", question: "Question", option: "Option", correctMark: "Correct answer", addQuestion: "+ Question", addOption: "+ Option",
-  explainLbl: "Explanation (optional)", opens: "Opens", noOpens: "Nobody has opened this link yet.", opensSum: "{n} opens by {p} students", results: "Results", noAttempts: "Nobody has taken this quiz yet.", qtMcq: "Multiple choice", qtShort: "Short answer", qtLong: "Paragraph", qTypeLbl: "Question type", qPicAdd: "Add a picture", qPicRemove: "Remove picture", qPicAlt: "Question picture", qPicType: "Pictures must be PNG or JPG.", qPicBig: "The picture is too big (max 8 MB).", qTextOpt: "Question text (optional with a picture)", qtShortPrev: "Students type a short answer here", qtLongPrev: "Students write a paragraph here", qModel: "Model answer (only admins see it, optional)", qModelShort: "Model answer", qWrittenNote: "Written answers are marked by an admin from the Results screen.", qzShortPh: "Your answer", qzLongPh: "Write your answer…", qzPendingOne: "Waiting for marking", qzPendingShort: "some answers waiting for marking", qzPendingNote: "{n} written answer(s) will be marked by the admin. Your score will go up if they are right.", qaMarkRight: "Right", qaMarkWrong: "Wrong", qaToMark: "{n} to mark", qPoints: "Points", qPicUploading: "Saving the picture to Drive…", qTotal: "Total: {n} points", qPt1: "1 point", qPtN: "{n} points", qaPicked: "Answered", qaRight: "Right answer", qaNone: "No answer", qaLate: "Time ran out", qaByStudent: "By student", qaByQuestion: "By question", qaTap: "Tap a student to see their answers.", qaRightCount: "{n} of {t} got it right", qSection: "Quizzes",
+  explainLbl: "Explanation (optional)", opens: "Opens", noOpens: "Nobody has opened this link yet.", opensSum: "{n} opens by {p} students", results: "Results", noAttempts: "Nobody has taken this quiz yet.", qtMcq: "Multiple choice", qtShort: "Short answer", qtLong: "Paragraph", qTypeLbl: "Question type", qPicAdd: "Add a picture", qPicRemove: "Remove picture", qPicAlt: "Question picture", qPicType: "Pictures must be PNG or JPG.", qPicBig: "The picture is too big (max 8 MB).", qTextOpt: "Question text (optional with a picture)", qtShortPrev: "Students type a short answer here", qtLongPrev: "Students write a paragraph here", qModel: "Model answer (only admins see it, optional)", qModelShort: "Model answer", qWrittenNote: "Written answers are marked by an admin from the Results screen.", qzShortPh: "Your answer", qzLongPh: "Write your answer…", qzPendingOne: "Waiting for marking", qzPendingShort: "some answers waiting for marking", qzPendingNote: "{n} written answer(s) will be marked by the admin. Your score will go up if they are right.", qaMarkRight: "Right", qaMarkWrong: "Wrong", qaToMark: "{n} to mark", qPoints: "Points", qdTitle: "Delete this quiz?", qdBody: "You can also delete every student's answers and scores for this quiz. That can't be undone.", qdAll: "Delete quiz and responses", qdQuiz: "Delete quiz only, keep responses", qdDone: "Quiz deleted with {n} responses", qPicUploading: "Saving the picture to Drive…", qTotal: "Total: {n} points", qPt1: "1 point", qPtN: "{n} points", qaPicked: "Answered", qaRight: "Right answer", qaNone: "No answer", qaLate: "Time ran out", qaByStudent: "By student", qaByQuestion: "By question", qaTap: "Tap a student to see their answers.", qaRightCount: "{n} of {t} got it right", qSection: "Quizzes",
   uploadFile: `Pick a file from your device (max ${MAX_MB} MB)`, uploading: "Uploading…", bigBox: `File bigger than ${MAX_MB} MB`, pasteLink: "Paste the link here", bigTitle: "Add it from Google Drive:", bigS1: "Upload the file to your Google Drive.", bigS2: "Tap Share and set it to “Anyone with the link” (Viewer).", bigS3: "Copy the link and paste it below, then save.", deleteAcct: "Delete account", confirmDelete: "Delete this account for good? The person will be signed out and their quiz results stay in the sheet.", userDeleted: "Account deleted", err_is_super: "Remove their main-admin role first, then delete the account.", langTitle: "Language", welcomeHi: "Welcome", welcomePick: "Pick a club to see its grade 10 and 11 content", allClubs: "All clubs", welcomeNote: "Grades 10 · 11", err_no_file: "Choose a file from your device first.", upPrep: "Preparing the file…", upSaving: "Saving to Drive…", uploaded: "Uploaded ✓", err_too_big: `File is too big (max ${MAX_MB} MB).`, err_invalid_file: "This file type isn't allowed.",
   reqTitle: "Shared sessions", reqEvent: "Request shared event", reqMat: "Request shared material", reqNote: "Note to the main admin (optional)", reqSend: "Send request",
   reqSent: "Request sent ✓", reqHint: "A session shared between clubs needs the main admin's approval. Pick your club plus the other clubs.",
@@ -79,7 +79,7 @@ Object.assign(T.ar, {
   qzRight: "صح", qzWrong: "غلط", qzCorrectAns: "الإجابة الصح", qzYour: "إجابتك", qzLoadErr: "مقدرناش نفتح الكويز ده.", qzNoAnswer: "من غير إجابة",
   err_attempts_done: "خلّصت كل محاولاتك في الكويز ده.", err_invalid_questions: "كل سؤال لازم يبقى له نص واختيارين على الأقل وإجابة صح واحدة.",
   addQuiz: "+ كويز", fhQuiz: "كويز", question: "سؤال", option: "اختيار", correctMark: "الإجابة الصح", addQuestion: "+ سؤال", addOption: "+ اختيار",
-  explainLbl: "شرح (اختياري)", opens: "الفتحات", noOpens: "لسه محدش فتح اللينك ده.", opensSum: "{n} فتحة من {p} طالب", results: "النتائج", noAttempts: "لسه محدش حل الكويز ده.", qtMcq: "اختيار من متعدد", qtShort: "إجابة قصيرة", qtLong: "فقرة", qTypeLbl: "نوع السؤال", qPicAdd: "ضيف صورة", qPicRemove: "شيل الصورة", qPicAlt: "صورة السؤال", qPicType: "الصورة لازم تكون PNG أو JPG.", qPicBig: "الصورة كبيرة أوي (أقصى حاجة 8 ميجا).", qTextOpt: "نص السؤال (اختياري لو فيه صورة)", qtShortPrev: "الطالب يكتب إجابة قصيرة هنا", qtLongPrev: "الطالب يكتب فقرة هنا", qModel: "الإجابة النموذجية (الأدمن بس يشوفها، اختياري)", qModelShort: "الإجابة النموذجية", qWrittenNote: "الإجابات المكتوبة الأدمن بيصححها من شاشة النتائج.", qzShortPh: "إجابتك", qzLongPh: "اكتب إجابتك…", qzPendingOne: "مستني التصحيح", qzPendingShort: "فيه إجابات مستنية التصحيح", qzPendingNote: "{n} إجابة مكتوبة الأدمن هيصححها. درجتك هتزيد لو صح.", qaMarkRight: "صح", qaMarkWrong: "غلط", qaToMark: "{n} للتصحيح", qPoints: "الدرجات", qPicUploading: "جاري حفظ الصورة على الدرايف…", qTotal: "المجموع: {n} درجة", qPt1: "درجة واحدة", qPtN: "{n} درجات", qaPicked: "إجابته", qaRight: "الإجابة الصح", qaNone: "مجاوبش", qaLate: "الوقت خلص", qaByStudent: "حسب الطالب", qaByQuestion: "حسب السؤال", qaTap: "دوس على أي طالب عشان تشوف إجاباته.", qaRightCount: "{n} من {t} جاوبوا صح", qSection: "الكويزات",
+  explainLbl: "شرح (اختياري)", opens: "الفتحات", noOpens: "لسه محدش فتح اللينك ده.", opensSum: "{n} فتحة من {p} طالب", results: "النتائج", noAttempts: "لسه محدش حل الكويز ده.", qtMcq: "اختيار من متعدد", qtShort: "إجابة قصيرة", qtLong: "فقرة", qTypeLbl: "نوع السؤال", qPicAdd: "ضيف صورة", qPicRemove: "شيل الصورة", qPicAlt: "صورة السؤال", qPicType: "الصورة لازم تكون PNG أو JPG.", qPicBig: "الصورة كبيرة أوي (أقصى حاجة 8 ميجا).", qTextOpt: "نص السؤال (اختياري لو فيه صورة)", qtShortPrev: "الطالب يكتب إجابة قصيرة هنا", qtLongPrev: "الطالب يكتب فقرة هنا", qModel: "الإجابة النموذجية (الأدمن بس يشوفها، اختياري)", qModelShort: "الإجابة النموذجية", qWrittenNote: "الإجابات المكتوبة الأدمن بيصححها من شاشة النتائج.", qzShortPh: "إجابتك", qzLongPh: "اكتب إجابتك…", qzPendingOne: "مستني التصحيح", qzPendingShort: "فيه إجابات مستنية التصحيح", qzPendingNote: "{n} إجابة مكتوبة الأدمن هيصححها. درجتك هتزيد لو صح.", qaMarkRight: "صح", qaMarkWrong: "غلط", qaToMark: "{n} للتصحيح", qPoints: "الدرجات", qdTitle: "تمسح الكويز ده؟", qdBody: "تقدر كمان تمسح كل إجابات ودرجات الطلبة في الكويز ده. ده مش هيتلغي بعد كده.", qdAll: "امسح الكويز والإجابات", qdQuiz: "امسح الكويز بس، وسيب الإجابات", qdDone: "اتمسح الكويز مع {n} إجابة", qPicUploading: "جاري حفظ الصورة على الدرايف…", qTotal: "المجموع: {n} درجة", qPt1: "درجة واحدة", qPtN: "{n} درجات", qaPicked: "إجابته", qaRight: "الإجابة الصح", qaNone: "مجاوبش", qaLate: "الوقت خلص", qaByStudent: "حسب الطالب", qaByQuestion: "حسب السؤال", qaTap: "دوس على أي طالب عشان تشوف إجاباته.", qaRightCount: "{n} من {t} جاوبوا صح", qSection: "الكويزات",
   uploadFile: `اختار ملف من جهازك (حد أقصى ${MAX_MB} ميجا)`, uploading: "جاري الرفع…", bigBox: `ملف أكبر من ${MAX_MB} ميجا`, pasteLink: "ضع اللينك هنا", bigTitle: "ضيفه من جوجل درايف:", bigS1: "ارفع الملف على جوجل درايف بتاعك.", bigS2: "دوس مشاركة (Share) واختار “أي شخص معه الرابط” (Viewer).", bigS3: "انسخ اللينك والصقه تحت وبعدين احفظ.", deleteAcct: "حذف الحساب", confirmDelete: "تحذف الحساب ده نهائي؟ صاحبه هيتسجل خروجه ونتايج الكويزات بتاعته هتفضل في الشيت.", userDeleted: "الحساب اتحذف", err_is_super: "شيل منه صلاحية المشرف العام الأول، وبعدين احذف الحساب.", langTitle: "اللغة", welcomeHi: "أهلاً", welcomePick: "اختار النادي عشان تشوف محتوى الصف العاشر والحادي عشر", allClubs: "كل النوادي", welcomeNote: "الصف 10 · 11", err_no_file: "اختار ملف من جهازك الأول.", upPrep: "بجهّز الملف…", upSaving: "بيتحفظ على درايف…", uploaded: "اترفع ✓", err_too_big: `الملف كبير (الحد الأقصى ${MAX_MB} ميجا).`, err_invalid_file: "نوع الملف ده مش مسموح.",
   reqTitle: "الجلسات المشتركة", reqEvent: "اطلب موعد مشترك", reqMat: "اطلب مادة مشتركة", reqNote: "ملاحظة للمشرف العام (اختياري)", reqSend: "ابعت الطلب",
   reqSent: "الطلب اتبعت ✓", reqHint: "الجلسة المشتركة بين النوادي لازم المشرف العام يوافق عليها. اختار ناديك مع النوادي التانية.",
@@ -169,7 +169,7 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 38";
+const VERSION = "final version 39";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#6D3FC7", tint: "#F1EBFC" }, { id: "physics", color: "#1F5FD1", tint: "#E8F0FD" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
@@ -941,11 +941,35 @@ async function admSaveQuiz() {
   } catch { A.err = t("err_generic"); }
   A.busy = false; render(true);
 }
+// Deleting a quiz asks in a small sheet whether the students' responses go too.
+function quizDelChoice(title) {
+  return new Promise((done) => {
+    const d = document.createElement("div");
+    d.id = "inst-sheet";
+    d.innerHTML = `<div class="inst-back" data-qd="cancel"></div><div class="inst-sheet" role="dialog" aria-modal="true" aria-labelledby="qd-t"><div class="inst-grip"></div>
+      <b id="qd-t" style="display:block;font-size:17px" dir="auto">${t("qdTitle")}</b><span dir="auto" style="display:block;font-size:14px;color:var(--muted);margin-top:4px">${esc(title)}</span>
+      <p style="font-size:14px;line-height:1.5;margin:12px 0 0">${t("qdBody")}</p>
+      <button class="btn danger" data-qd="all" style="display:block;width:100%;margin-top:16px">${t("qdAll")}</button>
+      <button class="btn ghost" data-qd="quiz" style="display:block;width:100%;margin-top:10px">${t("qdQuiz")}</button>
+      <button class="btn ghost" data-qd="cancel" style="display:block;width:100%;margin-top:10px">${t("cancel")}</button></div>`;
+    const end = (v) => { d.remove(); document.removeEventListener("keydown", esc_); done(v); };
+    const esc_ = (e) => { if (e.key === "Escape") end(null); };
+    d.addEventListener("click", (e) => { const b = e.target.closest("[data-qd]"); if (b) end(b.dataset.qd === "cancel" ? null : b.dataset.qd); });
+    document.addEventListener("keydown", esc_);
+    document.body.appendChild(d);
+    d.querySelector('[data-qd="quiz"]').focus();
+  });
+}
 async function admDelete(kind, id) {
-  if (!confirm(t("confirmDel"))) return;
+  let purge = false;
+  if (kind === "quiz") {
+    const choice = await quizDelChoice(S.quizzes.find((x) => x.qid === id)?.title || "");
+    if (!choice) return;
+    purge = choice === "all";
+  } else if (!confirm(t("confirmDel"))) return;
   try {
-    const r = await api("adminDelete", { token: S.user.token, kind, id });
-    if (r.ok) { toast(t("deleted"), 2000); loadAll(); return; }
+    const r = await api("adminDelete", { token: S.user.token, kind, id, purge });
+    if (r.ok) { toast(purge ? t("qdDone").replace("{n}", r.removed || 0) : t("deleted"), 2500); loadAll(); return; }
     if (r.error === "auth") { signOut(); return; }
     toast(admErr(r), 3000);
   } catch { toast(t("err_generic"), 3000); }
