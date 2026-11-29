@@ -63,7 +63,7 @@ Object.assign(T.en, {
   qzRight: "Correct", qzWrong: "Wrong", qzCorrectAns: "Correct answer", qzYour: "Your answer", qzLoadErr: "Couldn't open this quiz.", qzNoAnswer: "No answer",
   err_attempts_done: "You've used all your attempts for this quiz.", err_invalid_questions: "Each question needs text, at least 2 options and one correct answer.",
   addQuiz: "+ Quiz", fhQuiz: "Quiz", question: "Question", option: "Option", correctMark: "Correct answer", addQuestion: "+ Question", addOption: "+ Option",
-  explainLbl: "Explanation (optional)", opens: "Opens", noOpens: "Nobody has opened this link yet.", opensSum: "{n} opens by {p} students", results: "Results", noAttempts: "Nobody has taken this quiz yet.", qSection: "Quizzes",
+  explainLbl: "Explanation (optional)", opens: "Opens", noOpens: "Nobody has opened this link yet.", opensSum: "{n} opens by {p} students", results: "Results", noAttempts: "Nobody has taken this quiz yet.", qaPicked: "Answered", qaRight: "Right answer", qaNone: "No answer", qaLate: "Time ran out", qaByStudent: "By student", qaByQuestion: "By question", qaTap: "Tap a student to see their answers.", qaRightCount: "{n} of {t} got it right", qSection: "Quizzes",
   uploadFile: `Pick a file from your device (max ${MAX_MB} MB)`, uploading: "Uploading…", bigBox: `File bigger than ${MAX_MB} MB`, pasteLink: "Paste the link here", bigTitle: "Add it from Google Drive:", bigS1: "Upload the file to your Google Drive.", bigS2: "Tap Share and set it to “Anyone with the link” (Viewer).", bigS3: "Copy the link and paste it below, then save.", deleteAcct: "Delete account", confirmDelete: "Delete this account for good? The person will be signed out and their quiz results stay in the sheet.", userDeleted: "Account deleted", err_is_super: "Remove their main-admin role first, then delete the account.", langTitle: "Language", welcomeHi: "Welcome", welcomePick: "Pick a club to see its grade 10 and 11 content", allClubs: "All clubs", welcomeNote: "Grades 10 · 11", err_no_file: "Choose a file from your device first.", upPrep: "Preparing the file…", upSaving: "Saving to Drive…", uploaded: "Uploaded ✓", err_too_big: `File is too big (max ${MAX_MB} MB).`, err_invalid_file: "This file type isn't allowed.",
   reqTitle: "Shared sessions", reqEvent: "Request shared event", reqMat: "Request shared material", reqNote: "Note to the main admin (optional)", reqSend: "Send request",
   reqSent: "Request sent ✓", reqHint: "A session shared between clubs needs the main admin's approval. Pick your club plus the other clubs.",
@@ -79,7 +79,7 @@ Object.assign(T.ar, {
   qzRight: "صح", qzWrong: "غلط", qzCorrectAns: "الإجابة الصح", qzYour: "إجابتك", qzLoadErr: "مقدرناش نفتح الكويز ده.", qzNoAnswer: "من غير إجابة",
   err_attempts_done: "خلّصت كل محاولاتك في الكويز ده.", err_invalid_questions: "كل سؤال لازم يبقى له نص واختيارين على الأقل وإجابة صح واحدة.",
   addQuiz: "+ كويز", fhQuiz: "كويز", question: "سؤال", option: "اختيار", correctMark: "الإجابة الصح", addQuestion: "+ سؤال", addOption: "+ اختيار",
-  explainLbl: "شرح (اختياري)", opens: "الفتحات", noOpens: "لسه محدش فتح اللينك ده.", opensSum: "{n} فتحة من {p} طالب", results: "النتائج", noAttempts: "لسه محدش حل الكويز ده.", qSection: "الكويزات",
+  explainLbl: "شرح (اختياري)", opens: "الفتحات", noOpens: "لسه محدش فتح اللينك ده.", opensSum: "{n} فتحة من {p} طالب", results: "النتائج", noAttempts: "لسه محدش حل الكويز ده.", qaPicked: "إجابته", qaRight: "الإجابة الصح", qaNone: "مجاوبش", qaLate: "الوقت خلص", qaByStudent: "حسب الطالب", qaByQuestion: "حسب السؤال", qaTap: "دوس على أي طالب عشان تشوف إجاباته.", qaRightCount: "{n} من {t} جاوبوا صح", qSection: "الكويزات",
   uploadFile: `اختار ملف من جهازك (حد أقصى ${MAX_MB} ميجا)`, uploading: "جاري الرفع…", bigBox: `ملف أكبر من ${MAX_MB} ميجا`, pasteLink: "ضع اللينك هنا", bigTitle: "ضيفه من جوجل درايف:", bigS1: "ارفع الملف على جوجل درايف بتاعك.", bigS2: "دوس مشاركة (Share) واختار “أي شخص معه الرابط” (Viewer).", bigS3: "انسخ اللينك والصقه تحت وبعدين احفظ.", deleteAcct: "حذف الحساب", confirmDelete: "تحذف الحساب ده نهائي؟ صاحبه هيتسجل خروجه ونتايج الكويزات بتاعته هتفضل في الشيت.", userDeleted: "الحساب اتحذف", err_is_super: "شيل منه صلاحية المشرف العام الأول، وبعدين احذف الحساب.", langTitle: "اللغة", welcomeHi: "أهلاً", welcomePick: "اختار النادي عشان تشوف محتوى الصف العاشر والحادي عشر", allClubs: "كل النوادي", welcomeNote: "الصف 10 · 11", err_no_file: "اختار ملف من جهازك الأول.", upPrep: "بجهّز الملف…", upSaving: "بيتحفظ على درايف…", uploaded: "اترفع ✓", err_too_big: `الملف كبير (الحد الأقصى ${MAX_MB} ميجا).`, err_invalid_file: "نوع الملف ده مش مسموح.",
   reqTitle: "الجلسات المشتركة", reqEvent: "اطلب موعد مشترك", reqMat: "اطلب مادة مشتركة", reqNote: "ملاحظة للمشرف العام (اختياري)", reqSend: "ابعت الطلب",
   reqSent: "الطلب اتبعت ✓", reqHint: "الجلسة المشتركة بين النوادي لازم المشرف العام يوافق عليها. اختار ناديك مع النوادي التانية.",
@@ -169,7 +169,7 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 34";
+const VERSION = "final version 35";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#6D3FC7", tint: "#F1EBFC" }, { id: "physics", color: "#1F5FD1", tint: "#E8F0FD" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
@@ -472,7 +472,7 @@ function supportScreen() {
     : R.state === "error" ? `<div class="warn">${t("supportErr")}</div>`
     : !R.list.length ? `<p class="note">${t("noQuestions")}</p>` : R.list.map(supportTile).join("");
   return `<form id="sup-form" class="form"><label for="f-msg">${t("askTitle")}</label>
-    <textarea id="f-msg" name="message" rows="4" maxlength="500" placeholder="${esc(t("askPh"))}" dir="auto" style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:#fff;resize:vertical">${esc(S.draft)}</textarea>
+    <textarea id="f-msg" name="message" rows="4" maxlength="500" placeholder="${esc(t("askPh"))}" dir="auto" style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;background:var(--surface);color:var(--ink);resize:vertical">${esc(S.draft)}</textarea>
     ${S.supErr ? `<div class="warn" role="alert">${esc(S.supErr)}</div>` : ""}${S.supOk && !S.supErr ? `<p class="note" role="status">${t("sentOk")}</p>` : ""}
     <button class="btn" type="submit"${S.sending ? " disabled" : ""}>${S.sending ? t("sending") : t("send")}</button></form>
   <h2>${t("myQuestions")}</h2>${list}`;
@@ -1004,7 +1004,7 @@ async function admQuizResults(it) {
   A.qres = { state: "loading", title: it.title, list: [] }; render();
   try {
     const r = await api("adminQuizResults", { token: S.user.token, id: it.qid });
-    A.qres = r.ok ? { state: "ok", title: r.title, list: r.results || [] } : { state: "error", title: it.title, list: [] };
+    A.qres = r.ok ? { state: "ok", title: r.title, list: r.results || [], questions: r.questions || [], open: -1, view: "people" } : { state: "error", title: it.title, list: [] };
     if (r.error === "auth") { signOut(); return; }
   } catch { A.qres = { state: "error", title: it.title, list: [] }; }
   render(true);
@@ -1204,9 +1204,35 @@ function opensScreen() {
   return `<button class="btn ghost" data-adm="opens-close" style="margin:0">${t("back")}</button><h2 dir="auto">${esc(R.title)}</h2>${sum}${R.state === "loading" ? `${skel()}` : R.state === "error" ? `<div class="warn">${t("supportErr")}</div>` : rows || `<p class="note">${t("noOpens")}</p>`}`;
 }
 function qresScreen() {
-  const R = S.adm.qres;
-  const rows = R.list.map((x) => { const d = new Date(x.when); return `<div class="card"><div class="grow"><b dir="auto">${esc(x.name)}</b><span dir="ltr">@${esc(x.username)}${!isNaN(d) ? " · " + esc(shortDate(d)) : ""}</span></div>${x.cancelled ? `<span class="badge no">${t("qzCancelled")}</span>` : ""}<span class="badge" dir="ltr">${esc(x.score)}</span></div>`; }).join("");
-  return `<button class="btn ghost" data-adm="qres-close" style="margin:0">${t("back")}</button><h2 dir="auto">${esc(R.title)}</h2>${R.state === "loading" ? `${skel()}` : R.state === "error" ? `<div class="warn">${t("supportErr")}</div>` : rows || `<p class="note">${t("noAttempts")}</p>`}`;
+  const R = S.adm.qres, Q = R.questions || [];
+  const when = (w) => { const d = new Date(w); return isNaN(d) ? "" : new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(d); };
+  const letter = (k) => String.fromCharCode(65 + k);
+  const answersOf = (x) => Q.map((q, k) => {
+    const p = Array.isArray(x.answers) ? Number(x.answers[k]) : NaN;
+    const none = isNaN(p) || p < 0, ok = !none && p === q.correct;
+    return `<div class="qa ${ok ? "ok" : "no"}"><b dir="auto">${k + 1}. ${esc(q.q)}</b>
+      <span dir="auto">${t("qaPicked")}: ${none ? `<i>${t("qaNone")}</i>` : `${letter(p)}) ${esc(q.options[p] ?? "")}`} ${ok ? "✓" : "✗"}</span>
+      ${ok ? "" : `<span dir="auto" class="qa-right">${t("qaRight")}: ${letter(q.correct)}) ${esc(q.options[q.correct] ?? "")}</span>`}</div>`;
+  }).join("");
+  const people = R.list.map((x, i) => {
+    const open = R.open === i, has = Array.isArray(x.answers) && Q.length;
+    const head = `<div class="grow"><b dir="auto">${esc(x.name)}</b><span dir="ltr">@${esc(x.username)}${when(x.when) ? " · " + esc(when(x.when)) : ""}</span></div>${x.cancelled ? `<span class="badge no">${t("qzCancelled")}</span>` : x.timedOut ? `<span class="badge no">${t("qaLate")}</span>` : ""}<span class="badge" dir="ltr">${esc(x.score)}</span>`;
+    if (!has) return `<div class="card">${head}</div>`;
+    return `<div class="qres-item"><button class="card" data-adm="qres-pick" data-i="${i}" aria-expanded="${open}">${head}<span class="chev" aria-hidden="true">${open ? "▴" : "▾"}</span></button>${open ? `<div class="qa-list">${answersOf(x)}</div>` : ""}</div>`;
+  }).join("");
+  // per question: how many students picked each option
+  const done = R.list.filter((x) => Array.isArray(x.answers));
+  const perQ = Q.map((q, k) => {
+    const cnt = q.options.map(() => 0); let none = 0;
+    done.forEach((x) => { const p = Number(x.answers[k]); if (isNaN(p) || p < 0 || p >= cnt.length) none++; else cnt[p]++; });
+    const right = cnt[q.correct] || 0;
+    return `<div class="lo" style="padding:14px;display:flex;flex-direction:column;gap:6px"><b dir="auto">${k + 1}. ${esc(q.q)}</b><span style="font-size:12px;color:var(--muted)">${t("qaRightCount").replace("{n}", right).replace("{t}", done.length)}</span>
+      ${q.options.map((o, m) => o ? `<div class="qa-bar${m === q.correct ? " ok" : ""}"><span dir="auto">${letter(m)}) ${esc(o)}${m === q.correct ? " ✓" : ""}</span><b>${cnt[m]}</b></div>` : "").join("")}${none ? `<div class="qa-bar"><span><i>${t("qaNone")}</i></span><b>${none}</b></div>` : ""}</div>`;
+  }).join("");
+  const seg = Q.length && done.length ? `<div class="seg" style="margin:10px 0"><button class="${R.view !== "questions" ? "on" : ""}" data-adm="qres-view" data-v="people">${t("qaByStudent")}</button><button class="${R.view === "questions" ? "on" : ""}" data-adm="qres-view" data-v="questions">${t("qaByQuestion")}</button></div>` : "";
+  const hint = seg && R.view !== "questions" ? `<p class="note" style="text-align:start;padding:0">${t("qaTap")}</p>` : "";
+  const body = R.view === "questions" && seg ? perQ : (people || `<p class="note">${t("noAttempts")}</p>`) ;
+  return `<button class="btn ghost" data-adm="qres-close" style="margin:0">${t("back")}</button><h2 dir="auto">${esc(R.title)}</h2>${R.state === "loading" ? `${skel()}` : R.state === "error" ? `<div class="warn">${t("supportErr")}</div>` : seg + hint + body}`;
 }
 function admMsgTile(m) {
   const d = new Date(m.when);
@@ -1420,6 +1446,8 @@ document.addEventListener("click", (e) => {
   else if (d.adm === "qedit") admEditQuiz(d.id);
   else if (d.adm === "qres") { const it = S.quizzes.find((x) => x.qid === d.id); if (it) admQuizResults(it); }
   else if (d.adm === "qres-close") { A.qres = null; render(); }
+  else if (d.adm === "qres-pick") { const i = +d.i; A.qres.open = A.qres.open === i ? -1 : i; render(true); }
+  else if (d.adm === "qres-view") { A.qres.view = d.v; A.qres.open = -1; render(true); }
   else if (d.adm === "opens") { const it = S.resources.find((x) => x.id === d.id); admOpens(d.id, it?.title || ""); }
   else if (d.adm === "opens-close") { A.opens = null; render(); loadOpenCounts(); }
   else if (d.adm === "del") admDelete(d.kind, d.id);
@@ -1588,6 +1616,7 @@ function render(keep) {
   lastTheme = S.theme;
   if (themeChanged) { root.classList.add("tt"); setTimeout(() => root.classList.remove("tt"), 500); }
   renderCore(keep);
+  try { sessionStorage.setItem("page", JSON.stringify({ tab: S.tab, club: S.club, filter: S.filter, preview: !!S.preview, sec: A.sec, tsec: A.tsec })); } catch {}
   if (key !== lastScreen) {
     const first = !lastScreen;
     lastScreen = key;
@@ -1715,7 +1744,19 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) lockQ
 window.addEventListener("pagehide", lockQuiz);
 window.addEventListener("blur", lockQuiz);
 
+// a reload (the browser button, pull-to-refresh or an app update) comes back to the same page, not the home screen
+try {
+  const pg = JSON.parse(sessionStorage.getItem("page") || "null");
+  if (pg && pg.tab) {
+    S.tab = pg.tab === "quiz" ? "quizzes" : pg.tab; // a quiz in progress can't be resumed, go to the quiz list
+    if (clubInfo(pg.club)) S.club = pg.club;
+    S.filter = pg.filter || "all"; S.preview = !!pg.preview;
+    if (pg.sec) S.adm.sec = pg.sec;
+    if (pg.tsec) S.adm.tsec = pg.tsec;
+  }
+} catch {}
 render();
+if (S.tab === "admin" && S.adm.sec === "team" && S.user) loadUsers();
 try { history.replaceState({ k: histKey(), tab: S.tab, club: S.club, g: gate() ? 1 : 0 }, ""); } catch {}
 loadAll();
 if (S.user) { loadResults(); loadSupport(); refreshMe().then(loadAdminInbox); qzRecover(); }
