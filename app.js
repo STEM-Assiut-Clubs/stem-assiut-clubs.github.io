@@ -27,7 +27,7 @@ Object.assign(T.en, {
   addEvent: "+ Event", addResource: "+ Material", fhEvent: "Event", fhRes: "Material",
   edit: "Edit", del: "Delete", cancel: "Cancel", save: "Save", saving: "Saving…", saved: "Saved ✓", deleted: "Deleted ✓", confirmDel: "Delete this item?",
   fClubs: "Clubs", fAll: "All clubs", fTitle: "Title", fDate: "Date", fDateOpt: "Date (optional)", fTime: "Time", fPlace: "Place", fNote: "Note", fType: "Type",
-  fDesc: "Description", fUrl: "Link (https://…)", fLo: "Group / learning outcome (optional)",
+  fDesc: "Description", fCredit: "Shared by (your name or the club's name)", fCreditPh: "e.g. Sara Ali or Math Club", sharedBy: "Shared by", fUrl: "Link (https://…)", fLo: "Group / learning outcome (optional)",
   quizHint: "Paste the Google Form link. Put {user} in the link to pre-fill the student's username.",
   evSection: "Events", resSection: "Materials", nothingYet: "Nothing added from the app yet.",
   legacyNote: "Items that still come from the old sheets can't be edited here. Run importLegacy once in Apps Script to bring them in.",
@@ -43,7 +43,7 @@ Object.assign(T.ar, {
   addEvent: "+ موعد", addResource: "+ مادة", fhEvent: "موعد", fhRes: "مادة",
   edit: "تعديل", del: "حذف", cancel: "إلغاء", save: "حفظ", saving: "جاري الحفظ…", saved: "تم الحفظ ✓", deleted: "تم الحذف ✓", confirmDel: "تحذف العنصر ده؟",
   fClubs: "النوادي", fAll: "كل النوادي", fTitle: "العنوان", fDate: "التاريخ", fDateOpt: "التاريخ (اختياري)", fTime: "الوقت", fPlace: "المكان", fNote: "ملاحظة", fType: "النوع",
-  fDesc: "الوصف", fUrl: "اللينك (https://…)", fLo: "المجموعة / الـ LO (اختياري)",
+  fDesc: "الوصف", fCredit: "تمت المشاركة بواسطة (اسمك أو اسم النادي)", fCreditPh: "مثال: سارة علي أو نادي الرياضيات", sharedBy: "بواسطة", fUrl: "اللينك (https://…)", fLo: "المجموعة / الـ LO (اختياري)",
   quizHint: "الصق لينك الجوجل فورم. لو عايز اسم المستخدم يتملي لوحده حط {user} في اللينك.",
   evSection: "المواعيد", resSection: "المواد", nothingYet: "لسه مفيش حاجة اتضافت من التطبيق.",
   legacyNote: "المحتوى اللي لسه جاي من الشيتات القديمة مش بيتعدل من هنا. شغّل importLegacy مرة واحدة في Apps Script عشان يتنقل.",
@@ -169,7 +169,7 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 33";
+const VERSION = "final version 34";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#6D3FC7", tint: "#F1EBFC" }, { id: "physics", color: "#1F5FD1", tint: "#E8F0FD" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
@@ -320,7 +320,7 @@ async function loadCsv(url, key) {
   } catch { return { text: store.get(key, ""), live: false }; }
 }
 const toRes = (rows, base, forceType) => rows.map((x, i) => ({ clubs: parseClubs(x.club), type: forceType ? forceType(x) : (TYPES[x.type?.toLowerCase()] || "reference"),
-  id: x.id || "", ds: x.date || "", title: x.title, desc: x.description, url: x.url, lo: (x.lo || "").trim(), date: parseDate(x.date), grades: parseGrades(x.grade), i: base + i })).filter((x) => x.clubs.length && x.title);
+  id: x.id || "", ds: x.date || "", title: x.title, desc: x.description, url: x.url, lo: (x.lo || "").trim(), credit: (x.credit || "").trim(), date: parseDate(x.date), grades: parseGrades(x.grade), i: base + i })).filter((x) => x.clubs.length && x.title);
 const cacheKey = () => "api_content_" + (S.user?.username || "guest");
 async function loadApiContent() {
   if (!CFG.API_URL) return { live: true, data: null };
@@ -721,8 +721,8 @@ function resTile(r) {
     else url = url.replace(FILL_USER, encodeURIComponent(S.user.username));
   }
   r = { ...r, url };
-  if (viewInfo(url)) return `<button class="card" data-view="${esc(url)}" data-title="${esc(r.title)}" data-rid="${esc(r.id || "")}" data-rclub="${esc(r.clubs?.[0] || "")}"><div class="ico">${icon(r.type)}</div><div class="grow"><b dir="auto">${esc(r.title)}</b><span dir="auto">${esc(r.desc)}</span></div></button>`;
-  return `<a class="card" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener" data-rid="${esc(r.id || "")}" data-rclub="${esc(r.clubs?.[0] || "")}" data-title="${esc(r.title)}"><div class="ico">${icon(r.type)}</div><div class="grow"><b dir="auto">${esc(r.title)}</b><span dir="auto">${esc(r.desc)}</span></div></a>`;
+  if (viewInfo(url)) return `<button class="card" data-view="${esc(url)}" data-title="${esc(r.title)}" data-rid="${esc(r.id || "")}" data-rclub="${esc(r.clubs?.[0] || "")}"><div class="ico">${icon(r.type)}</div><div class="grow"><b dir="auto">${esc(r.title)}</b><span dir="auto">${esc([r.desc, r.credit ? `${t("sharedBy")} ${r.credit}` : ""].filter(Boolean).join(" · "))}</span></div></button>`;
+  return `<a class="card" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener" data-rid="${esc(r.id || "")}" data-rclub="${esc(r.clubs?.[0] || "")}" data-title="${esc(r.title)}"><div class="ico">${icon(r.type)}</div><div class="grow"><b dir="auto">${esc(r.title)}</b><span dir="auto">${esc([r.desc, r.credit ? `${t("sharedBy")} ${r.credit}` : ""].filter(Boolean).join(" · "))}</span></div></a>`;
 }
 function evTile(e) {
   const mon = new Intl.DateTimeFormat(locale(), { month: "short" }).format(e.date);
@@ -858,8 +858,8 @@ function admOpen(kind, it, req) {
   A.err = ""; A.kind = kind; A.req = !!req; A.uploading = ""; A.prog = null; A.big = false; A.editId = it ? it.id : "";
   const def = mine.includes(S.club) ? [S.club] : mine.slice(0, 1);
   A.form = it
-    ? { clubs: it.clubs[0] === "*" ? ["all"] : [...it.clubs], title: it.title || "", date: it.ds || "", time: it.time || "", place: it.place || "", note: it.note || "", type: it.type || "file", description: it.desc || "", url: it.url || "", lo: it.lo || "", grades: gradesToForm(it.grades), reqnote: "" }
-    : { clubs: def, title: "", date: "", time: "", place: "", note: "", type: "file", description: "", url: "", lo: "", grades: ["all"], reqnote: "" };
+    ? { clubs: it.clubs[0] === "*" ? ["all"] : [...it.clubs], title: it.title || "", date: it.ds || "", time: it.time || "", place: it.place || "", note: it.note || "", type: it.type || "file", description: it.desc || "", url: it.url || "", lo: it.lo || "", credit: it.credit || "", grades: gradesToForm(it.grades), reqnote: "" }
+    : { clubs: def, title: "", date: "", time: "", place: "", note: "", type: "file", description: "", url: "", lo: "", credit: "", grades: ["all"], reqnote: "" };
   if (kind === "quiz") A.form = { clubs: def, title: "", lo: "", grades: ["all"], attempts: "0", minutes: "0", mode: "questions", url: "", questions: [newQ()] };
   render();
 }
@@ -886,7 +886,7 @@ async function admSave() {
   const club = f.clubs.join("+");
   const item = A.kind === "event"
     ? { club, title: f.title, date: f.date, time: f.time, place: f.place, note: f.note, grade: gradeStr(f) }
-    : { club, type: f.type, title: f.title, description: f.description, url: f.url, lo: f.lo, date: f.date, grade: gradeStr(f) };
+    : { club, type: f.type, title: f.title, description: f.description, url: f.url, lo: f.lo, credit: f.credit, date: f.date, grade: gradeStr(f) };
   if (A.req && (f.clubs.length < 2 || !f.clubs.some((c) => myClubs().includes(c)))) { A.err = t("err_need_two"); render(true); return; }
   A.busy = true; render(true);
   try {
@@ -1116,7 +1116,7 @@ function adminForm() {
       + progressHtml()
       + `<div class="chips" style="margin-top:8px"><label class="chk"><input type="checkbox" data-abig="1"${A.big ? " checked" : ""}>${t("bigBox")}</label></div>`
       + (A.big ? `<div class="warn" style="text-align:start"><b>${t("bigTitle")}</b><ol style="margin:8px 0 0;padding-inline-start:20px"><li>${t("bigS1")}</li><li>${t("bigS2")}</li><li>${t("bigS3")}</li></ol></div>` + inp("url", t("pasteLink"), "url", 'dir="ltr" placeholder="https://drive.google.com/…"') : "")
-      + inp("description", t("fDesc"), "text", 'maxlength="300"') + inp("lo", t("fLo"), "text", 'maxlength="80"') + inp("date", t("fDateOpt"), "date");
+      + inp("description", t("fDesc"), "text", 'maxlength="300"') + inp("credit", t("fCredit"), "text", `maxlength="60" placeholder="${esc(t("fCreditPh"))}"`) + inp("lo", t("fLo"), "text", 'maxlength="80"') + inp("date", t("fDateOpt"), "date");
   const reqExtra = A.req ? `<p class="note" style="text-align:start">${t("reqHint")}</p>` : "";
   const reqNote = A.req ? inp("reqnote", t("reqNote"), "text", 'maxlength="300"') : "";
   const head = A.req ? t(ev ? "reqEvent" : "reqMat") : t(ev ? "fhEvent" : "fhRes");
