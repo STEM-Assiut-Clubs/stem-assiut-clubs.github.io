@@ -169,7 +169,7 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 45";
+const VERSION = "final version 46";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#5B2A9E", tint: "#F0E9FA" }, { id: "physics", color: "#0E4A8A", tint: "#E4EDF7" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
@@ -1962,16 +1962,30 @@ async function checkUpdate() {
     if (!v || v === VERSION) { sessionStorage.removeItem("updTry"); return; }
     // never interrupt someone who is typing, taking a quiz or editing
     if (S.adm?.form || S.adm?.qres || S.adm?.opens || S.qz?.state === "ready" || document.activeElement?.closest?.("input,textarea,select")) return;
-    if (sessionStorage.getItem("updTry") === v) return; // tried once this session already, avoid reload loops
-    sessionStorage.setItem("updTry", v);
-    await Promise.all(["index.html", "style.css", "app.js", "config.js", "manifest.webmanifest", "sw.js"].map((u) => fetch(u, { cache: "reload" }).catch(() => {})));
-    const regs = (await navigator.serviceWorker?.getRegistrations?.()) || [];
-    await Promise.all(regs.map((g) => g.unregister()));
-    for (const k of await caches.keys()) await caches.delete(k);
+    // GitHub's servers can keep handing out the old app.js for a few minutes after a release, so a reload too early
+    // brought back the old version and the app then stopped trying for the whole session. Now each file is fetched with
+    // a unique address (which skips those caches), app.js is checked to really be the new version, the fresh copies are
+    // put straight into the app's offline cache, and if GitHub isn't ready yet it simply tries again later.
+    const tries = JSON.parse(sessionStorage.getItem("updTry") || "{}");
+    if (tries.v === v && (tries.n >= 6 || Date.now() - tries.at < 60000)) return; // wait a minute between tries, max 6
+    sessionStorage.setItem("updTry", JSON.stringify({ v, n: tries.v === v ? tries.n + 1 : 1, at: Date.now() }));
+    const stamp = Date.now(), files = ["index.html", "style.css", "app.js", "config.js", "manifest.webmanifest"];
+    const got = await Promise.all(files.map((u) => fetch(u + "?u=" + stamp, { cache: "no-store" }).then((x) => (x.ok ? x : null)).catch(() => null)));
+    if (got.some((x) => !x)) return;
+    const appText = await got[2].clone().text();
+    if (!appText.includes(JSON.stringify(v))) return; // GitHub still serves the old app.js: try again in a minute
+    for (const k of await caches.keys()) {
+      const c = await caches.open(k);
+      await Promise.all(files.map((u, n) => c.put(u, got[n].clone())));
+      await c.put("./", got[0].clone());
+    }
+    await Promise.all(files.map((u) => fetch(u, { cache: "reload" }).catch(() => {}))); // the browser's own cache too
+    navigator.serviceWorker?.getRegistration?.().then((g) => g?.update()).catch(() => {});
     location.reload();
   } catch {}
 }
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((g) => g.update()).catch(() => {});
 setTimeout(checkUpdate, 1500);
+setInterval(() => { if (!document.hidden) checkUpdate(); }, 120000); // keep checking while the app stays open
 document.addEventListener("visibilitychange", () => { if (!document.hidden) checkUpdate(); });
 })();
