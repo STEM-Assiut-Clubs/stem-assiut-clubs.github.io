@@ -25,7 +25,7 @@ window.APP_CONFIG = {
   // أكبر حجم لملف يترفع من الجهاز (بالميجا). لازم يبقى نفس الرقم MAX_UPLOAD_MB في Code.gs.
   // Largest file (in MB) that can be uploaded from the device. Keep it equal to MAX_UPLOAD_MB in Code.gs.
   MAX_UPLOAD_MB: 25,
-  // Each club's colour is taken from its logo (Geology and Arabic have no logo yet: moss green for rocks, and gold).
+  // Each club's colour is taken from its logo (Arabic has no logo yet, so it stays gold).
   CLUBS: [
     { id: "chemistry", color: "#5B2A9E", tint: "#F0E9FA", logo: "icons/chemistry_logo.png" },
     { id: "physics",   color: "#0E4A8A", tint: "#E4EDF7", logo: "icons/physics_logo.png" },
@@ -33,7 +33,7 @@ window.APP_CONFIG = {
     { id: "mechanics", color: "#176B78", tint: "#E2F1F3", logo: "icons/mechanics_logo.png" },
     { id: "capstone",  color: "#C44A8A", tint: "#FBE6F1", logo: "icons/capstone_logo.png" },
     { id: "math",      color: "#34363C", tint: "#ECEDEF", logo: "icons/math_logo.png" },
-    { id: "geology",   color: "#4D7C3F", tint: "#EAF2E6", logo: "", glyph: "Ge" }, // logo coming: put the file in icons/ and set logo: "icons/geology_logo.png"
+    { id: "geology",   color: "#6E4A2E", tint: "#F5EDE3", logo: "icons/geology_logo.png" },
     { id: "english",   color: "#8E2430", tint: "#F8E8EA", logo: "icons/english_logo.png" },
     { id: "arabic",    color: "#8F6A00", tint: "#F8F0DA", logo: "", glyph: "ع" }, // logo coming: icons/arabic_logo.png
   ],

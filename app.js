@@ -169,7 +169,7 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 44";
+const VERSION = "final version 45";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#5B2A9E", tint: "#F0E9FA" }, { id: "physics", color: "#0E4A8A", tint: "#E4EDF7" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
@@ -854,12 +854,14 @@ const hsl = (h, s, l) => {
 const INDIGO_DARK = []; // every club now gets dark shades of its own logo colour
 // Clubs whose colours are close get pushed apart in dark mode: Deutsch is copper-orange and Arabic olive-gold;
 // Capstone is magenta-plum and English a wine red.
-const DARK_HUE = { deutsch: 22, arabic: 50, capstone: 322, english: 355 };
+const DARK_HUE = { deutsch: 16, geology: 30, arabic: 50, capstone: 322, english: 355 };
+// Geology is an earthy brown: calmer (less saturated) dark shades so it doesn't look like Deutsch's orange.
+const DARK_SAT = { geology: 16 };
 function clubDark(club) {
   const ci = clubInfo(club);
   if (!ci?.color || INDIGO_DARK.includes(club)) return null;
   const [h0, s0] = hexHsl(ci.color), h = DARK_HUE[club] ?? h0, s = s0, grey = s0 < 30; // geology is a grey-blue: keep its surfaces calm
-  const neutral = s0 < 12, ss = neutral ? 5 : grey ? 14 : 30; // Math's logo is charcoal: plain graphite greys
+  const neutral = s0 < 12, ss = DARK_SAT[club] ?? (neutral ? 5 : grey ? 14 : 30); // Math's logo is charcoal: plain graphite greys
   const surface = hsl(h, ss, 25);
   const accent = hsl(h, neutral ? 8 : grey ? 26 : Math.min(55, Math.max(42, s)), grey ? 48 : h > 35 && h < 200 ? 37 : 42); // deep enough for white text; greens/teals/yellows look brighter, so a bit darker
   return {
