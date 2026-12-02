@@ -169,7 +169,7 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 47";
+const VERSION = "final version 48";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#5B2A9E", tint: "#F0E9FA" }, { id: "physics", color: "#0E4A8A", tint: "#E4EDF7" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
@@ -1928,8 +1928,8 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("input", (e) => {
   if (e.target.id === "q") { S.q = e.target.value; render(true); }
-  // the reset code checks itself as soon as all 6 digits are typed or pasted
-  if (e.target.dataset?.fpcode !== undefined) { const v = e.target.value.replace(/\D/g, "").slice(0, 6); if (e.target.value !== v) e.target.value = v; if (v.length === 6 && !S.fp.busy) e.target.form?.requestSubmit(); }
+  // the reset code box keeps digits only; the student taps "Check the code" themselves
+  if (e.target.dataset?.fpcode !== undefined) { const v = e.target.value.replace(/\D/g, "").slice(0, 6); if (e.target.value !== v) e.target.value = v; }
 });
 document.addEventListener("submit", (e) => {
   if (e.target.id === "acct-form") { e.preventDefault(); submitAccount(e.target); }
