@@ -158,18 +158,18 @@ Object.assign(T.ar, { instTitle: "ثبّت التطبيق على موبايلك"
   instA1: "افتح الموقع في <b>Chrome</b>", instA2: "اضغط على النقط التلاتة <b>⋮</b> فوق على اليمين", instA3: "اختار <b>«تثبيت التطبيق»</b> أو «إضافة إلى الشاشة الرئيسية»", instA4: "هتلاقي الأيقونة على شاشتك وتفتحه زي أي تطبيق ✨",
   instI1: "افتح الموقع في <b>Safari</b> (مش Chrome)", instI2: "اضغط على زرار المشاركة <b>⎙</b> تحت", instI3: "انزل واضغط <b>«إضافة إلى الشاشة الرئيسية»</b>", instI4: "اضغط <b>إضافة</b> وبعدين افتح الأيقونة من شاشتك ✨", instOk: "تمام، فهمت", instClose: "إغلاق" });
 Object.assign(T.en, { email: "Personal email", emailConfirm: "Confirm email", emailNote: "We email you a code here if you forget your password. Type it carefully.", err_invalid_email: "That email doesn't look right.", err_email_mismatch: "The two emails don't match.",
-  forgotLink: "Forgot your password?", fpAdmin: "Can't get the code? Ask the main admin for a temporary password.", fpTitle: "Reset your password", fpIntro: "Type your username and we'll email you a 6-digit code.", fpSend: "Email me the code", fpSent: "We emailed a 6-digit code to", fpSpam: "Can't find it? Check Spam.", fpCode: "6-digit code", fpNewPw: "New password (6 or more characters)", fpReset: "Change my password", fpResend: "Send again", fpWait: "Wait a moment before asking again.", fpBack: "Back to sign in", fpDone: "Password changed ✓ Sign in with your new password.",
-  err_no_email: "No recovery email on that account. Ask the main admin to reset your password.", err_too_fast: "Too many requests. Try again in a while.", err_mail_quota: "Emails are paused for today. Ask the main admin.", err_mail_failed: "Couldn't send the email. Check the address or ask the main admin.", err_bad_code: "That code is wrong.", err_code_expired: "That code expired. Ask for a new one.",
+  forgotLink: "Forgot your password?", fpAdmin: "Can't get the code? Ask the main admin for a temporary password.", fpTitle: "Reset your password", fpIntro: "Type the recovery email you saved on your account. We'll send a 6-digit code to it.", fpSend: "Email me the code", fpSent: "We emailed a 6-digit code to", fpSpam: "Can't find it? Check Spam.", fpCode: "6-digit code", fpNewPw: "New password (6 or more characters)", fpReset: "Change my password", fpResend: "Send again", fpWait: "Wait a moment before asking again.", fpBack: "Back to sign in", fpDone: "Password changed ✓ Sign in with your new password.",
+  err_no_email: "No recovery email on that account. Ask the main admin to reset your password.", err_too_fast: "Too many requests. Try again in a while.", err_mail_quota: "Emails are paused for today. Ask the main admin.", err_mail_failed: "Couldn't send the email. Check the address or ask the main admin.", err_bad_code: "That code is wrong.", err_email_unknown: "No account has saved this email. Check it for typos, or ask the main admin to reset your password.", err_email_shared: "More than one account uses this email. Ask the main admin to reset your password.", err_email_taken: "Another account already uses this email. Use your own email.", fpLeft: "{n} tries left.", fpResendIn: "Send again in {n}s", fpYourUser: "Your username is", emHint: "Forgot your password one day? Tap \"Forgot your password?\" on the sign-in page and type this email.", fpEmailLbl: "Recovery email", fpNoEmail: "Never saved a recovery email? Ask the main admin for a temporary password.", err_code_expired: "That code expired. Ask for a new one.",
   emAddTitle: "Add your recovery email", emAddSub: "So you can reset your password by yourself if you forget it.", emHave: "Recovery email", emChange: "Change", emSave: "Save email", emSaved: "Email saved ✓", emPw: "Your current password" });
 Object.assign(T.ar, { email: "الإيميل الشخصي", emailConfirm: "تأكيد الإيميل", emailNote: "هنبعتلك عليه كود لو نسيت كلمة السر. اكتبه صح.", err_invalid_email: "الإيميل مش مظبوط.", err_email_mismatch: "الإيميلين مش زي بعض.",
-  forgotLink: "نسيت كلمة السر؟", fpAdmin: "الكود مش بيوصل؟ اطلب من الأدمن كلمة سر مؤقتة.", fpTitle: "استرجاع كلمة السر", fpIntro: "اكتب اسم المستخدم وهنبعتلك كود من ٦ أرقام على الإيميل.", fpSend: "ابعتلي الكود", fpSent: "بعتنا كود من ٦ أرقام على", fpSpam: "مش لاقيه؟ شوف الـ Spam.", fpCode: "الكود (٦ أرقام)", fpNewPw: "كلمة السر الجديدة (٦ حروف أو أكتر)", fpReset: "غيّر كلمة السر", fpResend: "ابعت تاني", fpWait: "استنى شوية قبل ما تطلب تاني.", fpBack: "رجوع لتسجيل الدخول", fpDone: "اتغيّرت كلمة السر ✓ سجّل دخولك بالجديدة.",
-  err_no_email: "مفيش إيميل استرجاع على الحساب ده. اطلب من الأدمن يعيد ضبط كلمة السر.", err_too_fast: "طلبات كتير. جرّب بعد شوية.", err_mail_quota: "الإيميلات واقفة النهارده. كلّم الأدمن.", err_mail_failed: "معرفناش نبعت الإيميل. راجع العنوان أو كلّم الأدمن.", err_bad_code: "الكود غلط.", err_code_expired: "الكود انتهى. اطلب كود جديد.",
+  forgotLink: "نسيت كلمة السر؟", fpAdmin: "الكود مش بيوصل؟ اطلب من الأدمن كلمة سر مؤقتة.", fpTitle: "استرجاع كلمة السر", fpIntro: "اكتب إيميل الاسترجاع اللي حفظته على حسابك، وهنبعتلك عليه كود من ٦ أرقام.", fpSend: "ابعتلي الكود", fpSent: "بعتنا كود من ٦ أرقام على", fpSpam: "مش لاقيه؟ شوف الـ Spam.", fpCode: "الكود (٦ أرقام)", fpNewPw: "كلمة السر الجديدة (٦ حروف أو أكتر)", fpReset: "غيّر كلمة السر", fpResend: "ابعت تاني", fpWait: "استنى شوية قبل ما تطلب تاني.", fpBack: "رجوع لتسجيل الدخول", fpDone: "اتغيّرت كلمة السر ✓ سجّل دخولك بالجديدة.",
+  err_no_email: "مفيش إيميل استرجاع على الحساب ده. اطلب من الأدمن يعيد ضبط كلمة السر.", err_too_fast: "طلبات كتير. جرّب بعد شوية.", err_mail_quota: "الإيميلات واقفة النهارده. كلّم الأدمن.", err_mail_failed: "معرفناش نبعت الإيميل. راجع العنوان أو كلّم الأدمن.", err_bad_code: "الكود غلط.", err_email_unknown: "مفيش حساب حافظ الإيميل ده. راجع الكتابة، أو اطلب من الأدمن يعيد ضبط كلمة السر.", err_email_shared: "أكتر من حساب مستخدم الإيميل ده. اطلب من الأدمن يعيد ضبط كلمة السر.", err_email_taken: "فيه حساب تاني مستخدم الإيميل ده. استخدم إيميلك انت.", fpLeft: "فاضل {n} محاولات.", fpResendIn: "ابعت تاني بعد {n} ث", fpYourUser: "اسم المستخدم بتاعك", emHint: "لو نسيت كلمة السر في يوم، دوس \"نسيت كلمة السر؟\" في صفحة الدخول واكتب الإيميل ده.", fpEmailLbl: "إيميل الاسترجاع", fpNoEmail: "محفظتش إيميل استرجاع قبل كده؟ اطلب من الأدمن كلمة سر مؤقتة.", err_code_expired: "الكود انتهى. اطلب كود جديد.",
   emAddTitle: "ضيف إيميل الاسترجاع", emAddSub: "عشان تقدر تسترجع كلمة السر لوحدك لو نسيتها.", emHave: "إيميل الاسترجاع", emChange: "تغيير", emSave: "احفظ الإيميل", emSaved: "اتحفظ الإيميل ✓", emPw: "كلمة السر الحالية" });
 Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code", fpOkCode: "Code is correct ✓", fpNewTitle: "Choose a new password" });
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 46";
+const VERSION = "final version 47";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#5B2A9E", tint: "#F0E9FA" }, { id: "physics", color: "#0E4A8A", tint: "#E4EDF7" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
@@ -478,30 +478,41 @@ function supportScreen() {
   <h2>${t("myQuestions")}</h2>${list}`;
 }
 // ---- forgot password (email code) ----
-S.fp = { step: 1, username: "", masked: "", err: "", busy: false, nextAt: 0 };
+const fpNew = () => ({ step: 1, email: "", masked: "", username: "", err: "", busy: false, nextAt: 0 });
+S.fp = fpNew();
 function forgotScreen() {
   const F = S.fp;
   const back = `<button class="linkbtn" data-fp="back">← ${t("fpBack")}</button>`;
   const err = F.err ? `<div class="warn" role="alert">${esc(F.err)}</div>` : "";
   if (F.step === 1) return `<p class="note" style="text-align:start">${back}</p><h2>${t("fpTitle")}</h2><form id="fp1-form" class="form"><p class="note" style="text-align:start;padding:0">${t("fpIntro")}</p>
-    <label for="fp-user">${t("username")}</label><input id="fp-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr" required value="${esc(F.username)}">
-    ${err}<button class="btn" type="submit"${F.busy ? " disabled" : ""}>${F.busy ? t("pleaseWait") : t("fpSend")}</button></form><p class="note">${t("fpAdmin")}</p>`;
+    <label for="fp-email">${t("fpEmailLbl")}</label><input id="fp-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" dir="ltr" required value="${esc(F.email)}" placeholder="name@gmail.com">
+    ${err}<button class="btn" type="submit"${F.busy ? " disabled" : ""}>${F.busy ? t("pleaseWait") : t("fpSend")}</button></form><p class="note">${t("fpNoEmail")}</p>`;
   if (F.step === 2) return `<p class="note" style="text-align:start">${back}</p><h2>${t("fpVerifyTitle")}</h2><form id="fp2-form" class="form">
     <div class="warn" role="status" style="background:#E8F6EC;border-color:#9AD3AB;color:#14532D">✓ ${t("fpSent")} <b dir="ltr">${esc(F.masked)}</b><br><small>${t("fpSpam")}</small></div>
-    <label for="fp-code">${t("fpCode")}</label><input id="fp-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" dir="ltr" required autofocus style="letter-spacing:.3em;font-size:22px;font-weight:700;text-align:center">
+    <label for="fp-code">${t("fpCode")}</label><input id="fp-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" dir="ltr" required autofocus data-fpcode style="letter-spacing:.3em;font-size:22px;font-weight:700;text-align:center">
     ${err}<button class="btn" type="submit"${F.busy ? " disabled" : ""}>${F.busy ? t("pleaseWait") : t("fpVerify")}</button></form>
-    <p class="note"><button class="linkbtn" data-fp="resend">${t("fpResend")}</button></p><p class="note">${t("fpAdmin")}</p>`;
+    <p class="note"><button class="linkbtn" data-fp="resend" id="fp-resend"${Date.now() < F.nextAt ? " disabled" : ""}>${Date.now() < F.nextAt ? t("fpResendIn").replace("{n}", Math.ceil((F.nextAt - Date.now()) / 1000)) : t("fpResend")}</button></p><p class="note">${t("fpAdmin")}</p>`;
   return `<p class="note" style="text-align:start">${back}</p><h2>${t("fpNewTitle")}</h2><form id="fp3-form" class="form">
-    <div class="warn" role="status" style="background:#E8F6EC;border-color:#9AD3AB;color:#14532D">${t("fpOkCode")}</div>
+    <div class="warn" role="status" style="background:#E8F6EC;border-color:#9AD3AB;color:#14532D">${t("fpOkCode")}${F.username ? `<br>${t("fpYourUser")}: <b dir="ltr">@${esc(F.username)}</b>` : ""}</div>
     <label for="fp-new">${t("fpNewPw")}</label><input id="fp-new" name="newPassword" type="password" autocomplete="new-password" minlength="6" maxlength="64" required autofocus>
     ${err}<button class="btn" type="submit"${F.busy ? " disabled" : ""}>${F.busy ? t("pleaseWait") : t("fpReset")}</button></form>`;
 }
-async function fpRequest(username) {
+let fpTimer = 0;
+function fpTick() { // counts down "Send again in 30s" without redrawing the page
+  clearInterval(fpTimer);
+  fpTimer = setInterval(() => {
+    const b = document.getElementById("fp-resend"), left = Math.ceil((S.fp.nextAt - Date.now()) / 1000);
+    if (!b) { clearInterval(fpTimer); return; }
+    if (left > 0) { b.disabled = true; b.textContent = t("fpResendIn").replace("{n}", left); }
+    else { b.disabled = false; b.textContent = t("fpResend"); clearInterval(fpTimer); }
+  }, 1000);
+}
+async function fpRequest(email) {
   const F = S.fp;
-  F.busy = true; F.err = ""; F.username = username; render();
+  F.busy = true; F.err = ""; F.email = email; render();
   try {
-    const r = await api("forgotRequest", { username });
-    if (r.ok) { F.step = 2; F.masked = r.email || ""; F.nextAt = Date.now() + 30000; }
+    const r = await api("forgotRequest", { email });
+    if (r.ok) { F.step = 2; F.masked = email; /* they just typed it, so show it in full */ F.nextAt = Date.now() + 30000; F.busy = false; render(); fpTick(); return; }
     else F.err = T[S.lang]["err_" + r.error] || t("err_generic");
   } catch { F.err = t("err_generic"); }
   F.busy = false; render();
@@ -510,9 +521,9 @@ async function fpVerify(form) {
   const F = S.fp, v = Object.fromEntries(new FormData(form));
   F.busy = true; F.err = ""; render();
   try {
-    const r = await api("forgotVerify", { username: F.username, code: v.code });
-    if (r.ok) { F.step = 3; F.ticket = r.ticket; }
-    else { F.err = T[S.lang]["err_" + r.error] || t("err_generic"); if (r.error === "code_expired") F.step = 2; }
+    const r = await api("forgotVerify", { email: F.email, code: v.code });
+    if (r.ok) { F.step = 3; F.ticket = r.ticket; F.username = r.username || ""; }
+    else { F.err = (T[S.lang]["err_" + r.error] || t("err_generic")) + (r.error === "bad_code" && r.left ? " " + t("fpLeft").replace("{n}", r.left) : ""); if (r.error === "code_expired") F.step = 2; }
   } catch { F.err = t("err_generic"); }
   F.busy = false; render();
 }
@@ -521,7 +532,7 @@ async function fpReset(form) {
   F.busy = true; F.err = ""; render();
   try {
     const r = await api("forgotReset", { ticket: F.ticket, newPassword: v.newPassword });
-    if (r.ok) { S.form = { ...S.form, username: F.username }; S.acct = { mode: "login", err: "", ok: t("fpDone") }; S.fp = { step: 1, username: "", masked: "", err: "", busy: false, nextAt: 0 }; render(); return; }
+    if (r.ok) { S.form = { ...S.form, username: r.username || F.username }; S.acct = { mode: "login", err: "", ok: t("fpDone") }; S.fp = fpNew(); render(); return; }
     F.err = T[S.lang]["err_" + r.error] || t("err_generic");
     if (r.error === "code_expired") F.step = 1;
   } catch { F.err = t("err_generic"); }
@@ -531,9 +542,9 @@ document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-fp]");
   if (!el) return;
   const v = el.dataset.fp;
-  if (v === "start") { S.fp = { step: 1, username: S.form.username || "", masked: "", err: "", busy: false, nextAt: 0 }; S.acct.mode = "forgot"; S.acct.err = ""; render(); }
+  if (v === "start") { S.fp = fpNew(); S.acct.mode = "forgot"; S.acct.err = ""; render(); }
   else if (v === "back") { S.acct.mode = "login"; render(); }
-  else if (v === "resend") { if (Date.now() < S.fp.nextAt) { toast(t("fpWait"), 2000); return; } fpRequest(S.fp.username); }
+  else if (v === "resend") { if (Date.now() < S.fp.nextAt) { toast(t("fpWait"), 2000); return; } fpRequest(S.fp.email); }
 });
 // ---- recovery email (Profile) ----
 function emailCard() {
@@ -545,7 +556,7 @@ function emailCard() {
     <label for="em-pw">${t("emPw")}</label><input id="em-pw" name="password" type="password" autocomplete="current-password" required>
     ${E.err ? `<div class="warn" role="alert">${esc(E.err)}</div>` : ""}<button class="btn" type="submit"${E.busy ? " disabled" : ""}>${t("emSave")}</button></form>`;
   if (!have) return `<div class="emcard"><b>🔑 ${t("emAddTitle")}</b><span>${t("emAddSub")}</span>${form}</div>`;
-  return `<details class="del"><summary style="color:inherit">${t("emHave")}: <span dir="ltr">${esc(S.user.email)}</span> ✓ · ${t("emChange")}</summary>${form}</details>`;
+  return `<details class="del"><summary style="color:inherit">${t("emHave")}: <span dir="ltr">${esc(S.user.email)}</span> ✓ · ${t("emChange")}</summary>${form}</details><p class="note" style="text-align:start;padding:0;margin-top:-4px">${t("emHint")}</p>`;
 }
 async function saveEmail(form) {
   const E = S.em || (S.em = { err: "", busy: false }), v = Object.fromEntries(new FormData(form));
@@ -1915,10 +1926,14 @@ document.addEventListener("click", (e) => {
   if (el.dataset.go === "support") loadSupport();
   if (el.dataset.go === "admin") loadAdminInbox();
 });
-document.addEventListener("input", (e) => { if (e.target.id === "q") { S.q = e.target.value; render(true); } });
+document.addEventListener("input", (e) => {
+  if (e.target.id === "q") { S.q = e.target.value; render(true); }
+  // the reset code checks itself as soon as all 6 digits are typed or pasted
+  if (e.target.dataset?.fpcode !== undefined) { const v = e.target.value.replace(/\D/g, "").slice(0, 6); if (e.target.value !== v) e.target.value = v; if (v.length === 6 && !S.fp.busy) e.target.form?.requestSubmit(); }
+});
 document.addEventListener("submit", (e) => {
   if (e.target.id === "acct-form") { e.preventDefault(); submitAccount(e.target); }
-  if (e.target.id === "fp1-form") { e.preventDefault(); fpRequest(String(new FormData(e.target).get("username") || "").trim().toLowerCase()); }
+  if (e.target.id === "fp1-form") { e.preventDefault(); fpRequest(String(new FormData(e.target).get("email") || "").trim().toLowerCase()); }
   if (e.target.id === "fp2-form") { e.preventDefault(); fpVerify(e.target); }
   if (e.target.id === "fp3-form") { e.preventDefault(); fpReset(e.target); }
   if (e.target.id === "em-form") { e.preventDefault(); saveEmail(e.target); }
