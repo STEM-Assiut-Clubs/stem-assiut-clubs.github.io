@@ -169,8 +169,8 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 43";
-const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#6D3FC7", tint: "#F1EBFC" }, { id: "physics", color: "#1F5FD1", tint: "#E8F0FD" }];
+const VERSION = "final version 44";
+const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#5B2A9E", tint: "#F0E9FA" }, { id: "physics", color: "#0E4A8A", tint: "#E4EDF7" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
 const clubInfo = (id) => CLUB_LIST.find((c) => c.id === id);
@@ -851,20 +851,20 @@ const hsl = (h, s, l) => {
   const f = (n) => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)))).toString(16).padStart(2, "0");
   return "#" + f(0) + f(8) + f(4);
 };
-const INDIGO_DARK = ["chemistry", "physics"];
+const INDIGO_DARK = []; // every club now gets dark shades of its own logo colour
 // Clubs whose colours are close get pushed apart in dark mode: Deutsch is copper-orange and Arabic olive-gold;
 // Capstone is magenta-plum and English a wine red.
-const DARK_HUE = { deutsch: 27, arabic: 54, capstone: 316, english: 352 };
+const DARK_HUE = { deutsch: 22, arabic: 50, capstone: 322, english: 355 };
 function clubDark(club) {
   const ci = clubInfo(club);
   if (!ci?.color || INDIGO_DARK.includes(club)) return null;
   const [h0, s0] = hexHsl(ci.color), h = DARK_HUE[club] ?? h0, s = s0, grey = s0 < 30; // geology is a grey-blue: keep its surfaces calm
-  const ss = grey ? 14 : 30;
+  const neutral = s0 < 12, ss = neutral ? 5 : grey ? 14 : 30; // Math's logo is charcoal: plain graphite greys
   const surface = hsl(h, ss, 25);
-  const accent = hsl(h, grey ? 26 : Math.min(55, Math.max(42, s)), grey ? 48 : h > 35 && h < 200 ? 37 : 42); // deep enough for white text; greens/teals/yellows look brighter, so a bit darker
+  const accent = hsl(h, neutral ? 8 : grey ? 26 : Math.min(55, Math.max(42, s)), grey ? 48 : h > 35 && h < 200 ? 37 : 42); // deep enough for white text; greens/teals/yellows look brighter, so a bit darker
   return {
     color: accent, tint: mixHex(accent, surface, 0.32),
-    vars: { "--bg": hsl(h, ss, 19), "--surface": surface, "--card": surface, "--soft": hsl(h, ss + 4, 14), "--line": hsl(h, ss - 4, 36), "--muted": hsl(h, grey ? 12 : 26, 80), "--ink": hsl(h, grey ? 10 : 30, 96) },
+    vars: { "--bg": hsl(h, ss, 19), "--surface": surface, "--card": surface, "--soft": hsl(h, ss + 4, 14), "--line": hsl(h, ss - 4, 36), "--muted": hsl(h, neutral ? 6 : grey ? 12 : 26, 80), "--ink": hsl(h, neutral ? 6 : grey ? 10 : 30, 96) },
   };
 }
 const DARK_VARS = ["--bg", "--surface", "--card", "--soft", "--line", "--muted", "--ink"];
