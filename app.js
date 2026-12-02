@@ -169,7 +169,7 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 52";
+const VERSION = "final version 53";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#5B2A9E", tint: "#F0E9FA" }, { id: "physics", color: "#0E4A8A", tint: "#E4EDF7" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
@@ -888,9 +888,9 @@ const SUPER_THEME_DARK = { color: "#6A60D0", tint: "#433D7E" }; // the near-blac
 const adminTheme = () => (isSuper() ? SUPER_THEME : clubInfo(roleClubs()[0]) || SUPER_THEME);
 const APP_THEME = { color: "#2B1B6B", tint: "#ECE9F8" };
 // The Profile page keeps one colour for each kind of account, whatever club is open:
-// main admin = slate, club admins = deep teal, Grade 10 students = blue, Grade 11 students = plum.
+// main admin = navy, club admins = deep teal, Grade 10 students = blue, Grade 11 students = plum.
 const PROFILE_THEMES = {
-  super: { color: "#1E293B", tint: "#E7EBF2", dark: { color: "#6A60D0", tint: "#433D7E" } },
+  super: { color: "#1D3F6E", tint: "#E6EDF6", navy: true }, // same navy as the main admin page
   club: { color: "#0F5E63", tint: "#E1F2F2", dark: { color: "#2A8C8F", tint: "#244F55" } },
   g10: { color: "#1E4FB8", tint: "#E6EEFB", dark: { color: "#4A78DA", tint: "#33427A" } },
   g11: { color: "#7A2C8C", tint: "#F4E8F7", dark: { color: "#A256B5", tint: "#4E3268" } },
@@ -1855,7 +1855,7 @@ function renderCore(keep) {
   const ci = clubInfo(S.club);
   const prof = S.tab === "account" && S.user ? PROFILE_THEMES[profileKind()] : null;
   let th = prof || (isAdmin() && !S.preview && S.tab === "admin" ? adminTheme() : !isAdmin() && ["account", "support"].includes(S.tab) ? APP_THEME : ci);
-  const cd = S.theme !== "dark" ? null : th === ci ? clubDark(S.club) : th === SUPER_THEME ? SUPER_DARK : null;
+  const cd = S.theme !== "dark" ? null : th === ci ? clubDark(S.club) : th === SUPER_THEME || th?.navy ? SUPER_DARK : null;
   if (S.theme === "dark") th = cd || (prof?.dark) || darkTheme(th);
   root.style.setProperty("--accent", th.color);
   if (cd) { root.style.setProperty("--tint", th.tint, "important"); DARK_VARS.forEach((k) => root.style.setProperty(k, cd.vars[k])); }
