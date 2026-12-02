@@ -7,13 +7,13 @@ const store = {
 };
 
 const T = {
-  en: { app: "STEM Assiut Clubs", tagline: "Your school clubs in one place", home: "Home", library: "Library", events: "Events", joint: "Joint",
+  en: { app: "STEM Assiut Students Club", tagline: "Your school clubs in one place", home: "Home", library: "Library", events: "Events", joint: "Joint",
     chemistry: "Chemistry", physics: "Physics", deutsch: "Deutsch", mechanics: "Mechanics", capstone: "Capstone", math: "Math", geology: "Geology", english: "English", arabic: "Arabic", extSite: "opens a website", next: "Next meeting", noNext: "No upcoming meetings yet", files: "Files", videos: "Videos", refs: "References",
     filesSub: "Notes, slides, worksheets", videosSub: "Lessons and lab demos", refsSub: "Links and further reading", jointSpace: "Joint space", jointSub: "Shared with other clubs",
     recent: "Recently added", all: "All", search: "Search the library", empty: "Nothing here yet.", upcoming: "Upcoming", jointTitle: "Where our clubs meet",
     jointBlurb: "Topics, events and materials your club shares with other clubs.", shared: "SHARED WITH OTHER CLUBS", sharedMaterials: "Shared materials", jointEvents: "Joint events",
     refreshing: "Refreshing…", updated: "Updated ✓", support: "Support", supportSub: "Ask us anything, we reply here", askTitle: "Ask the team", askPh: "Write your question…", send: "Send", sending: "Sending…", sentOk: "Sent. We will reply here.", myQuestions: "Your questions", teamReply: "Team reply", waiting: "Waiting for a reply", noQuestions: "No questions yet.", signInToAsk: "Sign in to contact the team", supportErr: "Could not load your questions.", err_empty: "Write your question first.", err_too_long: "Message is too long (max 500 characters).", err_too_fast: "You sent many messages. Try again in a little while.", offline: "You're offline. Showing the last saved content.", refresh: "Refresh", lang: "عربي", jointBadge: "Joint", account: "Profile", signIn: "Sign in", createAccount: "Create account", username: "Username", fullName: "Full name", password: "Password", signOut: "Sign out", myResults: "My results", noResults: "No results yet. Your score appears here a few minutes after you finish a quiz.", signInToSee: "Sign in to see your quiz results", signInFirst: "Sign in first to take this quiz", accountNote: "Only you can see your results. Use the same username when a quiz asks for it.", hello: "Signed in as", loadingRes: "Loading your results...", resultsErr: "Could not load results. Try again later.", err_invalid_username: "Username must be 3-20 letters, numbers, dot, dash or underscore.", err_invalid_password: "Password must be at least 6 characters.", err_invalid_name: "Please enter your name.", err_taken: "This username is already taken.", err_bad_credentials: "Wrong username or password.", err_locked: "Too many attempts. Try again in 10 minutes.", err_generic: "Something went wrong. Check your connection and try again.", pleaseWait: "Please wait...", accountSub: "Your private quiz results", quizTakeHint: "Sign in first", general: "General", items: "items", los: "LOs", losSub: "Files, videos and more, by LO", capConn: "Connection files", capConnSub: "Files, videos and more", capRes: "Resources", capResSub: "Links and further reading", refsTitle: "References", refsPageSub: "Links and further reading", back: "Back", download: "Download", downloading: "Downloading…", dlNote: "Download started. Big files can take a few minutes depending on your internet. Follow the progress in your phone's notifications and find the file in Downloads.", openExt: "Open in browser", revision: "Revision", revisionTitle: "Revision & Exams", revisionMaterial: "Revision files", exams: "Exams", revisionSub: "Summaries, revision files and exams", revisionAll: "Revision files and exams from your club and joint ones", quizzes: "Quizzes", quizzesSub: "Test yourself", quizTitle: "Quizzes", quizAll: "Quizzes from your club and joint quizzes" },
-  ar: { app: "STEM Assiut Clubs", tagline: "نوادي مدرستك في مكان واحد", home: "الرئيسية", library: "المكتبة", events: "المواعيد", joint: "مشترك",
+  ar: { app: "STEM Assiut Students Club", tagline: "نوادي مدرستك في مكان واحد", home: "الرئيسية", library: "المكتبة", events: "المواعيد", joint: "مشترك",
     chemistry: "الكيمياء", physics: "الفيزياء", deutsch: "الألماني", mechanics: "الميكانيكا", capstone: "الكابستون", math: "الرياضيات", geology: "الجيولوجيا", english: "الإنجليزي", arabic: "العربي", extSite: "بيفتح موقع", next: "الاجتماع القادم", noNext: "مفيش اجتماعات قادمة لسه", files: "ملفات", videos: "فيديوهات", refs: "مراجع",
     filesSub: "ملخصات وسلايدات وشيتات", videosSub: "شرح وتجارب معملية", refsSub: "لينكات وقراءة إضافية", jointSpace: "المساحة المشتركة", jointSub: "مشترك مع نوادي تانية",
     recent: "أُضيف حديثًا", all: "الكل", search: "ابحث في المكتبة", empty: "مفيش حاجة هنا لسه.", upcoming: "القادم", jointTitle: "حيث تلتقي نوادينا",
@@ -169,7 +169,7 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 48";
+const VERSION = "final version 49";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#5B2A9E", tint: "#F0E9FA" }, { id: "physics", color: "#0E4A8A", tint: "#E4EDF7" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
@@ -865,7 +865,7 @@ const hsl = (h, s, l) => {
 const INDIGO_DARK = []; // every club now gets dark shades of its own logo colour
 // Clubs whose colours are close get pushed apart in dark mode: Deutsch is copper-orange and Arabic olive-gold;
 // Capstone is magenta-plum and English a wine red.
-const DARK_HUE = { deutsch: 16, geology: 30, arabic: 50, capstone: 322, english: 355 };
+const DARK_HUE = { deutsch: 16, geology: 30, english: 44, arabic: 236, capstone: 322 };
 // Geology is an earthy brown: calmer (less saturated) dark shades so it doesn't look like Deutsch's orange.
 const DARK_SAT = { geology: 16 };
 function clubDark(club) {
@@ -1780,7 +1780,7 @@ function welcomeHtml(vis) {
   const card = (c) => `<button class="wc" data-club="${c.id}" data-go="home" style="--c:${c.color};--ct:${c.tint || "#F1EBFC"}">${glyph(c)}<b>${t(c.id)}</b><small>${t("welcomeNote")}</small></button>`;
   const ext = (c) => `<button class="wc" data-view="${esc(safeUrl(c.url))}" data-title="${esc(t(c.id))}" style="--c:${c.color};--ct:${c.tint || "#F1EBFC"}">${glyph(c)}<b>${t(c.id)} <span aria-hidden="true">↗</span></b><small>${t("extSite")}</small></button>`;
   const nm = S.user?.name ? " " + esc(String(S.user.name).split(" ")[0]) : "";
-  return `<div class="wel"><div class="wel-top"><span class="wel-brandrow"><img class="wel-logo" src="icons/club_logo.svg" alt=""><span class="wel-brand">${t("app")}</span></span><span><button class="wbtn" data-act="refresh" aria-label="${t("refresh")}">↻</button></span></div>
+  return `<div class="wel"><div class="wel-top"><span class="wel-brandrow"><img class="wel-logo" src="icons/app_logo.png" alt=""><span class="wel-brand">${t("app")}</span></span><span><button class="wbtn" data-act="refresh" aria-label="${t("refresh")}">↻</button></span></div>
     <div class="wel-hero"><h1>${t("welcomeHi")}${nm} 👋</h1><p>${t("tagline")}</p></div>
     ${installBanner()}
     <p class="wel-pick">${t("welcomePick")}</p>

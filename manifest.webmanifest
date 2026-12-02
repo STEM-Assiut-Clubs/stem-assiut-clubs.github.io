@@ -1,10 +1,10 @@
 {
-  "name": "STEM Assiut Clubs",
-  "short_name": "STEM Clubs",
+  "name": "STEM Assiut Students Club",
+  "short_name": "STEM Students",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0B1026",
+  "background_color": "#FFFFFF",
   "theme_color": "#1A1556",
   "icons": [
     {
