@@ -169,7 +169,7 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 40";
+const VERSION = "final version 41";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#6D3FC7", tint: "#F1EBFC" }, { id: "physics", color: "#1F5FD1", tint: "#E8F0FD" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
@@ -834,6 +834,37 @@ const clubName = (c) => (clubInfo(c) ? t(c) : c);
 const SUPER_THEME = { color: "#1E293B", tint: "#E7EBF2" };
 const mixHex = (a, b, k) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const x = p(a), y = p(b); return "#" + x.map((v, i) => Math.round(v * k + y[i] * (1 - k)).toString(16).padStart(2, "0")).join(""); };
 // in dark mode every club colour is calmed toward the indigo background so big coloured blocks do not glare
+// Dark mode for each club: the page, cards and lines take a soft dark shade of the club's own colour
+// (orange clubs get a warm brown, green clubs a deep green…) instead of the same indigo for everyone.
+// Chemistry and Physics already sit well on indigo, so they keep it.
+const hexHsl = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  if (!d) return [0, 0, l * 100];
+  const s = d / (1 - Math.abs(2 * l - 1));
+  const h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [(h * 60 + 360) % 360, s * 100, l * 100];
+};
+const hsl = (h, s, l) => {
+  s /= 100; l /= 100;
+  const k = (n) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+  const f = (n) => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, 9 - k(n), 1)))).toString(16).padStart(2, "0");
+  return "#" + f(0) + f(8) + f(4);
+};
+const INDIGO_DARK = ["chemistry", "physics"];
+function clubDark(club) {
+  const ci = clubInfo(club);
+  if (!ci?.color || INDIGO_DARK.includes(club)) return null;
+  const [h, s0] = hexHsl(ci.color), s = s0, grey = s0 < 30; // geology is a grey-blue: keep its surfaces calm
+  const ss = grey ? 14 : 30;
+  const surface = hsl(h, ss, 25);
+  const accent = hsl(h, grey ? 26 : Math.min(55, Math.max(42, s)), grey ? 48 : h > 35 && h < 200 ? 37 : 42); // deep enough for white text; greens/teals/yellows look brighter, so a bit darker
+  return {
+    color: accent, tint: mixHex(accent, surface, 0.32),
+    vars: { "--bg": hsl(h, ss, 19), "--surface": surface, "--card": surface, "--soft": hsl(h, ss + 4, 14), "--line": hsl(h, ss - 4, 36), "--muted": hsl(h, grey ? 12 : 26, 80), "--ink": hsl(h, grey ? 10 : 30, 96) },
+  };
+}
+const DARK_VARS = ["--bg", "--surface", "--card", "--soft", "--line", "--muted", "--ink"];
 const darkTheme = (th) => (th === SUPER_THEME || th === APP_THEME ? SUPER_THEME_DARK : { color: mixHex(th.color, "#8A82D0", 0.58), tint: mixHex(th.color, "#383269", 0.3) });
 const SUPER_THEME_DARK = { color: "#6A60D0", tint: "#433D7E" }; // the near-black admin colour is too heavy on the soft dark background
 const adminTheme = () => (isSuper() ? SUPER_THEME : clubInfo(roleClubs()[0]) || SUPER_THEME);
@@ -1779,10 +1810,13 @@ function renderCore(keep) {
   const root = document.documentElement;
   const ci = clubInfo(S.club);
   let th = isAdmin() && !S.preview && ["admin", "account"].includes(S.tab) ? adminTheme() : !isAdmin() && ["account", "support"].includes(S.tab) ? APP_THEME : ci;
-  if (S.theme === "dark") th = darkTheme(th);
-  root.style.setProperty("--accent", th.color); root.style.setProperty("--tint", th.tint || "#F1EBFC");
+  const cd = S.theme === "dark" && th === ci ? clubDark(S.club) : null;
+  if (S.theme === "dark") th = cd || darkTheme(th);
+  root.style.setProperty("--accent", th.color);
+  if (cd) { root.style.setProperty("--tint", th.tint, "important"); DARK_VARS.forEach((k) => root.style.setProperty(k, cd.vars[k])); }
+  else { root.style.setProperty("--tint", th.tint || "#F1EBFC"); DARK_VARS.forEach((k) => root.style.removeProperty(k)); }
   root.dataset.theme = S.theme; root.dataset.club = S.club; root.lang = S.lang; root.dir = S.lang === "ar" ? "rtl" : "ltr";
-  document.querySelector('meta[name="theme-color"]').content = S.theme === "dark" ? "#2B2657" : th.color;
+  document.querySelector('meta[name="theme-color"]').content = S.theme === "dark" ? (cd ? cd.vars["--bg"] : "#2B2657") : th.color;
   if (S.tab === "welcome") {
     document.querySelector('meta[name="theme-color"]').content = "#0B1026";
     document.getElementById("app").innerHTML = welcomeHtml(vis) + (isAdmin() ? navHtml() : "");

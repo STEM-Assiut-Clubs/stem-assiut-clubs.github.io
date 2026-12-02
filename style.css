@@ -285,7 +285,7 @@ input[type=file]{font:inherit;padding:10px 0}
 
 /* ===== Dark mode: a soft indigo, not black. The student picks it (moon button, or Account). ===== */
 :root[data-theme="dark"]{--bg:#2B2657;--surface:#383269;--soft:#231F4A;--line:#4F498C;--ink:#F2F0FB;--muted:#C8C3E6;--accent-fg:color-mix(in srgb,var(--accent) 50%,#fff);--tint:color-mix(in srgb,var(--accent) 30%,#383269) !important;--card:#383269;color-scheme:dark}
-:root[data-theme="dark"] body{background:#231F4A}
+:root[data-theme="dark"] body{background:var(--soft)}
 :root[data-theme="dark"] #app{background:var(--bg)}
 :root[data-theme="dark"] header,:root[data-theme="dark"] nav{background:var(--surface);border-color:var(--line)}
 :root[data-theme="dark"] nav button{color:var(--muted)}
@@ -301,7 +301,7 @@ input[type=file]{font:inherit;padding:10px 0}
 :root[data-theme="dark"] .hh .seg button{color:#fff}
 :root[data-theme="dark"] .hh .seg button.on{background:#fff;color:var(--accent)}
 :root[data-theme="dark"] .card,:root[data-theme="dark"] .tile,:root[data-theme="dark"] .lo,:root[data-theme="dark"] .opt,:root[data-theme="dark"] .chk,:root[data-theme="dark"] .chips button,:root[data-theme="dark"] input[type=search],:root[data-theme="dark"] .form input,:root[data-theme="dark"] .form select,:root[data-theme="dark"] .ta,:root[data-theme="dark"] textarea{background:var(--surface);color:var(--ink);border-color:var(--line)}
-:root[data-theme="dark"] ::placeholder{color:#A6A0CC}
+:root[data-theme="dark"] ::placeholder{color:color-mix(in srgb,var(--muted) 75%,var(--surface))}
 :root[data-theme="dark"] .ico,:root[data-theme="dark"] .chev{background:var(--tint);color:var(--accent-fg)}
 :root[data-theme="dark"] .tile svg{color:var(--accent-fg)}
 :root[data-theme="dark"] .opt:has(input:checked){background:var(--tint);border-color:var(--accent-fg)}
@@ -342,7 +342,7 @@ input[type=file]{font:inherit;padding:10px 0}
 @media (min-width:900px){.wel-logo{width:56px;height:56px}}
 
 /* dark mode, admin and account screens: calmer surfaces */
-:root[data-theme="dark"] .hero{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 60%,#2B2657))}
+:root[data-theme="dark"] .hero{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 60%,var(--bg)))}
 :root[data-theme="dark"] .adm-add .btn{background:var(--accent);color:#fff}
 :root[data-theme="dark"] .btn:not(.ghost){background:var(--accent);color:#fff}
 :root[data-theme="dark"] .note{color:var(--muted)}
