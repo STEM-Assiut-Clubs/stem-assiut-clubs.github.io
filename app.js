@@ -169,7 +169,7 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 53";
+const VERSION = "final version 54";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#5B2A9E", tint: "#F0E9FA" }, { id: "physics", color: "#0E4A8A", tint: "#E4EDF7" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
@@ -870,8 +870,8 @@ const DARK_HUE = { deutsch: 16, geology: 30, english: 44, arabic: 236, capstone:
 const DARK_SAT = { geology: 16 };
 // main admin page in dark mode: soft navy page with blue buttons
 const SUPER_DARK = { color: "#3F6FB0", tint: hsl(214, 30, 32), vars: { "--bg": hsl(214, 30, 19), "--surface": hsl(214, 30, 25), "--card": hsl(214, 30, 25), "--soft": hsl(214, 34, 14), "--line": hsl(214, 26, 36), "--muted": hsl(214, 26, 80), "--ink": hsl(214, 30, 96) } };
-function clubDark(club) {
-  const ci = clubInfo(club);
+function clubDark(club, color) { // also used with just a colour (Grade 10 / Grade 11 Profile pages)
+  const ci = color ? { color } : clubInfo(club);
   if (!ci?.color || INDIGO_DARK.includes(club)) return null;
   const [h0, s0] = hexHsl(ci.color), h = DARK_HUE[club] ?? h0, s = s0, grey = s0 < 30; // geology is a grey-blue: keep its surfaces calm
   const neutral = s0 < 12, ss = DARK_SAT[club] ?? (neutral ? 5 : grey ? 14 : 30); // Math's logo is charcoal: plain graphite greys
@@ -888,12 +888,11 @@ const SUPER_THEME_DARK = { color: "#6A60D0", tint: "#433D7E" }; // the near-blac
 const adminTheme = () => (isSuper() ? SUPER_THEME : clubInfo(roleClubs()[0]) || SUPER_THEME);
 const APP_THEME = { color: "#2B1B6B", tint: "#ECE9F8" };
 // The Profile page keeps one colour for each kind of account, whatever club is open:
-// main admin = navy, club admins = deep teal, Grade 10 students = blue, Grade 11 students = plum.
+// main admin = navy, club admins = their own club's colour, Grade 10 students = blue, Grade 11 students = teal.
 const PROFILE_THEMES = {
   super: { color: "#1D3F6E", tint: "#E6EDF6", navy: true }, // same navy as the main admin page
-  club: { color: "#0F5E63", tint: "#E1F2F2", dark: { color: "#2A8C8F", tint: "#244F55" } },
   g10: { color: "#1E4FB8", tint: "#E6EEFB", dark: { color: "#4A78DA", tint: "#33427A" } },
-  g11: { color: "#7A2C8C", tint: "#F4E8F7", dark: { color: "#A256B5", tint: "#4E3268" } },
+  g11: { color: "#0F5E63", tint: "#E1F2F2", dark: { color: "#2A8C8F", tint: "#244F55" } },
   student: { color: "#2B1B6B", tint: "#ECE9F8", dark: null },
 };
 const profileKind = () => (isSuper() ? "super" : isAdmin() ? "club" : String(S.user?.grade) === "10" ? "g10" : String(S.user?.grade) === "11" ? "g11" : "student");
@@ -1853,9 +1852,11 @@ function renderCore(keep) {
   const prev = keep ? document.querySelector("main")?.scrollTop : 0;
   const root = document.documentElement;
   const ci = clubInfo(S.club);
-  const prof = S.tab === "account" && S.user ? PROFILE_THEMES[profileKind()] : null;
+  const pk = S.tab === "account" && S.user ? profileKind() : "";
+  const prof = pk === "club" ? adminTheme() : pk ? PROFILE_THEMES[pk] : null; // a club admin's Profile wears their club's colour
   let th = prof || (isAdmin() && !S.preview && S.tab === "admin" ? adminTheme() : !isAdmin() && ["account", "support"].includes(S.tab) ? APP_THEME : ci);
-  const cd = S.theme !== "dark" ? null : th === ci ? clubDark(S.club) : th === SUPER_THEME || th?.navy ? SUPER_DARK : null;
+  // dark mode: any club colour (the open club, or a club admin's own club on Admin/Profile) gets that club's dark shades
+  const cd = S.theme !== "dark" ? null : th?.id && clubInfo(th.id) === th ? clubDark(th.id) : th === SUPER_THEME || th?.navy ? SUPER_DARK : pk === "g10" || pk === "g11" ? clubDark("", th.color) : null;
   if (S.theme === "dark") th = cd || (prof?.dark) || darkTheme(th);
   root.style.setProperty("--accent", th.color);
   if (cd) { root.style.setProperty("--tint", th.tint, "important"); DARK_VARS.forEach((k) => root.style.setProperty(k, cd.vars[k])); }
