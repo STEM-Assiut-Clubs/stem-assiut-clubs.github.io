@@ -169,7 +169,7 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 41";
+const VERSION = "final version 42";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#6D3FC7", tint: "#F1EBFC" }, { id: "physics", color: "#1F5FD1", tint: "#E8F0FD" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
@@ -852,10 +852,13 @@ const hsl = (h, s, l) => {
   return "#" + f(0) + f(8) + f(4);
 };
 const INDIGO_DARK = ["chemistry", "physics"];
+// Clubs whose colours are close get pushed apart in dark mode: Deutsch is copper-orange and Arabic olive-gold;
+// Capstone is magenta-plum and English a wine red.
+const DARK_HUE = { deutsch: 27, arabic: 54, capstone: 316, english: 352 };
 function clubDark(club) {
   const ci = clubInfo(club);
   if (!ci?.color || INDIGO_DARK.includes(club)) return null;
-  const [h, s0] = hexHsl(ci.color), s = s0, grey = s0 < 30; // geology is a grey-blue: keep its surfaces calm
+  const [h0, s0] = hexHsl(ci.color), h = DARK_HUE[club] ?? h0, s = s0, grey = s0 < 30; // geology is a grey-blue: keep its surfaces calm
   const ss = grey ? 14 : 30;
   const surface = hsl(h, ss, 25);
   const accent = hsl(h, grey ? 26 : Math.min(55, Math.max(42, s)), grey ? 48 : h > 35 && h < 200 ? 37 : 42); // deep enough for white text; greens/teals/yellows look brighter, so a bit darker
