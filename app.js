@@ -169,7 +169,7 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 50";
+const VERSION = "final version 51";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#5B2A9E", tint: "#F0E9FA" }, { id: "physics", color: "#0E4A8A", tint: "#E4EDF7" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
@@ -1820,9 +1820,25 @@ function render(keep) {
     }
   }
 }
+// Smoothness: a background refresh (new data arriving) waits while a finger is on the screen or the page is
+// still scrolling, so it never interrupts a swipe or a tap; and the page is only rebuilt when something changed.
+let touchAt = 0, touching = false, deferT = 0;
+addEventListener("touchstart", () => { touching = true; touchAt = Date.now(); }, { passive: true, capture: true });
+addEventListener("touchend", () => { touching = false; touchAt = Date.now(); }, { passive: true, capture: true });
+addEventListener("touchcancel", () => { touching = false; touchAt = Date.now(); }, { passive: true, capture: true });
+addEventListener("scroll", () => { touchAt = Date.now(); }, { passive: true, capture: true });
+let inputAt = 0; // taps, typing and choices: a redraw right after one of these is the answer to it, so it never waits
+["click", "change", "input", "submit", "keydown"].forEach((ev) => addEventListener(ev, () => { inputAt = Date.now(); }, { capture: true, passive: true }));
+const busyHands = () => Date.now() - inputAt > 400 && (touching || Date.now() - touchAt < 450);
+function setHTML(el, html) { // skip the rebuild when the page would come out exactly the same
+  if (el._html === html) return false;
+  el.innerHTML = html; el._html = html; return true;
+}
 function renderCore(keep) {
   // a background refresh must never drop the keyboard or wipe what someone is typing
   if (keep && document.activeElement?.closest?.("[data-pw],[data-ar],[data-af],[data-aq],[data-qzt],#f-user,#f-name,#f-pass,#f-msg")) return;
+  if (keep && busyHands()) { clearTimeout(deferT); deferT = setTimeout(() => render(true), 500); return; }
+  clearTimeout(deferT);
   const vis = visClubs();
   if (vis.length && !vis.some((c) => c.id === S.club)) { S.club = vis[0].id; store.set("club", S.club); }
   if (GRADES.length && !GRADES.includes(S.grade)) S.grade = GRADES[0];
@@ -1846,7 +1862,7 @@ function renderCore(keep) {
   document.querySelector('meta[name="theme-color"]').content = S.theme === "dark" ? (cd ? cd.vars["--bg"] : "#2B2657") : th.color;
   if (S.tab === "welcome") {
     document.querySelector('meta[name="theme-color"]').content = "#0B1026";
-    document.getElementById("app").innerHTML = welcomeHtml(vis) + (isAdmin() ? navHtml() : "");
+    setHTML(document.getElementById("app"), welcomeHtml(vis) + (isAdmin() ? navHtml() : ""));
     syncHistory();
     return;
   }
@@ -1867,13 +1883,15 @@ function renderCore(keep) {
   if (fm) S.draft = fm.value;
   const keepFocusQ = document.activeElement?.id === "q";
   const notices = (S.live ? "" : `<div class="warn">${t("offline")}</div>`) + previewBar();
-  app.innerHTML = `${S.tab === "home" ? "" : `<header><div class="top">${back}${logo}<div class="t"><div class="title">${titles[S.tab]}</div><div class="sub">${subs[S.tab]}</div></div>
+  const changed = setHTML(app, `${S.tab === "home" ? "" : `<header><div class="top">${back}${logo}<div class="t"><div class="title">${titles[S.tab]}</div><div class="sub">${subs[S.tab]}</div></div>
     ${S.tab === "account" || gate() ? "" : `<button class="icon-btn" data-act="theme" aria-label="${t("themeTitle")}">${icon(S.theme === "dark" ? "sun" : "moon", 20)}</button>`}${S.tab === "account" ? "" : `<button class="icon-btn" data-act="refresh" aria-label="${t("refresh")}">↻</button>`}${S.tab === "admin" || gate() ? `<button class="icon-btn" data-act="lang">${t("lang")}</button>` : ""}</div>
   </header>`}
   <main data-tab="${S.tab}">${S.tab === "home" ? home(notices) : notices + gradeBar() + screens[S.tab]()}</main>
-  ${navHtml()}`;
-  if (prev) document.querySelector("main").scrollTop = prev;
-  document.querySelector(".switch button.on")?.scrollIntoView({ inline: "center", block: "nearest" });
+  ${navHtml()}`);
+  if (changed) {
+    if (prev) document.querySelector("main").scrollTop = prev;
+    document.querySelector(".switch button.on")?.scrollIntoView({ inline: "center", block: "nearest" });
+  }
   if (keepFocusQ) { const q = document.getElementById("q"); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
   paintProg();
   syncHistory();
