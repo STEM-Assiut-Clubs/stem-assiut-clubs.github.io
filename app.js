@@ -169,7 +169,7 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 42";
+const VERSION = "final version 43";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#6D3FC7", tint: "#F1EBFC" }, { id: "physics", color: "#1F5FD1", tint: "#E8F0FD" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
@@ -407,7 +407,7 @@ async function submitAccount(form) {
   btn.disabled = true; btn.textContent = t("pleaseWait");
   try {
     const r = await api(reg ? "register" : "login", { username: v.username, name: v.name, password: v.password, ...(reg ? { grade: v.grade, email: v.email, email2: v.email2 } : {}) });
-    if (r.ok) { setUser({ username: r.username, name: r.name, token: r.token, role: r.role || null, temp: !!r.mustChange, email: r.email || "" }); S.acct.err = ""; S.form = {}; S.tab = isAdmin() ? "admin" : "welcome"; render(); loadAll(); loadResults(); loadSupport(); refreshMe().then(loadAdminInbox); return; }
+    if (r.ok) { setUser({ username: r.username, name: r.name, token: r.token, role: r.role || null, temp: !!r.mustChange, email: r.email || "", grade: r.grade || "" }); S.acct.err = ""; S.form = {}; S.tab = isAdmin() ? "admin" : "welcome"; render(); loadAll(); loadResults(); loadSupport(); refreshMe().then(loadAdminInbox); return; }
     S.acct.err = T[S.lang]["err_" + r.error] || t("err_generic");
   } catch { S.acct.err = t("err_generic"); }
   render();
@@ -872,6 +872,16 @@ const darkTheme = (th) => (th === SUPER_THEME || th === APP_THEME ? SUPER_THEME_
 const SUPER_THEME_DARK = { color: "#6A60D0", tint: "#433D7E" }; // the near-black admin colour is too heavy on the soft dark background
 const adminTheme = () => (isSuper() ? SUPER_THEME : clubInfo(roleClubs()[0]) || SUPER_THEME);
 const APP_THEME = { color: "#2B1B6B", tint: "#ECE9F8" };
+// The Profile page keeps one colour for each kind of account, whatever club is open:
+// main admin = slate, club admins = deep teal, Grade 10 students = blue, Grade 11 students = plum.
+const PROFILE_THEMES = {
+  super: { color: "#1E293B", tint: "#E7EBF2", dark: { color: "#6A60D0", tint: "#433D7E" } },
+  club: { color: "#0F5E63", tint: "#E1F2F2", dark: { color: "#2A8C8F", tint: "#244F55" } },
+  g10: { color: "#1E4FB8", tint: "#E6EEFB", dark: { color: "#4A78DA", tint: "#33427A" } },
+  g11: { color: "#7A2C8C", tint: "#F4E8F7", dark: { color: "#A256B5", tint: "#4E3268" } },
+  student: { color: "#2B1B6B", tint: "#ECE9F8", dark: null },
+};
+const profileKind = () => (isSuper() ? "super" : isAdmin() ? "club" : String(S.user?.grade) === "10" ? "g10" : String(S.user?.grade) === "11" ? "g11" : "student");
 const roleLabel = (r) => (!r ? t("student") : r.super ? t("roleSuper") : (r.clubs || []).map(clubName).join(" + ") || t("student"));
 const parseRoleStr = (str) => { const o = { super: false, clubs: [] }; String(str || "").split(/[+,&\/|;؛\s]+/).forEach((p) => { p = p.trim().toLowerCase(); if (p === "super") o.super = true; else if (p && !o.clubs.includes(p)) o.clubs.push(p); }); return o; };
 const TYPE_KEY = { file: "files", video: "videos", reference: "refs", quiz: "quizzes", revision: "revisionMaterial", exam: "exams" };
@@ -893,7 +903,7 @@ async function refreshMe() {
     const r = await api("me", { token: S.user.token });
     if (r.ok) {
       const before = JSON.stringify(S.user.role);
-      setUser({ ...S.user, name: r.name, role: r.role || null, temp: !!r.mustChange, email: r.email || "" });
+      setUser({ ...S.user, name: r.name, role: r.role || null, temp: !!r.mustChange, email: r.email || "", grade: r.grade ?? S.user.grade ?? "" });
       if (before !== JSON.stringify(S.user.role)) await loadAll(); else render(true);
     } else if (r.error === "auth") signOut();
   } catch {}
@@ -1812,9 +1822,10 @@ function renderCore(keep) {
   const prev = keep ? document.querySelector("main")?.scrollTop : 0;
   const root = document.documentElement;
   const ci = clubInfo(S.club);
-  let th = isAdmin() && !S.preview && ["admin", "account"].includes(S.tab) ? adminTheme() : !isAdmin() && ["account", "support"].includes(S.tab) ? APP_THEME : ci;
+  const prof = S.tab === "account" && S.user ? PROFILE_THEMES[profileKind()] : null;
+  let th = prof || (isAdmin() && !S.preview && S.tab === "admin" ? adminTheme() : !isAdmin() && ["account", "support"].includes(S.tab) ? APP_THEME : ci);
   const cd = S.theme === "dark" && th === ci ? clubDark(S.club) : null;
-  if (S.theme === "dark") th = cd || darkTheme(th);
+  if (S.theme === "dark") th = cd || (prof?.dark) || darkTheme(th);
   root.style.setProperty("--accent", th.color);
   if (cd) { root.style.setProperty("--tint", th.tint, "important"); DARK_VARS.forEach((k) => root.style.setProperty(k, cd.vars[k])); }
   else { root.style.setProperty("--tint", th.tint || "#F1EBFC"); DARK_VARS.forEach((k) => root.style.removeProperty(k)); }
