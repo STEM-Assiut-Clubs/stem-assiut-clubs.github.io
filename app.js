@@ -169,7 +169,7 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 51";
+const VERSION = "final version 52";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#5B2A9E", tint: "#F0E9FA" }, { id: "physics", color: "#0E4A8A", tint: "#E4EDF7" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
@@ -842,7 +842,7 @@ const myClubs = () => (isSuper() ? CLUB_LIST.map((c) => c.id) : roleClubs());
 const canManage = (x) => isAdmin() && (isSuper() || (x.clubs.length > 0 && !x.clubs.includes("*") && x.clubs.every((c) => (S.user.role.clubs || []).includes(c))));
 const clubName = (c) => (clubInfo(c) ? t(c) : c);
 // the admin area is coloured by who is signed in: a club's admin gets that club's colour, the main admin gets a colour no club uses
-const SUPER_THEME = { color: "#1E293B", tint: "#E7EBF2" };
+const SUPER_THEME = { color: "#1D3F6E", tint: "#E6EDF6" }; // main admin page: the navy of the app logo
 const mixHex = (a, b, k) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const x = p(a), y = p(b); return "#" + x.map((v, i) => Math.round(v * k + y[i] * (1 - k)).toString(16).padStart(2, "0")).join(""); };
 // in dark mode every club colour is calmed toward the indigo background so big coloured blocks do not glare
 // Dark mode for each club: the page, cards and lines take a soft dark shade of the club's own colour
@@ -868,6 +868,8 @@ const INDIGO_DARK = []; // every club now gets dark shades of its own logo colou
 const DARK_HUE = { deutsch: 16, geology: 30, english: 44, arabic: 236, capstone: 322 };
 // Geology is an earthy brown: calmer (less saturated) dark shades so it doesn't look like Deutsch's orange.
 const DARK_SAT = { geology: 16 };
+// main admin page in dark mode: soft navy page with blue buttons
+const SUPER_DARK = { color: "#3F6FB0", tint: hsl(214, 30, 32), vars: { "--bg": hsl(214, 30, 19), "--surface": hsl(214, 30, 25), "--card": hsl(214, 30, 25), "--soft": hsl(214, 34, 14), "--line": hsl(214, 26, 36), "--muted": hsl(214, 26, 80), "--ink": hsl(214, 30, 96) } };
 function clubDark(club) {
   const ci = clubInfo(club);
   if (!ci?.color || INDIGO_DARK.includes(club)) return null;
@@ -881,7 +883,7 @@ function clubDark(club) {
   };
 }
 const DARK_VARS = ["--bg", "--surface", "--card", "--soft", "--line", "--muted", "--ink"];
-const darkTheme = (th) => (th === SUPER_THEME || th === APP_THEME ? SUPER_THEME_DARK : { color: mixHex(th.color, "#8A82D0", 0.58), tint: mixHex(th.color, "#383269", 0.3) });
+const darkTheme = (th) => (th === APP_THEME ? SUPER_THEME_DARK : { color: mixHex(th.color, "#8A82D0", 0.58), tint: mixHex(th.color, "#383269", 0.3) });
 const SUPER_THEME_DARK = { color: "#6A60D0", tint: "#433D7E" }; // the near-black admin colour is too heavy on the soft dark background
 const adminTheme = () => (isSuper() ? SUPER_THEME : clubInfo(roleClubs()[0]) || SUPER_THEME);
 const APP_THEME = { color: "#2B1B6B", tint: "#ECE9F8" };
@@ -1853,7 +1855,7 @@ function renderCore(keep) {
   const ci = clubInfo(S.club);
   const prof = S.tab === "account" && S.user ? PROFILE_THEMES[profileKind()] : null;
   let th = prof || (isAdmin() && !S.preview && S.tab === "admin" ? adminTheme() : !isAdmin() && ["account", "support"].includes(S.tab) ? APP_THEME : ci);
-  const cd = S.theme === "dark" && th === ci ? clubDark(S.club) : null;
+  const cd = S.theme !== "dark" ? null : th === ci ? clubDark(S.club) : th === SUPER_THEME ? SUPER_DARK : null;
   if (S.theme === "dark") th = cd || (prof?.dark) || darkTheme(th);
   root.style.setProperty("--accent", th.color);
   if (cd) { root.style.setProperty("--tint", th.tint, "important"); DARK_VARS.forEach((k) => root.style.setProperty(k, cd.vars[k])); }
