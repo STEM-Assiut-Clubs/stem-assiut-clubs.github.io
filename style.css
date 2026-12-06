@@ -494,3 +494,7 @@ textarea.qz-text{resize:vertical}
 .tm-lead span{display:flex;flex-direction:column;gap:2px}.tm-lead small{color:var(--muted);font-size:12.5px;font-weight:400}
 .team-card .grow{display:flex;flex-direction:column;gap:2px}.team-card .tm-members{font-size:12px;color:var(--muted)}
 .tm-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}.tm-row small{color:var(--muted)}
+
+.round-box{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px dashed var(--line);border-radius:16px;margin-top:10px}
+.round-box.shown{border-style:solid;border-color:#E0A82E;background:color-mix(in srgb,#E0A82E 7%,transparent)}
+.round-head{display:flex;align-items:center;gap:10px}.round-head .grow{display:flex;flex-direction:column}.round-head span{font-size:12.5px;color:var(--muted)}
