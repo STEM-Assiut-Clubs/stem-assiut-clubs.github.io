@@ -63,7 +63,7 @@ Object.assign(T.en, {
   qzRight: "Correct", qzWrong: "Wrong", qzCorrectAns: "Correct answer", qzYour: "Your answer", qzLoadErr: "Couldn't open this quiz.", qzNoAnswer: "No answer",
   err_attempts_done: "You've used all your attempts for this quiz.", err_invalid_questions: "Each question needs text, at least 2 options and one correct answer.",
   addQuiz: "+ Quiz", fhQuiz: "Quiz", question: "Question", option: "Option", correctMark: "Correct answer", addQuestion: "+ Question", addOption: "+ Option",
-  explainLbl: "Explanation (optional)", opens: "Opens", noOpens: "Nobody has opened this link yet.", opensSum: "{n} opens by {p} students", results: "Results", noAttempts: "Nobody has taken this quiz yet.", qtMcq: "Multiple choice", qtShort: "Short answer", qtLong: "Paragraph", qTypeLbl: "Question type", qPicAdd: "Add a picture", qPicRemove: "Remove picture", qPicAlt: "Question picture", qPicType: "Pictures must be PNG or JPG.", qPicBig: "The picture is too big (max 8 MB).", qTextOpt: "Question text (optional with a picture)", qtShortPrev: "Students type a short answer here", qtLongPrev: "Students write a paragraph here", qModel: "Model answer (only admins see it, optional)", qModelShort: "Model answer", qWrittenNote: "Written answers are marked by an admin from the Results screen.", qzShortPh: "Your answer", qzLongPh: "Write your answer…", qzPendingOne: "Waiting for marking", qzPendingShort: "some answers waiting for marking", qzPendingNote: "{n} written answer(s) will be marked by the admin. Your score will go up if they are right.", qaMarkRight: "Right", qaMarkWrong: "Wrong", qaToMark: "{n} to mark", qPoints: "Points", qdTitle: "Delete this quiz?", qdBody: "You can also delete every student's answers and scores for this quiz. That can't be undone.", qdAll: "Delete quiz and responses", qdQuiz: "Delete quiz only, keep responses", qdDone: "Quiz deleted with {n} responses", qPicUploading: "Saving the picture to Drive…", qTotal: "Total: {n} points", qPt1: "1 point", qPtN: "{n} points", qaPicked: "Answered", qaRight: "Right answer", qaNone: "No answer", qaLate: "Time ran out", qaByStudent: "By student", qaByQuestion: "By question", qaTap: "Tap a student to see their answers.", qaRightCount: "{n} of {t} got it right", qSection: "Quizzes",
+  explainLbl: "Explanation (optional)", opens: "Opens", noOpens: "Nobody has opened this link yet.", opensSum: "{n} opens by {p} students", results: "Results", noAttempts: "Nobody has taken this quiz yet.", qtMcq: "Multiple choice", qtShort: "Short answer", qtLong: "Paragraph", qTypeLbl: "Question type", qPicAdd: "Add a picture", qPicRemove: "Remove picture", qPicAlt: "Question picture", qPicType: "Pictures must be PNG or JPG.", qPicBig: "The picture is too big (max 8 MB).", qTextOpt: "Question text (optional with a picture)", qtShortPrev: "Students type a short answer here", qtLongPrev: "Students write a paragraph here", qModel: "Model answer (only admins see it, optional)", qModelShort: "Model answer", qWrittenNote: "Written answers are marked by an admin from the Results screen.", qzShortPh: "Your answer", qzLongPh: "Write your answer…", qzPendingOne: "Waiting for marking", qzPendingShort: "some answers waiting for marking", qzPendingNote: "{n} written answer(s) will be marked by the admin. Your score will go up if they are right.", qaMarkRight: "Right", qaMarkWrong: "Wrong", qaToMark: "{n} to mark", qPoints: "Points", adm_comp: "Competition", compWord: "COMPETITION", compSub: "School competition", compJoin: "Join", compView: "Open", compOpenN: "{n} quizzes to take", compSoon: "Quizzes coming soon", compClosed: "The competition is closed.", compClosedShort: "Closed", compOffAdmin: "Hidden from students (turned off)", compCloses: "Closes {d}", compBlurb: "Answer the quizzes to show your level", compQuizzes: "Competition quizzes", compNone: "No quizzes yet. Check back soon.", compStart: "Start", compSent: "Submitted ✓", compPrivate: "Your answers go to the admins only. Scores and right answers are not shown.", compSignIn: "Sign in to take part.", compBack: "Back to the competition", compDoneTitle: "Your answers were submitted", compDoneBody: "Thank you! The admins will check them and announce the results.", compOnLbl: "Competition on", compOnYes: "Students can see it on the welcome page", compOnNo: "Hidden from students", compNameLbl: "Competition name", compClosesLbl: "Closing day (optional)", compClosesHint: "After this day students can't start a quiz. Leave empty to keep it open.", compAddQuiz: "+ Competition quiz", compRanking: "Ranking", compAdminNote: "Only the main admin sees this tab, the scores and the ranking.", compFormNote: "This quiz is for the school competition (not a club). Students won't see their score or the right answers.", compRankNote: "Each student's best try at every competition quiz, added up. Written answers count once you mark them.", compDoneN: "{n} quizzes", grade10: "Grade 10", grade11: "Grade 11", allGrades: "All", saved: "Saved ✓", err_comp_closed: "The competition is closed.", qdTitle: "Delete this quiz?", qdBody: "You can also delete every student's answers and scores for this quiz. That can't be undone.", qdAll: "Delete quiz and responses", qdQuiz: "Delete quiz only, keep responses", qdDone: "Quiz deleted with {n} responses", qPicUploading: "Saving the picture to Drive…", qTotal: "Total: {n} points", qPt1: "1 point", qPtN: "{n} points", qaPicked: "Answered", qaRight: "Right answer", qaNone: "No answer", qaLate: "Time ran out", qaByStudent: "By student", qaByQuestion: "By question", qaTap: "Tap a student to see their answers.", qaRightCount: "{n} of {t} got it right", qSection: "Quizzes",
   uploadFile: `Pick a file from your device (max ${MAX_MB} MB)`, uploading: "Uploading…", bigBox: `File bigger than ${MAX_MB} MB`, pasteLink: "Paste the link here", bigTitle: "Add it from Google Drive:", bigS1: "Upload the file to your Google Drive.", bigS2: "Tap Share and set it to “Anyone with the link” (Viewer).", bigS3: "Copy the link and paste it below, then save.", deleteAcct: "Delete account", confirmDelete: "Delete this account for good? The person will be signed out and their quiz results stay in the sheet.", userDeleted: "Account deleted", err_is_super: "Remove their main-admin role first, then delete the account.", langTitle: "Language", welcomeHi: "Welcome", welcomePick: "Pick a club to see its grade 10 and 11 content", allClubs: "All clubs", welcomeNote: "Grades 10 · 11", err_no_file: "Choose a file from your device first.", upPrep: "Preparing the file…", upSaving: "Saving to Drive…", uploaded: "Uploaded ✓", err_too_big: `File is too big (max ${MAX_MB} MB).`, err_invalid_file: "This file type isn't allowed.",
   reqTitle: "Shared sessions", reqEvent: "Request shared event", reqMat: "Request shared material", reqNote: "Note to the main admin (optional)", reqSend: "Send request",
   reqSent: "Request sent ✓", reqHint: "A session shared between clubs needs the main admin's approval. Pick your club plus the other clubs.",
@@ -79,7 +79,7 @@ Object.assign(T.ar, {
   qzRight: "صح", qzWrong: "غلط", qzCorrectAns: "الإجابة الصح", qzYour: "إجابتك", qzLoadErr: "مقدرناش نفتح الكويز ده.", qzNoAnswer: "من غير إجابة",
   err_attempts_done: "خلّصت كل محاولاتك في الكويز ده.", err_invalid_questions: "كل سؤال لازم يبقى له نص واختيارين على الأقل وإجابة صح واحدة.",
   addQuiz: "+ كويز", fhQuiz: "كويز", question: "سؤال", option: "اختيار", correctMark: "الإجابة الصح", addQuestion: "+ سؤال", addOption: "+ اختيار",
-  explainLbl: "شرح (اختياري)", opens: "الفتحات", noOpens: "لسه محدش فتح اللينك ده.", opensSum: "{n} فتحة من {p} طالب", results: "النتائج", noAttempts: "لسه محدش حل الكويز ده.", qtMcq: "اختيار من متعدد", qtShort: "إجابة قصيرة", qtLong: "فقرة", qTypeLbl: "نوع السؤال", qPicAdd: "ضيف صورة", qPicRemove: "شيل الصورة", qPicAlt: "صورة السؤال", qPicType: "الصورة لازم تكون PNG أو JPG.", qPicBig: "الصورة كبيرة أوي (أقصى حاجة 8 ميجا).", qTextOpt: "نص السؤال (اختياري لو فيه صورة)", qtShortPrev: "الطالب يكتب إجابة قصيرة هنا", qtLongPrev: "الطالب يكتب فقرة هنا", qModel: "الإجابة النموذجية (الأدمن بس يشوفها، اختياري)", qModelShort: "الإجابة النموذجية", qWrittenNote: "الإجابات المكتوبة الأدمن بيصححها من شاشة النتائج.", qzShortPh: "إجابتك", qzLongPh: "اكتب إجابتك…", qzPendingOne: "مستني التصحيح", qzPendingShort: "فيه إجابات مستنية التصحيح", qzPendingNote: "{n} إجابة مكتوبة الأدمن هيصححها. درجتك هتزيد لو صح.", qaMarkRight: "صح", qaMarkWrong: "غلط", qaToMark: "{n} للتصحيح", qPoints: "الدرجات", qdTitle: "تمسح الكويز ده؟", qdBody: "تقدر كمان تمسح كل إجابات ودرجات الطلبة في الكويز ده. ده مش هيتلغي بعد كده.", qdAll: "امسح الكويز والإجابات", qdQuiz: "امسح الكويز بس، وسيب الإجابات", qdDone: "اتمسح الكويز مع {n} إجابة", qPicUploading: "جاري حفظ الصورة على الدرايف…", qTotal: "المجموع: {n} درجة", qPt1: "درجة واحدة", qPtN: "{n} درجات", qaPicked: "إجابته", qaRight: "الإجابة الصح", qaNone: "مجاوبش", qaLate: "الوقت خلص", qaByStudent: "حسب الطالب", qaByQuestion: "حسب السؤال", qaTap: "دوس على أي طالب عشان تشوف إجاباته.", qaRightCount: "{n} من {t} جاوبوا صح", qSection: "الكويزات",
+  explainLbl: "شرح (اختياري)", opens: "الفتحات", noOpens: "لسه محدش فتح اللينك ده.", opensSum: "{n} فتحة من {p} طالب", results: "النتائج", noAttempts: "لسه محدش حل الكويز ده.", qtMcq: "اختيار من متعدد", qtShort: "إجابة قصيرة", qtLong: "فقرة", qTypeLbl: "نوع السؤال", qPicAdd: "ضيف صورة", qPicRemove: "شيل الصورة", qPicAlt: "صورة السؤال", qPicType: "الصورة لازم تكون PNG أو JPG.", qPicBig: "الصورة كبيرة أوي (أقصى حاجة 8 ميجا).", qTextOpt: "نص السؤال (اختياري لو فيه صورة)", qtShortPrev: "الطالب يكتب إجابة قصيرة هنا", qtLongPrev: "الطالب يكتب فقرة هنا", qModel: "الإجابة النموذجية (الأدمن بس يشوفها، اختياري)", qModelShort: "الإجابة النموذجية", qWrittenNote: "الإجابات المكتوبة الأدمن بيصححها من شاشة النتائج.", qzShortPh: "إجابتك", qzLongPh: "اكتب إجابتك…", qzPendingOne: "مستني التصحيح", qzPendingShort: "فيه إجابات مستنية التصحيح", qzPendingNote: "{n} إجابة مكتوبة الأدمن هيصححها. درجتك هتزيد لو صح.", qaMarkRight: "صح", qaMarkWrong: "غلط", qaToMark: "{n} للتصحيح", qPoints: "الدرجات", adm_comp: "المسابقة", compWord: "مسابقة", compSub: "مسابقة المدرسة", compJoin: "شارك", compView: "افتح", compOpenN: "{n} كويز مستنيينك", compSoon: "الكويزات قريباً", compClosed: "المسابقة اتقفلت.", compClosedShort: "مقفولة", compOffAdmin: "مخفية عن الطلبة (مقفولة)", compCloses: "بتقفل {d}", compBlurb: "حل الكويزات عشان نعرف مستواك", compQuizzes: "كويزات المسابقة", compNone: "لسه مفيش كويزات. ارجع قريب.", compStart: "ابدأ", compSent: "اتبعتت ✓", compPrivate: "إجاباتك بتروح للأدمن بس. الدرجات والإجابات الصح مش بتظهر.", compSignIn: "سجّل دخول عشان تشارك.", compBack: "ارجع للمسابقة", compDoneTitle: "إجاباتك اتبعتت", compDoneBody: "شكراً! الأدمن هيراجعها ويعلن النتايج.", compOnLbl: "المسابقة شغالة", compOnYes: "الطلبة شايفينها في صفحة الترحيب", compOnNo: "مخفية عن الطلبة", compNameLbl: "اسم المسابقة", compClosesLbl: "يوم القفل (اختياري)", compClosesHint: "بعد اليوم ده الطلبة مش هيقدروا يبدأوا كويز. سيبه فاضي عشان تفضل مفتوحة.", compAddQuiz: "+ كويز للمسابقة", compRanking: "الترتيب", compAdminNote: "الأدمن الرئيسي بس اللي بيشوف التبويب ده والدرجات والترتيب.", compFormNote: "الكويز ده لمسابقة المدرسة (مش لنادي). الطلبة مش هيشوفوا درجتهم ولا الإجابات الصح.", compRankNote: "أحسن محاولة لكل طالب في كل كويز، متجمعين. الإجابات المكتوبة بتتحسب لما تصححها.", compDoneN: "{n} كويز", grade10: "الصف العاشر", grade11: "الصف الحادي عشر", allGrades: "الكل", saved: "اتحفظ ✓", err_comp_closed: "المسابقة اتقفلت.", qdTitle: "تمسح الكويز ده؟", qdBody: "تقدر كمان تمسح كل إجابات ودرجات الطلبة في الكويز ده. ده مش هيتلغي بعد كده.", qdAll: "امسح الكويز والإجابات", qdQuiz: "امسح الكويز بس، وسيب الإجابات", qdDone: "اتمسح الكويز مع {n} إجابة", qPicUploading: "جاري حفظ الصورة على الدرايف…", qTotal: "المجموع: {n} درجة", qPt1: "درجة واحدة", qPtN: "{n} درجات", qaPicked: "إجابته", qaRight: "الإجابة الصح", qaNone: "مجاوبش", qaLate: "الوقت خلص", qaByStudent: "حسب الطالب", qaByQuestion: "حسب السؤال", qaTap: "دوس على أي طالب عشان تشوف إجاباته.", qaRightCount: "{n} من {t} جاوبوا صح", qSection: "الكويزات",
   uploadFile: `اختار ملف من جهازك (حد أقصى ${MAX_MB} ميجا)`, uploading: "جاري الرفع…", bigBox: `ملف أكبر من ${MAX_MB} ميجا`, pasteLink: "ضع اللينك هنا", bigTitle: "ضيفه من جوجل درايف:", bigS1: "ارفع الملف على جوجل درايف بتاعك.", bigS2: "دوس مشاركة (Share) واختار “أي شخص معه الرابط” (Viewer).", bigS3: "انسخ اللينك والصقه تحت وبعدين احفظ.", deleteAcct: "حذف الحساب", confirmDelete: "تحذف الحساب ده نهائي؟ صاحبه هيتسجل خروجه ونتايج الكويزات بتاعته هتفضل في الشيت.", userDeleted: "الحساب اتحذف", err_is_super: "شيل منه صلاحية المشرف العام الأول، وبعدين احذف الحساب.", langTitle: "اللغة", welcomeHi: "أهلاً", welcomePick: "اختار النادي عشان تشوف محتوى الصف العاشر والحادي عشر", allClubs: "كل النوادي", welcomeNote: "الصف 10 · 11", err_no_file: "اختار ملف من جهازك الأول.", upPrep: "بجهّز الملف…", upSaving: "بيتحفظ على درايف…", uploaded: "اترفع ✓", err_too_big: `الملف كبير (الحد الأقصى ${MAX_MB} ميجا).`, err_invalid_file: "نوع الملف ده مش مسموح.",
   reqTitle: "الجلسات المشتركة", reqEvent: "اطلب موعد مشترك", reqMat: "اطلب مادة مشتركة", reqNote: "ملاحظة للمشرف العام (اختياري)", reqSend: "ابعت الطلب",
   reqSent: "الطلب اتبعت ✓", reqHint: "الجلسة المشتركة بين النوادي لازم المشرف العام يوافق عليها. اختار ناديك مع النوادي التانية.",
@@ -169,13 +169,18 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 54";
+const VERSION = "final version 55";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#5B2A9E", tint: "#F0E9FA" }, { id: "physics", color: "#0E4A8A", tint: "#E4EDF7" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
 const clubInfo = (id) => CLUB_LIST.find((c) => c.id === id);
 const GRADES = (CFG.GRADES || ["10", "11"]).map(String);
 const RETIRED_GRADES = (CFG.RETIRED_GRADES || []).map(String); // still understood in the sheets, but they have no tab
+// ---- the school competition (outside every club; only the main admin manages it; students never see scores) ----
+const COMP = "competition";
+const isCompQ = (q) => !!q?.clubs?.includes(COMP);
+const compQuizzes = () => S.quizzes.filter(isCompQ);
+const compOpen = () => { const c = S.comp; if (!c?.on) return false; if (!c.closes) return true; const end = new Date(c.closes + "T23:59:59"); return isNaN(end) || new Date() <= end; };
 const S = {
   club: clubInfo(store.get("club", "")) ? store.get("club", "") : CLUB_LIST[0].id,
   grade: GRADES.includes(store.get("grade", "")) ? store.get("grade", "") : GRADES[0], // one of the grade tabs; there is no "all grades" tab
@@ -197,7 +202,7 @@ const visibleIds = () => {
 };
 const visClubs = () => CLUB_LIST.filter((c) => visibleIds().includes(c.id));
 const gate = () => (!CFG.API_URL ? "" : !S.user ? "login" : S.user.temp ? "password" : "");
-const seesItem = (x) => !CFG.API_URL || S.user?.role?.super || x.clubs.includes("*") || x.clubs.some((c) => visibleIds().includes(c));
+const seesItem = (x) => !CFG.API_URL || S.user?.role?.super || x.clubs.includes("*") || x.clubs.includes(COMP) || x.clubs.some((c) => visibleIds().includes(c));
 const newAdm = () => ({ pwShown: null, sec: "content", form: null, req: false, uploading: "", prog: null, big: false, reqs: [], qres: null, opens: null, ocnt: {}, kind: "", editId: "", busy: false, err: "", inbox: { state: "idle", list: [] }, users: { state: "idle", list: [] }, tsec: "admins", drafts: {}, roleEdit: null });
 S.adm = newAdm();
 S.pw = { old: "", new: "", err: "", busy: false };
@@ -278,6 +283,7 @@ function parseClubs(str) {
     if (!p) continue;
     if (ALL_WORDS.includes(p)) return ["*"];
     if (p === "joint" || p === "مشترك") (CFG.JOINT_CLUBS || ["chemistry", "physics"]).forEach((c) => out.add(c));
+    else if (p === COMP) out.add(COMP); // the school competition: a general section, not a club
     else if (CLUBS[p] && clubInfo(CLUBS[p])) out.add(CLUBS[p]);
   }
   return [...out];
@@ -352,6 +358,7 @@ function buildContent() {
   ].filter((x) => !seenR.has(resKey(x))).concat(apiRes);
   S.events = parseCsv(e.text).map(mapEv).filter((x) => x.clubs.length && x.title && x.date && !seenE.has(evKey(x))).concat(apiEv);
   S.quizzes = (A.quizzes || []).map(mapQuiz).filter((x) => x.clubs.length);
+  if (A.comp) S.comp = A.comp;
   S.resources = S.resources.concat(S.quizzes);
   S.resources = S.resources.filter(seesItem); S.events = S.events.filter(seesItem);
 }
@@ -923,14 +930,16 @@ async function refreshMe() {
   } catch {}
 }
 
-function admOpen(kind, it, req) {
+function admOpen(kind, it, req, comp) {
   const A = S.adm, mine = myClubs();
   A.err = ""; A.kind = kind; A.req = !!req; A.uploading = ""; A.prog = null; A.big = false; A.editId = it ? it.id : "";
   const def = mine.includes(S.club) ? [S.club] : mine.slice(0, 1);
   A.form = it
     ? { clubs: it.clubs[0] === "*" ? ["all"] : [...it.clubs], title: it.title || "", date: it.ds || "", time: it.time || "", place: it.place || "", note: it.note || "", type: it.type || "file", description: it.desc || "", url: it.url || "", lo: it.lo || "", credit: it.credit || "", grades: gradesToForm(it.grades), reqnote: "" }
     : { clubs: def, title: "", date: "", time: "", place: "", note: "", type: "file", description: "", url: "", lo: "", credit: "", grades: ["all"], reqnote: "" };
-  if (kind === "quiz") A.form = { clubs: def, title: "", lo: "", grades: ["all"], attempts: "0", minutes: "0", mode: "questions", url: "", questions: [newQ()] };
+  if (kind === "quiz") A.form = comp
+    ? { clubs: [COMP], title: "", lo: "", grades: ["all"], attempts: "1", minutes: "0", mode: "questions", url: "", questions: [newQ()] } // competition: one try by default
+    : { clubs: def, title: "", lo: "", grades: ["all"], attempts: "0", minutes: "0", mode: "questions", url: "", questions: [newQ()] };
   render();
 }
 async function admEditQuiz(id) {
@@ -1290,8 +1299,9 @@ function quizForm() {
     ${pic}
     ${body}</div>`;
   }).join("");
-  const link = f.mode === "link";
-  const modeSeg = A.editId ? "" : `<div class="seg" role="group" aria-label="${esc(t("fhQuiz"))}">${[["questions", "qzModeQ"], ["link", "qzModeLink"]].map(([m, k]) => `<button type="button" data-adm="qmode" data-v="${m}" class="${f.mode === m ? "on" : ""}" aria-pressed="${f.mode === m}">${t(k)}</button>`).join("")}</div>`;
+  const comp = f.clubs.includes(COMP);
+  const link = f.mode === "link" && !comp;
+  const modeSeg = A.editId || comp ? "" : `<div class="seg" role="group" aria-label="${esc(t("fhQuiz"))}">${[["questions", "qzModeQ"], ["link", "qzModeLink"]].map(([m, k]) => `<button type="button" data-adm="qmode" data-v="${m}" class="${f.mode === m ? "on" : ""}" aria-pressed="${f.mode === m}">${t(k)}</button>`).join("")}</div>`;
   const mins = [0, 5, 10, 15, 20, 30, 45, 60, 90, 120]; if (!mins.includes(+f.minutes)) mins.push(+f.minutes);
   const minSel = `<label for="af-minutes">${t("fMinutes")}</label><select id="af-minutes" data-af="minutes">${mins.sort((a, b) => a - b).map((m) => `<option value="${m}"${+f.minutes === m ? " selected" : ""}>${m ? `${m} ${t("minWord")}` : t("minNone")}</option>`).join("")}</select><p class="note" style="text-align:start;padding:0">${t("minutesHint")}</p>`;
   if (link) return `<h2>${t("fhQuiz")}</h2>
@@ -1303,10 +1313,10 @@ function quizForm() {
     ${A.err ? `<div class="warn" role="alert">${esc(A.err)}</div>` : ""}
     <button class="btn" type="submit"${A.busy ? " disabled" : ""}>${A.busy ? t("saving") : t("save")}</button>
     <button class="btn ghost" type="button" data-adm="cancel">${t("cancel")}</button></form>`;
-  return `<h2>${t("fhQuiz")}</h2>
-  <form id="adm-form" class="form">${modeSeg}<label>${t("fClubs")}</label><div class="checks">${boxes}</div><label>${t("fGrades")}</label><div class="checks">${gradeBoxes(f)}</div>
+  return `<h2>${comp ? "🏆 " + t("compAddQuiz") : t("fhQuiz")}</h2>
+  <form id="adm-form" class="form">${modeSeg}${comp ? `<div class="warn" role="note" style="margin:0">${t("compFormNote")}</div>` : `<label>${t("fClubs")}</label><div class="checks">${boxes}</div><label>${t("fGrades")}</label><div class="checks">${gradeBoxes(f)}</div>`}
     <label for="af-title">${t("fTitle")}</label><input id="af-title" data-af="title" value="${esc(f.title)}" required maxlength="120" dir="auto">
-    <label for="af-lo">${t("fLo")}</label><input id="af-lo" data-af="lo" value="${esc(f.lo)}" maxlength="80" dir="auto">
+    ${comp ? "" : `<label for="af-lo">${t("fLo")}</label><input id="af-lo" data-af="lo" value="${esc(f.lo)}" maxlength="80" dir="auto">`}
     ${minSel}
     <label for="af-attempts">${t("attemptsLbl")}</label><select id="af-attempts" data-af="attempts">${[["0", t("attemptsUnl")], ["1", "1"], ["2", "2"], ["3", "3"]].map(([v, l]) => `<option value="${v}"${String(f.attempts) === v ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>
     ${qs}
@@ -1333,11 +1343,54 @@ function admRequests() {
   return list.map((r) => reqTile(r, true)).join("") || `<p class="note">${t("noRequests")}</p>`;
 }
 
+function admComp() {
+  const A = S.adm, c = S.comp || {}, list = compQuizzes();
+  const btn = (act, id, label, cls) => `<button class="mini${cls ? " " + cls : ""}" data-adm="${act}" data-kind="quiz" data-id="${esc(id)}">${label}</button>`;
+  const row = (q) => `<div class="card" style="flex-wrap:wrap"><div class="grow"><b dir="auto">${esc(q.title)}</b><span>${q.count} ${t("questionsWord")}</span></div><div class="row-actions">${btn("qedit", q.qid, t("edit"))}${btn("qres", q.qid, t("results"))}${btn("del", q.qid, t("del"), "danger")}</div></div>`;
+  return `<div class="card comp-set"><div class="grow"><b>${t("compOnLbl")}</b><span>${c.on ? t("compOnYes") : t("compOnNo")}</span></div><button class="switch-btn${c.on ? " on" : ""}" data-adm="comp-on" role="switch" aria-checked="${!!c.on}" aria-label="${t("compOnLbl")}"></button></div>
+  <form id="comp-form" class="form" style="margin-top:4px">
+    <label for="cp-name">${t("compNameLbl")}</label><input id="cp-name" name="name" value="${esc(c.name || "STEM Challenge")}" maxlength="60" dir="auto">
+    <label for="cp-closes">${t("compClosesLbl")}</label><input id="cp-closes" name="closes" type="date" value="${esc(c.closes || "")}">
+    <p class="note" style="text-align:start;padding:0;margin:0">${t("compClosesHint")}</p>
+    <button class="btn ghost" type="submit"${A.compBusy ? " disabled" : ""}>${A.compBusy ? t("saving") : t("save")}</button></form>
+  <div class="grid"><button class="btn" data-adm="add" data-kind="quiz" data-comp="1" style="margin:0">${t("compAddQuiz")}</button><button class="btn gold" data-adm="crank" style="margin:0">🏆 ${t("compRanking")}</button></div>
+  <h2>${t("compQuizzes")}</h2>${list.map(row).join("") || `<p class="note">${t("nothingYet")}</p>`}
+  <p class="note" style="text-align:start;padding:0">${t("compAdminNote")}</p>`;
+}
+async function compSet(data) {
+  const A = S.adm; A.compBusy = true; render(true);
+  try {
+    const r = await api("adminCompSet", { token: S.user.token, ...data });
+    if (r.ok) { S.comp = r.comp; toast(t("saved"), 1800); }
+    else if (r.error === "auth") { signOut(); return; }
+    else toast(admErr(r), 3000);
+  } catch { toast(t("err_generic"), 3000); }
+  A.compBusy = false; render(true);
+}
+async function compRank() {
+  const A = S.adm;
+  A.crank = { state: "loading", list: [], grade: A.crank?.grade || "10", max: 0 }; render();
+  try {
+    const r = await api("adminCompRanking", { token: S.user.token });
+    if (r.error === "auth") { signOut(); return; }
+    A.crank = r.ok ? { state: "ok", list: r.list || [], max: r.max || 0, grade: A.crank.grade } : { ...A.crank, state: "error" };
+  } catch { A.crank = { ...A.crank, state: "error" }; }
+  render(true);
+}
+function compRankScreen() {
+  const R = S.adm.crank, nf = new Intl.NumberFormat(locale());
+  const rows = R.list.filter((x) => R.grade === "all" || String(x.grade) === R.grade);
+  const medal = (i) => ["🥇", "🥈", "🥉"][i] || nf.format(i + 1);
+  const seg = `<div class="seg" role="group">${[["10", "grade10"], ["11", "grade11"], ["all", "allGrades"]].map(([v, k]) => `<button data-adm="crank-g" data-v="${v}" class="${R.grade === v ? "on" : ""}">${t(k)}</button>`).join("")}</div>`;
+  const body = R.state === "loading" ? skel() : R.state === "error" ? `<div class="warn">${t("supportErr")}</div>`
+    : rows.map((x, i) => `<div class="card rank${i < 3 ? " top" : ""}"><span class="rk">${medal(i)}</span><div class="grow"><b dir="auto">${esc(x.name)}</b><span dir="ltr">@${esc(x.username)}${x.grade ? " · G" + esc(x.grade) : ""} · ${t("compDoneN").replace("{n}", nf.format(x.done))}${x.pending ? " · " + t("qaToMark").replace("{n}", x.pending) : ""}</span></div><b class="pts" dir="ltr">${nf.format(x.points)}${R.max ? `<small>/${nf.format(R.max)}</small>` : ""}</b></div>`).join("") || `<p class="note">${t("noAttempts")}</p>`;
+  return `<button class="btn ghost" data-adm="crank-close" style="margin:0">${t("back")}</button><h2>🏆 ${t("compRanking")}</h2>${seg}<p class="note" style="text-align:start;padding:0">${t("compRankNote")}</p>${body}`;
+}
 function admContent() {
   const A = S.adm;
   const evs = S.events.filter((e) => e.id && canManage(e)).sort((a, b) => b.date - a.date).slice(0, 40);
   const res = recentFirst(S.resources.filter((r) => r.id && canManage(r))).slice(0, 40);
-  const qzs = S.quizzes.filter((q) => canManage(q)).slice(0, 40);
+  const qzs = S.quizzes.filter((q) => canManage(q) && !isCompQ(q)).slice(0, 40); // competition quizzes live in their own tab
   const legacy = isSuper() && (S.events.some((e) => !e.id) || S.resources.some((r) => !r.id && !r.native));
   const btn = (act, kind, id, label, cls) => `<button class="mini${cls ? " " + cls : ""}" data-adm="${act}" data-kind="${kind}" data-id="${esc(id)}">${label}</button>`;
   const evRow = (e) => `<div class="card" style="flex-wrap:wrap"><div class="grow"><b dir="auto">${esc(e.title)}</b><span dir="auto">${esc([shortDate(e.date), e.time, clubsLabel(e), gradesLabel(e)].filter(Boolean).join(" · "))}</span></div><div class="row-actions">${btn("edit", "event", e.id, t("edit"))}${btn("del", "event", e.id, t("del"), "danger")}</div></div>`;
@@ -1458,18 +1511,19 @@ function adminScreen() {
   if (A.qres) return qresScreen();
   if (A.opens) return opensScreen();
   if (A.form) return adminForm();
-  const secs = [["content", "adm_content"], ...(isSuper() ? [["requests", "adm_requests"]] : []), ["inbox", "adm_inbox"], ...(isSuper() ? [["team", "adm_team"]] : [])];
+  const secs = [["content", "adm_content"], ...(isSuper() ? [["requests", "adm_requests"]] : []), ["inbox", "adm_inbox"], ...(isSuper() ? [["team", "adm_team"], ["comp", "adm_comp"]] : [])];
   const nm = S.adm.inbox.list.filter((m) => !m.reply).length;
   const count = (k) => (k === "inbox" ? nm : k === "requests" ? pendingReqs() : 0);
-  const seg = `<div class="seg" role="group">${secs.map(([k, l]) => `<button data-adm="sec" data-v="${k}" class="${A.sec === k ? "on" : ""}">${t(l)}${count(k) ? ` (${count(k)})` : ""}</button>`).join("")}</div>`;
+  const seg = `<div class="seg${secs.length > 4 ? " many" : ""}" role="group">${secs.map(([k, l]) => `<button data-adm="sec" data-v="${k}" class="${A.sec === k ? "on" : ""}">${t(l)}${count(k) ? ` (${count(k)})` : ""}</button>`).join("")}</div>`;
   const hero = `<div class="hero"><small>${t("admin")}</small><b dir="auto">${esc(roleLabel(S.user.role))}</b></div>`;
-  const body = A.sec === "inbox" ? admInbox() : A.sec === "requests" && isSuper() ? admRequests() : A.sec === "team" && isSuper() ? admTeam() : admContent();
+  if (A.crank) return compRankScreen();
+  const body = A.sec === "comp" && isSuper() ? admComp() : A.sec === "inbox" ? admInbox() : A.sec === "requests" && isSuper() ? admRequests() : A.sec === "team" && isSuper() ? admTeam() : admContent();
   return hero + seg + body;
 }
 
 // ---- quizzes taken inside the app ----
 async function openQuiz(id) {
-  S.qz = { id, title: "", state: "loading", questions: [], answers: [], attempts: 0, used: 0, err: "", result: null };
+  S.qz = { id, title: "", state: "loading", questions: [], answers: [], attempts: 0, used: 0, err: "", result: null, comp: isCompQ(S.quizzes.find((x) => x.qid === id)) };
   S.tab = "quiz"; render();
   const Q = S.qz;
   try {
@@ -1479,7 +1533,7 @@ async function openQuiz(id) {
       Object.assign(Q, { title: r.quiz.title, questions: r.quiz.questions, attempts: r.quiz.attempts, used: r.quiz.used, minutes: +r.quiz.minutes || 0, answers: r.quiz.questions.map((q) => (qType(q) === "mcq" ? -1 : "")) });
       if (Q.attempts && Q.used >= Q.attempts) { Q.state = "error"; Q.err = t("err_attempts_done"); } else { Q.state = "ready"; Q.endAt = Q.minutes ? Date.now() + Q.minutes * 60000 : 0; qzMark(Q); }
     } else if (r.error === "auth") { signOut(); return; }
-    else { Q.state = "error"; Q.err = t("qzLoadErr"); }
+    else { Q.state = "error"; Q.err = r.error === "comp_closed" ? t("compClosed") : t("qzLoadErr"); }
   } catch { Q.state = "error"; Q.err = t("err_generic"); }
   render();
 }
@@ -1499,6 +1553,8 @@ async function submitQuiz(timedOut) {
   document.querySelector("main")?.scrollTo?.(0, 0);
 }
 function quizResult() {
+  if (S.qz.result?.hidden) return `<div class="big-done"><div aria-hidden="true">✅</div><b>${t("compDoneTitle")}</b><span>${t("compDoneBody")}</span></div>
+    <button class="btn" data-go="comp">${t("compBack")}</button>`;
   const Q = S.qz, R = Q.result, pct = R.total ? Math.round((R.correct / R.total) * 100) : 0;
   const canRetry = !Q.attempts || Q.used < Q.attempts;
   const nf = new Intl.NumberFormat(locale());
@@ -1517,11 +1573,11 @@ function quizResult() {
     ${R.pending ? `<div class="warn" role="note">${t("qzPendingNote").replace("{n}", nf.format(R.pending))}</div>` : ""}
     ${items}
     ${canRetry ? `<button class="btn" data-qz="${esc(Q.id)}">${t("qzRetake")}</button>` : ""}
-    <button class="btn ghost" data-go="quizzes" style="margin-top:0">${t("qzBack")}</button>`;
+    <button class="btn ghost" data-go="${S.qz?.comp ? "comp" : "quizzes"}" style="margin-top:0">${t(S.qz?.comp ? "compBack" : "qzBack")}</button>`;
 }
 function quizScreen() {
   const Q = S.qz;
-  const back = `<button class="btn ghost" data-go="quizzes" style="margin-top:0">${t("qzBack")}</button>`;
+  const back = `<button class="btn ghost" data-go="${S.qz?.comp ? "comp" : "quizzes"}" style="margin-top:0">${t(S.qz?.comp ? "compBack" : "qzBack")}</button>`;
   if (!Q) return back;
   if (Q.state === "loading") return `${skel()}`;
   if (Q.state === "error") return `<div class="warn" role="alert">${esc(Q.err)}</div>${back}`;
@@ -1611,7 +1667,7 @@ function quizCancelled() {
   return `<div class="hero" style="background:#B42318"><small>${t("qzCancelled")}</small><b dir="ltr">${nf.format(0)} / ${nf.format(Q.questions.length)} (${nf.format(0)}%)</b><span dir="auto">${esc(Q.title)}</span></div>
     <div class="warn" role="alert">${t("qzCancelledNote")}</div>
     ${canRetry ? `<button class="btn" data-qz="${esc(Q.id)}">${t("qzRetake")}</button>` : `<div class="warn" role="note">${t("err_attempts_done")}</div>`}
-    <button class="btn ghost" data-go="quizzes" style="margin-top:0">${t("qzBack")}</button>`;
+    <button class="btn ghost" data-go="${S.qz?.comp ? "comp" : "quizzes"}" style="margin-top:0">${t(S.qz?.comp ? "compBack" : "qzBack")}</button>`;
 }
 
 // ---- events for admin and quiz screens ----
@@ -1624,7 +1680,11 @@ document.addEventListener("click", (e) => {
   const qi = +d.qi, oj = +d.oj;
   if (d.adm === "tsec") { A.tsec = d.v; S.q = ""; A.roleEdit = null; render(); return; }
   if (d.adm === "sec") { A.sec = d.v; S.q = ""; A.roleEdit = null; render(); if (d.v === "inbox" || d.v === "requests") loadAdminInbox(); if (d.v === "team") loadUsers(); }
-  else if (d.adm === "add") admOpen(d.kind, null, d.req === "1");
+  else if (d.adm === "add") admOpen(d.kind, null, d.req === "1", d.comp === "1");
+  else if (d.adm === "comp-on") compSet({ on: !S.comp?.on });
+  else if (d.adm === "crank") compRank();
+  else if (d.adm === "crank-g") { A.crank.grade = d.v; render(true); }
+  else if (d.adm === "crank-close") { A.crank = null; render(); }
   else if (d.adm === "edit") { const it = (d.kind === "event" ? S.events : S.resources).find((x) => x.id === d.id); if (it) admOpen(d.kind, it, false); }
   else if (d.adm === "qedit") admEditQuiz(d.id);
   else if (d.adm === "qres") { const it = S.quizzes.find((x) => x.qid === d.id); if (it) admQuizResults(it); }
@@ -1718,6 +1778,7 @@ document.addEventListener("change", async (e) => {
   }
 });
 document.addEventListener("submit", (e) => { if (e.target.id === "pw-form") { e.preventDefault(); changePassword(); return; }
+  if (e.target.id === "comp-form") { e.preventDefault(); const fd = new FormData(e.target); compSet({ name: String(fd.get("name") || ""), closes: String(fd.get("closes") || "") }); return; }
   if (e.target.id === "adm-form") { e.preventDefault(); if (S.adm.kind === "quiz") admSaveQuiz(); else admSave(); } });
 
 // What an admin sees at the top of the student screens when previewing: a reminder and the three student sections.
@@ -1776,6 +1837,29 @@ document.addEventListener("click", (e) => {
   else if (v === "os") openInstall(el.dataset.os);
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeInstall(); });
+function compCard() {
+  if (!CFG.API_URL || !(S.comp?.on || isSuper())) return "";
+  const n = compQuizzes().length, open = compOpen();
+  const sub = !S.comp?.on ? t("compOffAdmin") : !open ? t("compClosed") : n ? t("compOpenN").replace("{n}", n) : t("compSoon");
+  return `<button class="comp-card" data-go="comp"><span class="comp-trophy" aria-hidden="true">🏆</span><span class="grow"><b dir="auto">${esc(S.comp?.name || "STEM Challenge")}</b><small>${sub}</small></span><span class="comp-go">${t(open ? "compJoin" : "compView")}</span></button>`;
+}
+function compScreen() {
+  const c = S.comp || {}, open = compOpen(), list = recentFirst(compQuizzes());
+  const nf = new Intl.NumberFormat(locale());
+  const done = new Set((S.results.list || []).map((x) => x.qid).filter(Boolean));
+  const closes = c.closes ? new Intl.DateTimeFormat(locale(), { weekday: "short", day: "numeric", month: "short" }).format(new Date(c.closes + "T12:00:00")) : "";
+  const tile = (q) => {
+    const taken = done.has(q.qid);
+    const meta = [`${nf.format(q.count)} ${t("questionsWord")}`, q.minutes ? `${nf.format(q.minutes)} ${t("minWord")}` : ""].filter(Boolean).join(" · ");
+    const right = taken ? `<span class="badge ok">${t("compSent")}</span>` : !open ? `<span class="badge">${t("compClosedShort")}</span>` : `<span class="btn" style="margin:0;padding:8px 14px;width:auto">${t("compStart")}</span>`;
+    const attr = !S.user ? 'data-go="account"' : open || isAdmin() ? `data-qz="${esc(q.qid)}"` : "disabled";
+    return `<button class="card comp-q" ${attr}><span class="ico comp-ico" aria-hidden="true">📝</span><div class="grow"><b dir="auto">${esc(q.title)}</b><span>${meta}</span></div>${right}</button>`;
+  };
+  return `<div class="hero comp-hero"><small>${t("compWord")}</small><b dir="auto">${esc(c.name || "STEM Challenge")}</b><span>${!c.on ? t("compOffAdmin") : !open ? t("compClosed") : closes ? t("compCloses").replace("{d}", closes) : t("compBlurb")}</span><i aria-hidden="true">🏆</i></div>
+  ${!S.user ? `<div class="warn" role="note">${t("compSignIn")}</div>` : ""}
+  <h2>${t("compQuizzes")}</h2>${list.map(tile).join("") || `<p class="note">${t("compNone")}</p>`}
+  <p class="note">${t("compPrivate")}</p>`;
+}
 function welcomeHtml(vis) {
   const glyph = (c) => (c.logo || CFG.LOGOS?.[c.id]) ? `<img src="${esc(c.logo || CFG.LOGOS[c.id])}" alt="">` : `<span class="wg" style="background:${c.color}">${esc(c.glyph || t(c.id).slice(0, 2))}</span>`;
   const card = (c) => `<button class="wc" data-club="${c.id}" data-go="home" style="--c:${c.color};--ct:${c.tint || "#F1EBFC"}">${glyph(c)}<b>${t(c.id)}</b><small>${t("welcomeNote")}</small></button>`;
@@ -1784,6 +1868,7 @@ function welcomeHtml(vis) {
   return `<div class="wel"><div class="wel-top"><span class="wel-brandrow"><img class="wel-logo" src="icons/app_logo.png" alt=""><span class="wel-brand">${t("app")}</span></span><span><button class="wbtn" data-act="refresh" aria-label="${t("refresh")}">↻</button></span></div>
     <div class="wel-hero"><h1>${t("welcomeHi")}${nm} 👋</h1><p>${t("tagline")}</p></div>
     ${installBanner()}
+    ${compCard()}
     <p class="wel-pick">${t("welcomePick")}</p>
     <div class="wgrid">${vis.map(card).join("")}${LINK_CLUBS.map(ext).join("")}</div>
     ${isAdmin() || !CFG.API_URL ? "" : `<div class="wnav" role="navigation">${CFG.API_URL ? `<button data-go="support" aria-label="${t("support")}">${icon("support")}<span>${t("support")}</span>${S.user && answeredCount() > Number(store.get("supSeen", "0")) ? `<i class="wdot" aria-label="new"></i>` : ""}</button>` : ""}${CFG.API_URL ? `<button data-go="account" aria-label="${t("account")}">${icon("user")}<span>${t("account")}</span></button>` : ""}</div>`}</div>`;
@@ -1854,7 +1939,8 @@ function renderCore(keep) {
   const ci = clubInfo(S.club);
   const pk = S.tab === "account" && S.user ? profileKind() : "";
   const prof = pk === "club" ? adminTheme() : pk ? PROFILE_THEMES[pk] : null; // a club admin's Profile wears their club's colour
-  let th = prof || (isAdmin() && !S.preview && S.tab === "admin" ? adminTheme() : !isAdmin() && ["account", "support"].includes(S.tab) ? APP_THEME : ci);
+  const inComp = S.tab === "comp" || (S.tab === "quiz" && S.qz?.comp);
+  let th = prof || (inComp ? SUPER_THEME : null) || (isAdmin() && !S.preview && S.tab === "admin" ? adminTheme() : !isAdmin() && ["account", "support"].includes(S.tab) ? APP_THEME : ci);
   // dark mode: any club colour (the open club, or a club admin's own club on Admin/Profile) gets that club's dark shades
   const cd = S.theme !== "dark" ? null : th?.id && clubInfo(th.id) === th ? clubDark(th.id) : th === SUPER_THEME || th?.navy ? SUPER_DARK : pk === "g10" || pk === "g11" ? clubDark("", th.color) : null;
   if (S.theme === "dark") th = cd || (prof?.dark) || darkTheme(th);
@@ -1870,11 +1956,12 @@ function renderCore(keep) {
     return;
   }
   if (clubHides(S.tab)) S.tab = "home"; // a page this club doesn't have
-  const screens = { home, library, events: eventsScreen, quizzes: quizzesScreen, revision: revisionScreen, references: referencesScreen, joint: jointScreen, support: supportScreen, admin: adminScreen, quiz: quizScreen, account: accountScreen };
-  const titles = { home: t(S.club), library: ct("library"), references: ct("refsTitle"), events: t("events"), quizzes: t("quizzes"), revision: t("revisionTitle"), joint: t("jointSpace"), support: t("support"), admin: t("admin"), quiz: t("quizzes"), account: t("account") };
-  const subs = { home: t("app"), library: ct("losSub"), references: ct("refsPageSub"), events: t("upcoming"), quizzes: t("quizzesSub"), revision: t("revisionSub"), joint: t("jointSub"), support: t("supportSub"), admin: t("adminSub"), quiz: "", account: t("accountSub") };
-  const logo = ["joint", "account", "support", "admin", "quiz"].includes(S.tab) ? "" : (ci.logo || CFG.LOGOS?.[S.club]) ? `<img src="${esc(ci.logo || CFG.LOGOS[S.club])}" alt="">` : `<div class="glyph" aria-hidden="true" style="background:${ci.color}">${esc(ci.glyph || t(S.club).slice(0, 2))}</div>`;
+  const screens = { home, library, events: eventsScreen, quizzes: quizzesScreen, revision: revisionScreen, references: referencesScreen, joint: jointScreen, comp: compScreen, support: supportScreen, admin: adminScreen, quiz: quizScreen, account: accountScreen };
+  const titles = { home: t(S.club), library: ct("library"), references: ct("refsTitle"), events: t("events"), quizzes: t("quizzes"), revision: t("revisionTitle"), joint: t("jointSpace"), comp: S.comp?.name || "STEM Challenge", support: t("support"), admin: t("admin"), quiz: S.qz?.comp ? S.comp?.name || "STEM Challenge" : t("quizzes"), account: t("account") };
+  const subs = { home: t("app"), library: ct("losSub"), references: ct("refsPageSub"), events: t("upcoming"), quizzes: t("quizzesSub"), revision: t("revisionSub"), joint: t("jointSub"), comp: t("compSub"), support: t("supportSub"), admin: t("adminSub"), quiz: "", account: t("accountSub") };
+  const logo = ["joint", "account", "support", "admin", "quiz", "comp"].includes(S.tab) ? "" : (ci.logo || CFG.LOGOS?.[S.club]) ? `<img src="${esc(ci.logo || CFG.LOGOS[S.club])}" alt="">` : `<div class="glyph" aria-hidden="true" style="background:${ci.color}">${esc(ci.glyph || t(S.club).slice(0, 2))}</div>`;
   const back = [...CHILD, "library", "events"].includes(S.tab) ? `<button class="icon-btn" data-go="home" aria-label="${t("back")}">${S.lang === "ar" ? "→" : "←"}</button>`
+    : S.tab === "comp" ? `<button class="icon-btn" data-go="welcome" aria-label="${t("back")}">${S.lang === "ar" ? "→" : "←"}</button>`
     : !isAdmin() && !gate() && ["support", "account"].includes(S.tab) ? `<button class="icon-btn" data-go="welcome" aria-label="${t("back")}">${S.lang === "ar" ? "→" : "←"}</button>`
     : S.tab === "home" ? `<button class="icon-btn" data-go="welcome" aria-label="${t("allClubs")}" title="${t("allClubs")}">${S.lang === "ar" ? "→" : "←"}</button>` : "";
   const app = document.getElementById("app");
