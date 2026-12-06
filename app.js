@@ -1556,10 +1556,13 @@ function admTeam() {
   // Admins tab: one section for the main admins, then one per club (an admin of two clubs shows in both)
   let body = list.map(tile).join("");
   if (A.tsec === "admins" && list.length) {
-    const head = (label, n, c) => `<div class="adm-group"${c ? ` style="--c:${c.color}"` : ""}>${c ? ((c.logo || CFG.LOGOS?.[c.id]) ? `<img src="${esc(c.logo || CFG.LOGOS[c.id])}" alt="">` : `<span class="ag-gl" style="background:${c.color}">${esc(c.glyph || t(c.id).slice(0, 2))}</span>`) : `<span class="ag-gl" style="background:#1D3F6E">★</span>`}<b>${label}</b><span>${n}</span></div>`;
+    // each group opens and closes (closed at first; searching opens them so matches show)
+    const isOpen = (k) => !!q || !!S.open["ag-" + k];
+    const sect = (k, label, us, c) => head(k, label, us.length, c) + (isOpen(k) ? `<div class="ag-body">${us.map(tile).join("")}</div>` : "");
+    const head = (k, label, n, c) => `<button class="adm-group" data-lo="ag-${k}" data-open="${isOpen(k) ? "1" : "0"}" aria-expanded="${isOpen(k)}"${c ? ` style="--c:${c.color}"` : ""}>${c ? ((c.logo || CFG.LOGOS?.[c.id]) ? `<img src="${esc(c.logo || CFG.LOGOS[c.id])}" alt="">` : `<span class="ag-gl" style="background:${c.color}">${esc(c.glyph || t(c.id).slice(0, 2))}</span>`) : `<span class="ag-gl" style="background:#1D3F6E">★</span>`}<b>${label}</b><span>${n}</span><i class="ag-chev" aria-hidden="true">${isOpen(k) ? "▴" : "▾"}</i></button>`;
     const supers = list.filter((u) => parseRoleStr(u.role).super);
-    body = (supers.length ? head(t("roleSuper"), supers.length) + supers.map(tile).join("") : "")
-      + CLUB_LIST.map((c) => { const us = list.filter((u) => !parseRoleStr(u.role).super && parseRoleStr(u.role).clubs.includes(c.id)); return us.length ? head(esc(t(c.id)), us.length, c) + us.map(tile).join("") : ""; }).join("");
+    body = (supers.length ? sect("super", t("roleSuper"), supers) : "")
+      + CLUB_LIST.map((c) => { const us = list.filter((u) => !parseRoleStr(u.role).super && parseRoleStr(u.role).clubs.includes(c.id)); return us.length ? sect(c.id, esc(t(c.id)), us, c) : ""; }).join("");
   }
   return `${shown}${tabs}<input id="q" type="search" placeholder="${esc(t("searchUsers"))}" value="${esc(S.q)}" dir="auto">${body || `<p class="note">${t("empty")}</p>`}`;
 }
