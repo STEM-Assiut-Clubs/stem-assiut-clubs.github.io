@@ -169,7 +169,7 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 58";
+const VERSION = "final version 59";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#5B2A9E", tint: "#F0E9FA" }, { id: "physics", color: "#0E4A8A", tint: "#E4EDF7" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
@@ -342,12 +342,16 @@ const gres = () => S.resources.filter(inGrade);
 const TYPES = { file: "file", "ملف": "file", video: "video", "فيديو": "video", reference: "reference", link: "reference", revision: "revision", "مراجعة": "revision", exam: "exam", "امتحان": "exam", quiz: "quiz", "كويز": "quiz", "اختبار": "quiz", "مرجع": "reference", "لينك": "reference" };
 function parseDate(s) { const m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
 
-async function loadCsv(url, key) {
+async function loadCsv(url, key, force) {
+  // The old published Google Sheets are slow (1-3 s each). Use the saved copy if it is less than 15 minutes old;
+  // the ↻ button (force) always fetches them again.
+  const age = Date.now() - Number(store.get(key + "_at", "0"));
+  if (!force && age < 15 * 60000 && store.get(key, "")) return { text: store.get(key, ""), live: true };
   try {
     const r = await fetch(url, { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
     const text = await r.text();
-    store.set(key, text);
+    store.set(key, text); store.set(key + "_at", String(Date.now()));
     return { text, live: true };
   } catch { return { text: store.get(key, ""), live: false }; }
 }
@@ -388,7 +392,7 @@ function buildContent() {
   S.resources = S.resources.concat(S.quizzes);
   S.resources = S.resources.filter(seesItem); S.events = S.events.filter(seesItem);
 }
-async function loadAll() {
+async function loadAll(force) {
   // Content comes from the app's own sheets (via the API). The old published CSV sheets still load too
   // unless LEGACY_CSV is false in config.js. Items that exist in both places show once.
   const legacy = CFG.LEGACY_CSV !== false;
@@ -398,7 +402,7 @@ async function loadAll() {
   SRC = { r: saved("csv_res"), e: saved("csv_evt"), rf: saved("csv_ref"), rv: saved("csv_rev"), ap: savedApi };
   const mine = SRC;
   buildContent(); render(true);
-  const csv = (u, k) => (legacy && u ? loadCsv(u, k) : Promise.resolve({ text: "", live: true }));
+  const csv = (u, k) => (legacy && u ? loadCsv(u, k, force) : Promise.resolve({ text: "", live: true }));
   const feed = (name, p) => p.then((v) => { if (SRC !== mine) return; mine[name] = v; buildContent(); render(true); });
   await Promise.all([feed("r", csv(CFG.RESOURCES_CSV, "csv_res")), feed("e", csv(CFG.EVENTS_CSV, "csv_evt")), feed("rf", csv(CFG.REFERENCES_CSV, "csv_ref")), feed("rv", csv(CFG.REVISION_CSV, "csv_rev")), feed("ap", loadApiContent())]);
 }
@@ -2115,7 +2119,7 @@ document.addEventListener("click", (e) => {
   else if (el.dataset.act === "theme") { S.theme = S.theme === "dark" ? "light" : "dark"; store.set("theme", S.theme); }
   else if (el.dataset.act === "refresh") {
     toast(t("refreshing"), 0);
-    Promise.allSettled([loadAll(), loadResults(), loadSupport(), refreshMe().then(loadAdminInbox)]).then(() => { render(true); toast(t("updated"), 2000); });
+    Promise.allSettled([loadAll(true), loadResults(), loadSupport(), refreshMe().then(loadAdminInbox)]).then(() => { render(true); toast(t("updated"), 2000); });
     return;
   }
   render();
