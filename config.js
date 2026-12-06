@@ -10,7 +10,7 @@ window.APP_CONFIG = {
   API_URL: "https://script.google.com/macros/s/AKfycbyE7XaAzTWPdpU6Q1BXOmLr4h5WGAQgphRTSwB0g0qZzKAC6Sr5gZ18GQ--8i061YKjtw/exec",
   // true = لسه بيقرا الشيتات القديمة جنب المحتوى اللي من التطبيق (من غير تكرار). بعد ما تشغّل importLegacy خليها false.
   // true = also read the old published sheets next to the in-app content. Set false after running importLegacy.
-  LEGACY_CSV: true,
+  LEGACY_CSV: false, // everything was moved into the app's own sheets with importLegacy (Dec 2026), so the slow old published sheets are no longer loaded
   LOGOS: { chemistry: "icons/chemistry_logo.png", physics: "icons/physics_logo.png", deutsch: "icons/deutsch_logo.png" },
   // قائمة النوادي / Clubs list. لإضافة نادي جديد: أضف سطر هنا + اسمه في T جوه app.js + اكتب id في عمود club في الشيت.
   // To add a club: add a line here, its name in T (app.js), and use the id in the sheet's "club" column.

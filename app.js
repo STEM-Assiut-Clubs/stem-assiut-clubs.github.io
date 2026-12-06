@@ -169,7 +169,7 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 59";
+const VERSION = "final version 60";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#5B2A9E", tint: "#F0E9FA" }, { id: "physics", color: "#0E4A8A", tint: "#E4EDF7" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
