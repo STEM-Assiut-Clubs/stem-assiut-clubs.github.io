@@ -488,3 +488,9 @@ textarea.qz-text{resize:vertical}
 .comp-hero{padding-inline-end:76px}
 .seg.many button{flex:1 1 auto;min-width:0;font-size:11.5px;padding-inline:5px;white-space:normal}
 .comp-q .btn{white-space:nowrap;flex:none}
+
+.tm-lead{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fff);margin-top:10px}
+.tm-lead input{margin-top:3px;width:18px;height:18px;flex:none}
+.tm-lead span{display:flex;flex-direction:column;gap:2px}.tm-lead small{color:var(--muted);font-size:12.5px;font-weight:400}
+.team-card .grow{display:flex;flex-direction:column;gap:2px}.team-card .tm-members{font-size:12px;color:var(--muted)}
+.tm-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}.tm-row small{color:var(--muted)}

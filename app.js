@@ -63,7 +63,7 @@ Object.assign(T.en, {
   qzRight: "Correct", qzWrong: "Wrong", qzCorrectAns: "Correct answer", qzYour: "Your answer", qzLoadErr: "Couldn't open this quiz.", qzNoAnswer: "No answer",
   err_attempts_done: "You've used all your attempts for this quiz.", err_invalid_questions: "Each question needs text, at least 2 options and one correct answer.",
   addQuiz: "+ Quiz", fhQuiz: "Quiz", question: "Question", option: "Option", correctMark: "Correct answer", addQuestion: "+ Question", addOption: "+ Option",
-  explainLbl: "Explanation (optional)", opens: "Opens", noOpens: "Nobody has opened this link yet.", opensSum: "{n} opens by {p} students", results: "Results", noAttempts: "Nobody has taken this quiz yet.", qtMcq: "Multiple choice", qtShort: "Short answer", qtLong: "Paragraph", qTypeLbl: "Question type", qPicAdd: "Add a picture", qPicRemove: "Remove picture", qPicAlt: "Question picture", qPicType: "Pictures must be PNG or JPG.", qPicBig: "The picture is too big (max 8 MB).", qTextOpt: "Question text (optional with a picture)", qtShortPrev: "Students type a short answer here", qtLongPrev: "Students write a paragraph here", qModel: "Model answer (only admins see it, optional)", qModelShort: "Model answer", qWrittenNote: "Written answers are marked by an admin from the Results screen.", qzShortPh: "Your answer", qzLongPh: "Write your answer…", qzPendingOne: "Waiting for marking", qzPendingShort: "some answers waiting for marking", qzPendingNote: "{n} written answer(s) will be marked by the admin. Your score will go up if they are right.", qaMarkRight: "Right", qaMarkWrong: "Wrong", qaToMark: "{n} to mark", qPoints: "Points", adm_comp: "Competition", compWord: "COMPETITION", compSub: "School competition", compJoin: "Join", compView: "Open", compOpenN: "{n} quizzes to take", compSoon: "Quizzes coming soon", compClosed: "The competition is closed.", compClosedShort: "Closed", compOffAdmin: "Hidden from students (turned off)", compCloses: "Closes {d}", compBlurb: "Answer the quizzes to show your level", compQuizzes: "Competition quizzes", compNone: "No quizzes yet. Check back soon.", compStart: "Start", compSent: "Submitted ✓", compPrivate: "Your answers go to the admins only. Scores and right answers are not shown.", compSignIn: "Sign in to take part.", compBack: "Back to the competition", compDoneTitle: "Your answers were submitted", compDoneBody: "Thank you! The admins will check them and announce the results.", compOnLbl: "Competition on", compOnYes: "Students can see it on the welcome page", compOnNo: "Hidden from students", compNameLbl: "Competition name", compClosesLbl: "Closing day (optional)", compClosesHint: "After this day students can't start a quiz. Leave empty to keep it open.", compAddQuiz: "+ Competition quiz", compRanking: "Ranking", compAdminNote: "Only the main admin sees this tab, the scores and the ranking.", compFormNote: "This quiz is for the school competition (not a club). Students won't see their score or the right answers.", compRankNote: "Each student's best try at every competition quiz, added up. Written answers count once you mark them.", compDoneN: "{n} quizzes", grade10: "Grade 10", grade11: "Grade 11", allGrades: "All", saved: "Saved ✓", err_comp_closed: "The competition is closed.", qdTitle: "Delete this quiz?", qdBody: "You can also delete every student's answers and scores for this quiz. That can't be undone.", qdAll: "Delete quiz and responses", qdQuiz: "Delete quiz only, keep responses", qdDone: "Quiz deleted with {n} responses", qPicUploading: "Saving the picture to Drive…", qTotal: "Total: {n} points", qPt1: "1 point", qPtN: "{n} points", qaPicked: "Answered", qaRight: "Right answer", qaNone: "No answer", qaLate: "Time ran out", qaByStudent: "By student", qaByQuestion: "By question", qaTap: "Tap a student to see their answers.", qaRightCount: "{n} of {t} got it right", qSection: "Quizzes",
+  explainLbl: "Explanation (optional)", opens: "Opens", noOpens: "Nobody has opened this link yet.", opensSum: "{n} opens by {p} students", results: "Results", noAttempts: "Nobody has taken this quiz yet.", qtMcq: "Multiple choice", qtShort: "Short answer", qtLong: "Paragraph", qTypeLbl: "Question type", qPicAdd: "Add a picture", qPicRemove: "Remove picture", qPicAlt: "Question picture", qPicType: "Pictures must be PNG or JPG.", qPicBig: "The picture is too big (max 8 MB).", qTextOpt: "Question text (optional with a picture)", qtShortPrev: "Students type a short answer here", qtLongPrev: "Students write a paragraph here", qModel: "Model answer (only admins see it, optional)", qModelShort: "Model answer", qWrittenNote: "Written answers are marked by an admin from the Results screen.", qzShortPh: "Your answer", qzLongPh: "Write your answer…", qzPendingOne: "Waiting for marking", qzPendingShort: "some answers waiting for marking", qzPendingNote: "{n} written answer(s) will be marked by the admin. Your score will go up if they are right.", qaMarkRight: "Right", qaMarkWrong: "Wrong", qaToMark: "{n} to mark", qPoints: "Points", teamJoinTitle: "Join your team", teamJoinHint: "The competition is played in teams. Type your team's name exactly as your teammates do.", teamName: "Team name", teamNamePh: "e.g. The Innovators", teamImLeader: "I'm the team leader", teamLeaderHint: "Only the leader can start the quizzes. Each team has one leader.", teamJoinBtn: "Join the team", teamJoined: "You joined the team ✓", teamYouLead: "⭐ You're the leader: you take the quizzes for your team", teamLeaderIs: "Leader: {n}", teamNoLeader: "No leader yet", teamLeaderTakes: "Leader only", teamMemberNote: "Only your team leader can start the quizzes. You'll see ✓ here once they send them.", compOnly10: "This competition is for Grade 10 students only.", teamsBtn: "Teams", teamsNone: "No teams yet.", teamsAdminHint: "⭐ marks each team's leader. Removing a student lets them join again (for example to fix a typo in the team name).", teamRemove: "Remove", teamRemoveQ: "Remove {n} from their team?", teamMembersN: "{n} members", err_team_has_leader: "This team already has a leader ({n}). Untick \"I'm the team leader\" to join as a member.", err_team_name: "Type a team name.", err_team_already: "You're already in a team.", err_comp_grade: "This competition is for Grade 10 only.", err_not_leader: "Only the team leader can start the quizzes.", err_no_team: "Join a team first.", adm_comp: "Competition", compWord: "COMPETITION", compSub: "School competition", compJoin: "Join", compView: "Open", compOpenN: "{n} quizzes to take", compSoon: "Quizzes coming soon", compClosed: "The competition is closed.", compClosedShort: "Closed", compOffAdmin: "Hidden from students (turned off)", compCloses: "Closes {d}", compBlurb: "Answer the quizzes to show your level", compQuizzes: "Competition quizzes", compNone: "No quizzes yet. Check back soon.", compStart: "Start", compSent: "Submitted ✓", compPrivate: "Your answers go to the admins only. Scores and right answers are not shown.", compSignIn: "Sign in to take part.", compBack: "Back to the competition", compDoneTitle: "Your answers were submitted", compDoneBody: "Thank you! The admins will check them and announce the results.", compOnLbl: "Competition on", compOnYes: "Students can see it on the welcome page", compOnNo: "Hidden from students", compNameLbl: "Competition name", compClosesLbl: "Closing day (optional)", compClosesHint: "After this day students can't start a quiz. Leave empty to keep it open.", compAddQuiz: "+ Competition quiz", compRanking: "Ranking", compAdminNote: "Only the main admin sees this tab, the scores and the ranking.", compFormNote: "This quiz is for the school competition (not a club). Students won't see their score or the right answers.", compRankNote: "Teams ranked by total points: the leader's best try at every competition quiz, added up. Written answers count once you mark them.", compDoneN: "{n} quizzes", grade10: "Grade 10", grade11: "Grade 11", allGrades: "All", saved: "Saved ✓", err_comp_closed: "The competition is closed.", qdTitle: "Delete this quiz?", qdBody: "You can also delete every student's answers and scores for this quiz. That can't be undone.", qdAll: "Delete quiz and responses", qdQuiz: "Delete quiz only, keep responses", qdDone: "Quiz deleted with {n} responses", qPicUploading: "Saving the picture to Drive…", qTotal: "Total: {n} points", qPt1: "1 point", qPtN: "{n} points", qaPicked: "Answered", qaRight: "Right answer", qaNone: "No answer", qaLate: "Time ran out", qaByStudent: "By student", qaByQuestion: "By question", qaTap: "Tap a student to see their answers.", qaRightCount: "{n} of {t} got it right", qSection: "Quizzes",
   uploadFile: `Pick a file from your device (max ${MAX_MB} MB)`, uploading: "Uploading…", bigBox: `File bigger than ${MAX_MB} MB`, pasteLink: "Paste the link here", bigTitle: "Add it from Google Drive:", bigS1: "Upload the file to your Google Drive.", bigS2: "Tap Share and set it to “Anyone with the link” (Viewer).", bigS3: "Copy the link and paste it below, then save.", deleteAcct: "Delete account", confirmDelete: "Delete this account for good? The person will be signed out and their quiz results stay in the sheet.", userDeleted: "Account deleted", err_is_super: "Remove their main-admin role first, then delete the account.", langTitle: "Language", welcomeHi: "Welcome", welcomePick: "Pick a club to see its grade 10 and 11 content", allClubs: "All clubs", welcomeNote: "Grades 10 · 11", err_no_file: "Choose a file from your device first.", upPrep: "Preparing the file…", upSaving: "Saving to Drive…", uploaded: "Uploaded ✓", err_too_big: `File is too big (max ${MAX_MB} MB).`, err_invalid_file: "This file type isn't allowed.",
   reqTitle: "Shared sessions", reqEvent: "Request shared event", reqMat: "Request shared material", reqNote: "Note to the main admin (optional)", reqSend: "Send request",
   reqSent: "Request sent ✓", reqHint: "A session shared between clubs needs the main admin's approval. Pick your club plus the other clubs.",
@@ -79,7 +79,7 @@ Object.assign(T.ar, {
   qzRight: "صح", qzWrong: "غلط", qzCorrectAns: "الإجابة الصح", qzYour: "إجابتك", qzLoadErr: "مقدرناش نفتح الكويز ده.", qzNoAnswer: "من غير إجابة",
   err_attempts_done: "خلّصت كل محاولاتك في الكويز ده.", err_invalid_questions: "كل سؤال لازم يبقى له نص واختيارين على الأقل وإجابة صح واحدة.",
   addQuiz: "+ كويز", fhQuiz: "كويز", question: "سؤال", option: "اختيار", correctMark: "الإجابة الصح", addQuestion: "+ سؤال", addOption: "+ اختيار",
-  explainLbl: "شرح (اختياري)", opens: "الفتحات", noOpens: "لسه محدش فتح اللينك ده.", opensSum: "{n} فتحة من {p} طالب", results: "النتائج", noAttempts: "لسه محدش حل الكويز ده.", qtMcq: "اختيار من متعدد", qtShort: "إجابة قصيرة", qtLong: "فقرة", qTypeLbl: "نوع السؤال", qPicAdd: "ضيف صورة", qPicRemove: "شيل الصورة", qPicAlt: "صورة السؤال", qPicType: "الصورة لازم تكون PNG أو JPG.", qPicBig: "الصورة كبيرة أوي (أقصى حاجة 8 ميجا).", qTextOpt: "نص السؤال (اختياري لو فيه صورة)", qtShortPrev: "الطالب يكتب إجابة قصيرة هنا", qtLongPrev: "الطالب يكتب فقرة هنا", qModel: "الإجابة النموذجية (الأدمن بس يشوفها، اختياري)", qModelShort: "الإجابة النموذجية", qWrittenNote: "الإجابات المكتوبة الأدمن بيصححها من شاشة النتائج.", qzShortPh: "إجابتك", qzLongPh: "اكتب إجابتك…", qzPendingOne: "مستني التصحيح", qzPendingShort: "فيه إجابات مستنية التصحيح", qzPendingNote: "{n} إجابة مكتوبة الأدمن هيصححها. درجتك هتزيد لو صح.", qaMarkRight: "صح", qaMarkWrong: "غلط", qaToMark: "{n} للتصحيح", qPoints: "الدرجات", adm_comp: "المسابقة", compWord: "مسابقة", compSub: "مسابقة المدرسة", compJoin: "شارك", compView: "افتح", compOpenN: "{n} كويز مستنيينك", compSoon: "الكويزات قريباً", compClosed: "المسابقة اتقفلت.", compClosedShort: "مقفولة", compOffAdmin: "مخفية عن الطلبة (مقفولة)", compCloses: "بتقفل {d}", compBlurb: "حل الكويزات عشان نعرف مستواك", compQuizzes: "كويزات المسابقة", compNone: "لسه مفيش كويزات. ارجع قريب.", compStart: "ابدأ", compSent: "اتبعتت ✓", compPrivate: "إجاباتك بتروح للأدمن بس. الدرجات والإجابات الصح مش بتظهر.", compSignIn: "سجّل دخول عشان تشارك.", compBack: "ارجع للمسابقة", compDoneTitle: "إجاباتك اتبعتت", compDoneBody: "شكراً! الأدمن هيراجعها ويعلن النتايج.", compOnLbl: "المسابقة شغالة", compOnYes: "الطلبة شايفينها في صفحة الترحيب", compOnNo: "مخفية عن الطلبة", compNameLbl: "اسم المسابقة", compClosesLbl: "يوم القفل (اختياري)", compClosesHint: "بعد اليوم ده الطلبة مش هيقدروا يبدأوا كويز. سيبه فاضي عشان تفضل مفتوحة.", compAddQuiz: "+ كويز للمسابقة", compRanking: "الترتيب", compAdminNote: "الأدمن الرئيسي بس اللي بيشوف التبويب ده والدرجات والترتيب.", compFormNote: "الكويز ده لمسابقة المدرسة (مش لنادي). الطلبة مش هيشوفوا درجتهم ولا الإجابات الصح.", compRankNote: "أحسن محاولة لكل طالب في كل كويز، متجمعين. الإجابات المكتوبة بتتحسب لما تصححها.", compDoneN: "{n} كويز", grade10: "الصف العاشر", grade11: "الصف الحادي عشر", allGrades: "الكل", saved: "اتحفظ ✓", err_comp_closed: "المسابقة اتقفلت.", qdTitle: "تمسح الكويز ده؟", qdBody: "تقدر كمان تمسح كل إجابات ودرجات الطلبة في الكويز ده. ده مش هيتلغي بعد كده.", qdAll: "امسح الكويز والإجابات", qdQuiz: "امسح الكويز بس، وسيب الإجابات", qdDone: "اتمسح الكويز مع {n} إجابة", qPicUploading: "جاري حفظ الصورة على الدرايف…", qTotal: "المجموع: {n} درجة", qPt1: "درجة واحدة", qPtN: "{n} درجات", qaPicked: "إجابته", qaRight: "الإجابة الصح", qaNone: "مجاوبش", qaLate: "الوقت خلص", qaByStudent: "حسب الطالب", qaByQuestion: "حسب السؤال", qaTap: "دوس على أي طالب عشان تشوف إجاباته.", qaRightCount: "{n} من {t} جاوبوا صح", qSection: "الكويزات",
+  explainLbl: "شرح (اختياري)", opens: "الفتحات", noOpens: "لسه محدش فتح اللينك ده.", opensSum: "{n} فتحة من {p} طالب", results: "النتائج", noAttempts: "لسه محدش حل الكويز ده.", qtMcq: "اختيار من متعدد", qtShort: "إجابة قصيرة", qtLong: "فقرة", qTypeLbl: "نوع السؤال", qPicAdd: "ضيف صورة", qPicRemove: "شيل الصورة", qPicAlt: "صورة السؤال", qPicType: "الصورة لازم تكون PNG أو JPG.", qPicBig: "الصورة كبيرة أوي (أقصى حاجة 8 ميجا).", qTextOpt: "نص السؤال (اختياري لو فيه صورة)", qtShortPrev: "الطالب يكتب إجابة قصيرة هنا", qtLongPrev: "الطالب يكتب فقرة هنا", qModel: "الإجابة النموذجية (الأدمن بس يشوفها، اختياري)", qModelShort: "الإجابة النموذجية", qWrittenNote: "الإجابات المكتوبة الأدمن بيصححها من شاشة النتائج.", qzShortPh: "إجابتك", qzLongPh: "اكتب إجابتك…", qzPendingOne: "مستني التصحيح", qzPendingShort: "فيه إجابات مستنية التصحيح", qzPendingNote: "{n} إجابة مكتوبة الأدمن هيصححها. درجتك هتزيد لو صح.", qaMarkRight: "صح", qaMarkWrong: "غلط", qaToMark: "{n} للتصحيح", qPoints: "الدرجات", teamJoinTitle: "انضم لفريقك", teamJoinHint: "المسابقة بتتلعب فرق. اكتب اسم فريقك بالظبط زي زمايلك.", teamName: "اسم الفريق", teamNamePh: "مثال: المبتكرون", teamImLeader: "أنا قائد الفريق", teamLeaderHint: "القائد بس هو اللي يقدر يبدأ الكويزات. كل فريق ليه قائد واحد.", teamJoinBtn: "انضم للفريق", teamJoined: "انضميت للفريق ✓", teamYouLead: "⭐ انت القائد: انت اللي بتحل الكويزات لفريقك", teamLeaderIs: "القائد: {n}", teamNoLeader: "لسه مفيش قائد", teamLeaderTakes: "للقائد بس", teamMemberNote: "قائد فريقك بس هو اللي يقدر يبدأ الكويزات. هتشوف ✓ هنا لما يبعتها.", compOnly10: "المسابقة دي لطلبة الصف العاشر بس.", teamsBtn: "الفرق", teamsNone: "لسه مفيش فرق.", teamsAdminHint: "⭐ جنب قائد كل فريق. لما تشيل طالب يقدر ينضم تاني (مثلاً لو كتب اسم الفريق غلط).", teamRemove: "شيل", teamRemoveQ: "تشيل {n} من فريقه؟", teamMembersN: "{n} أعضاء", err_team_has_leader: "الفريق ده ليه قائد بالفعل ({n}). شيل علامة \"أنا قائد الفريق\" عشان تنضم كعضو.", err_team_name: "اكتب اسم الفريق.", err_team_already: "انت في فريق بالفعل.", err_comp_grade: "المسابقة دي للصف العاشر بس.", err_not_leader: "قائد الفريق بس هو اللي يقدر يبدأ الكويزات.", err_no_team: "انضم لفريق الأول.", adm_comp: "المسابقة", compWord: "مسابقة", compSub: "مسابقة المدرسة", compJoin: "شارك", compView: "افتح", compOpenN: "{n} كويز مستنيينك", compSoon: "الكويزات قريباً", compClosed: "المسابقة اتقفلت.", compClosedShort: "مقفولة", compOffAdmin: "مخفية عن الطلبة (مقفولة)", compCloses: "بتقفل {d}", compBlurb: "حل الكويزات عشان نعرف مستواك", compQuizzes: "كويزات المسابقة", compNone: "لسه مفيش كويزات. ارجع قريب.", compStart: "ابدأ", compSent: "اتبعتت ✓", compPrivate: "إجاباتك بتروح للأدمن بس. الدرجات والإجابات الصح مش بتظهر.", compSignIn: "سجّل دخول عشان تشارك.", compBack: "ارجع للمسابقة", compDoneTitle: "إجاباتك اتبعتت", compDoneBody: "شكراً! الأدمن هيراجعها ويعلن النتايج.", compOnLbl: "المسابقة شغالة", compOnYes: "الطلبة شايفينها في صفحة الترحيب", compOnNo: "مخفية عن الطلبة", compNameLbl: "اسم المسابقة", compClosesLbl: "يوم القفل (اختياري)", compClosesHint: "بعد اليوم ده الطلبة مش هيقدروا يبدأوا كويز. سيبه فاضي عشان تفضل مفتوحة.", compAddQuiz: "+ كويز للمسابقة", compRanking: "الترتيب", compAdminNote: "الأدمن الرئيسي بس اللي بيشوف التبويب ده والدرجات والترتيب.", compFormNote: "الكويز ده لمسابقة المدرسة (مش لنادي). الطلبة مش هيشوفوا درجتهم ولا الإجابات الصح.", compRankNote: "ترتيب الفرق حسب مجموع الدرجات: أحسن محاولة للقائد في كل كويز، متجمعين. الإجابات المكتوبة بتتحسب لما تصححها.", compDoneN: "{n} كويز", grade10: "الصف العاشر", grade11: "الصف الحادي عشر", allGrades: "الكل", saved: "اتحفظ ✓", err_comp_closed: "المسابقة اتقفلت.", qdTitle: "تمسح الكويز ده؟", qdBody: "تقدر كمان تمسح كل إجابات ودرجات الطلبة في الكويز ده. ده مش هيتلغي بعد كده.", qdAll: "امسح الكويز والإجابات", qdQuiz: "امسح الكويز بس، وسيب الإجابات", qdDone: "اتمسح الكويز مع {n} إجابة", qPicUploading: "جاري حفظ الصورة على الدرايف…", qTotal: "المجموع: {n} درجة", qPt1: "درجة واحدة", qPtN: "{n} درجات", qaPicked: "إجابته", qaRight: "الإجابة الصح", qaNone: "مجاوبش", qaLate: "الوقت خلص", qaByStudent: "حسب الطالب", qaByQuestion: "حسب السؤال", qaTap: "دوس على أي طالب عشان تشوف إجاباته.", qaRightCount: "{n} من {t} جاوبوا صح", qSection: "الكويزات",
   uploadFile: `اختار ملف من جهازك (حد أقصى ${MAX_MB} ميجا)`, uploading: "جاري الرفع…", bigBox: `ملف أكبر من ${MAX_MB} ميجا`, pasteLink: "ضع اللينك هنا", bigTitle: "ضيفه من جوجل درايف:", bigS1: "ارفع الملف على جوجل درايف بتاعك.", bigS2: "دوس مشاركة (Share) واختار “أي شخص معه الرابط” (Viewer).", bigS3: "انسخ اللينك والصقه تحت وبعدين احفظ.", deleteAcct: "حذف الحساب", confirmDelete: "تحذف الحساب ده نهائي؟ صاحبه هيتسجل خروجه ونتايج الكويزات بتاعته هتفضل في الشيت.", userDeleted: "الحساب اتحذف", err_is_super: "شيل منه صلاحية المشرف العام الأول، وبعدين احذف الحساب.", langTitle: "اللغة", welcomeHi: "أهلاً", welcomePick: "اختار النادي عشان تشوف محتوى الصف العاشر والحادي عشر", allClubs: "كل النوادي", welcomeNote: "الصف 10 · 11", err_no_file: "اختار ملف من جهازك الأول.", upPrep: "بجهّز الملف…", upSaving: "بيتحفظ على درايف…", uploaded: "اترفع ✓", err_too_big: `الملف كبير (الحد الأقصى ${MAX_MB} ميجا).`, err_invalid_file: "نوع الملف ده مش مسموح.",
   reqTitle: "الجلسات المشتركة", reqEvent: "اطلب موعد مشترك", reqMat: "اطلب مادة مشتركة", reqNote: "ملاحظة للمشرف العام (اختياري)", reqSend: "ابعت الطلب",
   reqSent: "الطلب اتبعت ✓", reqHint: "الجلسة المشتركة بين النوادي لازم المشرف العام يوافق عليها. اختار ناديك مع النوادي التانية.",
@@ -169,7 +169,7 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 55";
+const VERSION = "final version 56";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#5B2A9E", tint: "#F0E9FA" }, { id: "physics", color: "#0E4A8A", tint: "#E4EDF7" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
@@ -180,6 +180,30 @@ const RETIRED_GRADES = (CFG.RETIRED_GRADES || []).map(String); // still understo
 const COMP = "competition";
 const isCompQ = (q) => !!q?.clubs?.includes(COMP);
 const compQuizzes = () => S.quizzes.filter(isCompQ);
+const COMP_GRADE = "10"; // the competition is for Grade 10 only, in teams; only each team's leader takes the quizzes
+const compForMe = () => isAdmin() || !S.user || String(S.user.grade) === COMP_GRADE;
+let compMe = { state: "idle", team: null, leader: false, done: [], err: "" };
+async function loadCompMe() {
+  if (!CFG.API_URL || !S.user || isAdmin()) return;
+  compMe = { ...compMe, state: compMe.state === "ok" ? "ok" : "loading" }; if (S.tab === "comp") render(true);
+  try {
+    const r = await api("compMe", { token: S.user.token });
+    if (r.error === "auth") { signOut(); return; }
+    if (r.ok) { compMe = { state: "ok", team: r.team, leader: !!r.leader, done: r.done || [], err: "", allowed: r.allowed }; if (r.grade && r.grade !== S.user.grade) setUser({ ...S.user, grade: r.grade }); }
+    else compMe = { ...compMe, state: "error" };
+  } catch { compMe = { ...compMe, state: "error" }; }
+  if (S.tab === "comp" || S.tab === "welcome") render(true);
+}
+async function compJoin(team, leader) {
+  compMe = { ...compMe, busy: true, err: "", draft: team, draftLead: leader }; render(true); // keep what was typed if the server says no
+  try {
+    const r = await api("compJoin", { token: S.user.token, team, leader });
+    if (r.ok) { compMe = { state: "ok", team: r.team, leader: !!r.leader, done: r.done || [], err: "" }; toast(t("teamJoined"), 2200); }
+    else if (r.error === "auth") { signOut(); return; }
+    else compMe = { ...compMe, busy: false, err: r.error === "team_has_leader" ? t("err_team_has_leader").replace("{n}", r.leader || "") : (T[S.lang]["err_" + r.error] || t("err_generic")) };
+  } catch { compMe = { ...compMe, busy: false, err: t("err_generic") }; }
+  render(true);
+}
 const compOpen = () => { const c = S.comp; if (!c?.on) return false; if (!c.closes) return true; const end = new Date(c.closes + "T23:59:59"); return isNaN(end) || new Date() <= end; };
 const S = {
   club: clubInfo(store.get("club", "")) ? store.get("club", "") : CLUB_LIST[0].id,
@@ -392,7 +416,7 @@ async function api(action, data) {
   return r.json();
 }
 function setUser(u) { S.user = u; store.set("acct", u ? JSON.stringify(u) : ""); }
-function signOut() { setUser(null); S.results = { state: "idle", list: [] }; S.support = { state: "idle", list: [] }; S.draft = ""; S.acct = { mode: "login", err: "" }; S.form = {}; S.adm = newAdm(); S.qz = null; S.pw = { old: "", new: "", err: "", busy: false }; S.preview = false; S.tab = "account"; render(); loadAll(); }
+function signOut() { compMe = { state: "idle", team: null, leader: false, done: [], err: "" }; setUser(null); S.results = { state: "idle", list: [] }; S.support = { state: "idle", list: [] }; S.draft = ""; S.acct = { mode: "login", err: "" }; S.form = {}; S.adm = newAdm(); S.qz = null; S.pw = { old: "", new: "", err: "", busy: false }; S.preview = false; S.tab = "account"; render(); loadAll(); }
 async function loadResults() {
   if (!CFG.API_URL || !S.user) return;
   S.results = { state: "loading", list: S.results.list }; render(true);
@@ -1354,6 +1378,7 @@ function admComp() {
     <p class="note" style="text-align:start;padding:0;margin:0">${t("compClosesHint")}</p>
     <button class="btn ghost" type="submit"${A.compBusy ? " disabled" : ""}>${A.compBusy ? t("saving") : t("save")}</button></form>
   <div class="grid"><button class="btn" data-adm="add" data-kind="quiz" data-comp="1" style="margin:0">${t("compAddQuiz")}</button><button class="btn gold" data-adm="crank" style="margin:0">🏆 ${t("compRanking")}</button></div>
+  <button class="btn ghost" data-adm="cteams">👥 ${t("teamsBtn")}</button>
   <h2>${t("compQuizzes")}</h2>${list.map(row).join("") || `<p class="note">${t("nothingYet")}</p>`}
   <p class="note" style="text-align:start;padding:0">${t("compAdminNote")}</p>`;
 }
@@ -1379,12 +1404,27 @@ async function compRank() {
 }
 function compRankScreen() {
   const R = S.adm.crank, nf = new Intl.NumberFormat(locale());
-  const rows = R.list.filter((x) => R.grade === "all" || String(x.grade) === R.grade);
   const medal = (i) => ["🥇", "🥈", "🥉"][i] || nf.format(i + 1);
-  const seg = `<div class="seg" role="group">${[["10", "grade10"], ["11", "grade11"], ["all", "allGrades"]].map(([v, k]) => `<button data-adm="crank-g" data-v="${v}" class="${R.grade === v ? "on" : ""}">${t(k)}</button>`).join("")}</div>`;
   const body = R.state === "loading" ? skel() : R.state === "error" ? `<div class="warn">${t("supportErr")}</div>`
-    : rows.map((x, i) => `<div class="card rank${i < 3 ? " top" : ""}"><span class="rk">${medal(i)}</span><div class="grow"><b dir="auto">${esc(x.name)}</b><span dir="ltr">@${esc(x.username)}${x.grade ? " · G" + esc(x.grade) : ""} · ${t("compDoneN").replace("{n}", nf.format(x.done))}${x.pending ? " · " + t("qaToMark").replace("{n}", x.pending) : ""}</span></div><b class="pts" dir="ltr">${nf.format(x.points)}${R.max ? `<small>/${nf.format(R.max)}</small>` : ""}</b></div>`).join("") || `<p class="note">${t("noAttempts")}</p>`;
-  return `<button class="btn ghost" data-adm="crank-close" style="margin:0">${t("back")}</button><h2>🏆 ${t("compRanking")}</h2>${seg}<p class="note" style="text-align:start;padding:0">${t("compRankNote")}</p>${body}`;
+    : R.list.map((x, i) => `<div class="card rank${i < 3 ? " top" : ""}"><span class="rk">${medal(i)}</span><div class="grow"><b dir="auto">${esc(x.team)}</b><span dir="auto">${x.leader ? "⭐ " + esc(x.leader) + " · " : ""}${t("teamMembersN").replace("{n}", nf.format(x.members))} · ${t("compDoneN").replace("{n}", nf.format(x.done))}${x.pending ? " · " + t("qaToMark").replace("{n}", x.pending) : ""}</span></div><b class="pts" dir="ltr">${nf.format(x.points)}${R.max ? `<small>/${nf.format(R.max)}</small>` : ""}</b></div>`).join("") || `<p class="note">${t("noAttempts")}</p>`;
+  return `<button class="btn ghost" data-adm="crank-close" style="margin:0">${t("back")}</button><h2>🏆 ${t("compRanking")}</h2><p class="note" style="text-align:start;padding:0">${t("compRankNote")}</p>${body}`;
+}
+async function compTeams(removeUser) {
+  const A = S.adm;
+  A.cteams = { state: A.cteams?.state === "ok" ? "ok" : "loading", list: A.cteams?.list || [] }; render(true);
+  try {
+    const r = await api(removeUser ? "adminCompRemove" : "adminCompTeams", { token: S.user.token, username: removeUser });
+    if (r.error === "auth") { signOut(); return; }
+    A.cteams = r.ok ? { state: "ok", list: r.teams || [] } : { ...A.cteams, state: "error" };
+  } catch { A.cteams = { ...A.cteams, state: "error" }; }
+  render(true);
+}
+function compTeamsScreen() {
+  const R = S.adm.cteams, nf = new Intl.NumberFormat(locale());
+  const body = R.state === "loading" ? skel() : R.state === "error" ? `<div class="warn">${t("supportErr")}</div>`
+    : R.list.map((tm) => `<div class="lo" style="padding:14px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b dir="auto">👥 ${esc(tm.name)}</b><span class="badge${tm.leader ? "" : " no"}">${tm.leader ? t("teamMembersN").replace("{n}", nf.format(tm.members.length)) : t("teamNoLeader")}</span></div>
+      ${tm.members.map((m) => `<div class="tm-row"><span dir="auto">${m.leader ? "⭐ " : ""}${esc(m.name)} <small dir="ltr">@${esc(m.username)}</small></span><button class="mini danger" data-adm="cteam-rm" data-u="${esc(m.username)}" data-name="${esc(m.name)}">${t("teamRemove")}</button></div>`).join("")}</div>`).join("") || `<p class="note">${t("teamsNone")}</p>`;
+  return `<button class="btn ghost" data-adm="cteams-close" style="margin:0">${t("back")}</button><h2>👥 ${t("teamsBtn")}</h2><p class="note" style="text-align:start;padding:0">${t("teamsAdminHint")}</p>${body}`;
 }
 function admContent() {
   const A = S.adm;
@@ -1517,6 +1557,7 @@ function adminScreen() {
   const seg = `<div class="seg${secs.length > 4 ? " many" : ""}" role="group">${secs.map(([k, l]) => `<button data-adm="sec" data-v="${k}" class="${A.sec === k ? "on" : ""}">${t(l)}${count(k) ? ` (${count(k)})` : ""}</button>`).join("")}</div>`;
   const hero = `<div class="hero"><small>${t("admin")}</small><b dir="auto">${esc(roleLabel(S.user.role))}</b></div>`;
   if (A.crank) return compRankScreen();
+  if (A.cteams) return compTeamsScreen();
   const body = A.sec === "comp" && isSuper() ? admComp() : A.sec === "inbox" ? admInbox() : A.sec === "requests" && isSuper() ? admRequests() : A.sec === "team" && isSuper() ? admTeam() : admContent();
   return hero + seg + body;
 }
@@ -1545,7 +1586,7 @@ async function submitQuiz(timedOut) {
   Q.state = "submitting"; render(true);
   try {
     const r = await api("quizSubmit", { token: S.user.token, id: Q.id, answers: Q.answers, timedOut: !!timedOut });
-    if (r.ok) { Q.result = r; Q.used += 1; Q.state = "result"; qzUnmark(); loadResults(); if (timedOut) toast(t("qzTimeUp"), 4000); }
+    if (r.ok) { Q.result = r; Q.used += 1; Q.state = "result"; qzUnmark(); loadResults(); if (Q.comp) loadCompMe(); if (timedOut) toast(t("qzTimeUp"), 4000); }
     else if (r.error === "auth") { signOut(); return; }
     else { Q.state = "error"; Q.err = admErr(r); qzUnmark(); }
   } catch { Q.state = "ready"; toast(t("err_generic"), 3000); } // network hiccup: let the student press submit again
@@ -1685,6 +1726,9 @@ document.addEventListener("click", (e) => {
   else if (d.adm === "crank") compRank();
   else if (d.adm === "crank-g") { A.crank.grade = d.v; render(true); }
   else if (d.adm === "crank-close") { A.crank = null; render(); }
+  else if (d.adm === "cteams") compTeams();
+  else if (d.adm === "cteams-close") { A.cteams = null; render(); }
+  else if (d.adm === "cteam-rm") { if (confirm(t("teamRemoveQ").replace("{n}", d.name || ""))) compTeams(d.u); }
   else if (d.adm === "edit") { const it = (d.kind === "event" ? S.events : S.resources).find((x) => x.id === d.id); if (it) admOpen(d.kind, it, false); }
   else if (d.adm === "qedit") admEditQuiz(d.id);
   else if (d.adm === "qres") { const it = S.quizzes.find((x) => x.qid === d.id); if (it) admQuizResults(it); }
@@ -1778,6 +1822,7 @@ document.addEventListener("change", async (e) => {
   }
 });
 document.addEventListener("submit", (e) => { if (e.target.id === "pw-form") { e.preventDefault(); changePassword(); return; }
+  if (e.target.id === "team-form") { e.preventDefault(); const fd = new FormData(e.target); compJoin(String(fd.get("team") || "").trim(), !!fd.get("leader")); return; }
   if (e.target.id === "comp-form") { e.preventDefault(); const fd = new FormData(e.target); compSet({ name: String(fd.get("name") || ""), closes: String(fd.get("closes") || "") }); return; }
   if (e.target.id === "adm-form") { e.preventDefault(); if (S.adm.kind === "quiz") admSaveQuiz(); else admSave(); } });
 
@@ -1838,7 +1883,7 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeInstall(); });
 function compCard() {
-  if (!CFG.API_URL || !(S.comp?.on || isSuper())) return "";
+  if (!CFG.API_URL || !(S.comp?.on || isSuper()) || !compForMe()) return "";
   const n = compQuizzes().length, open = compOpen();
   const sub = !S.comp?.on ? t("compOffAdmin") : !open ? t("compClosed") : n ? t("compOpenN").replace("{n}", n) : t("compSoon");
   return `<button class="comp-card" data-go="comp"><span class="comp-trophy" aria-hidden="true">🏆</span><span class="grow"><b dir="auto">${esc(S.comp?.name || "STEM Challenge")}</b><small>${sub}</small></span><span class="comp-go">${t(open ? "compJoin" : "compView")}</span></button>`;
@@ -1846,17 +1891,30 @@ function compCard() {
 function compScreen() {
   const c = S.comp || {}, open = compOpen(), list = recentFirst(compQuizzes());
   const nf = new Intl.NumberFormat(locale());
-  const done = new Set((S.results.list || []).map((x) => x.qid).filter(Boolean));
+  const me = compMe, student = S.user && !isAdmin();
+  if (student && me.state === "idle") setTimeout(loadCompMe, 0);
+  const done = new Set(me.done || []);
   const closes = c.closes ? new Intl.DateTimeFormat(locale(), { weekday: "short", day: "numeric", month: "short" }).format(new Date(c.closes + "T12:00:00")) : "";
+  const hero = `<div class="hero comp-hero"><small>${t("compWord")} · ${t("grade10")}</small><b dir="auto">${esc(c.name || "STEM Challenge")}</b><span>${!c.on ? t("compOffAdmin") : !open ? t("compClosed") : closes ? t("compCloses").replace("{d}", closes) : t("compBlurb")}</span><i aria-hidden="true">🏆</i></div>`;
+  if (!S.user) return hero + `<div class="warn" role="note">${t("compSignIn")}</div><button class="btn" data-go="account">${t("signIn")}</button>`;
+  if (student && !compForMe()) return hero + `<div class="warn" role="note">${t("compOnly10")}</div>`;
+  if (student && me.state !== "ok") return hero + (me.state === "error" ? `<div class="warn">${t("supportErr")}</div>` : skel());
+  // a Grade 10 student with no team yet: ask for the team name first
+  if (student && !me.team) return hero + `<h2>${t("teamJoinTitle")}</h2><p class="note" style="text-align:start;padding:0">${t("teamJoinHint")}</p>
+    <form id="team-form" class="form"><label for="tm-name">${t("teamName")}</label><input id="tm-name" name="team" required minlength="2" maxlength="40" dir="auto" placeholder="${esc(t("teamNamePh"))}" value="${esc(me.draft || "")}">
+    <label class="chk tm-lead"><input type="checkbox" name="leader"${me.draftLead ? " checked" : ""}> <span><b>${t("teamImLeader")}</b><small>${t("teamLeaderHint")}</small></span></label>
+    ${me.err ? `<div class="warn" role="alert">${esc(me.err)}</div>` : ""}
+    <button class="btn gold" type="submit"${me.busy ? " disabled" : ""}>${me.busy ? t("pleaseWait") : t("teamJoinBtn")}</button></form>`;
+  const team = me.team ? `<div class="card team-card"><span class="ico comp-ico" aria-hidden="true">👥</span><div class="grow"><b dir="auto">${esc(me.team.name)}</b><span dir="auto">${me.leader ? t("teamYouLead") : me.team.leader ? t("teamLeaderIs").replace("{n}", esc(me.team.leader)) : t("teamNoLeader")}</span><span dir="auto" class="tm-members">${me.team.members.map((m) => esc(m.name) + (m.leader ? " ⭐" : "")).join(" · ")}</span></div></div>` : "";
   const tile = (q) => {
-    const taken = done.has(q.qid);
+    const sent = done.has(q.qid);
     const meta = [`${nf.format(q.count)} ${t("questionsWord")}`, q.minutes ? `${nf.format(q.minutes)} ${t("minWord")}` : ""].filter(Boolean).join(" · ");
-    const right = taken ? `<span class="badge ok">${t("compSent")}</span>` : !open ? `<span class="badge">${t("compClosedShort")}</span>` : `<span class="btn" style="margin:0;padding:8px 14px;width:auto">${t("compStart")}</span>`;
-    const attr = !S.user ? 'data-go="account"' : open || isAdmin() ? `data-qz="${esc(q.qid)}"` : "disabled";
-    return `<button class="card comp-q" ${attr}><span class="ico comp-ico" aria-hidden="true">📝</span><div class="grow"><b dir="auto">${esc(q.title)}</b><span>${meta}</span></div>${right}</button>`;
+    const canStart = isAdmin() || (me.leader && open && !sent);
+    const right = sent ? `<span class="badge ok">${t("compSent")}</span>` : !open && !isAdmin() ? `<span class="badge">${t("compClosedShort")}</span>`
+      : canStart ? `<span class="btn" style="margin:0;padding:8px 14px;width:auto">${t("compStart")}</span>` : `<span class="badge">${t("teamLeaderTakes")}</span>`;
+    return `<button class="card comp-q" ${canStart ? `data-qz="${esc(q.qid)}"` : "disabled"}><span class="ico comp-ico" aria-hidden="true">📝</span><div class="grow"><b dir="auto">${esc(q.title)}</b><span>${meta}</span></div>${right}</button>`;
   };
-  return `<div class="hero comp-hero"><small>${t("compWord")}</small><b dir="auto">${esc(c.name || "STEM Challenge")}</b><span>${!c.on ? t("compOffAdmin") : !open ? t("compClosed") : closes ? t("compCloses").replace("{d}", closes) : t("compBlurb")}</span><i aria-hidden="true">🏆</i></div>
-  ${!S.user ? `<div class="warn" role="note">${t("compSignIn")}</div>` : ""}
+  return `${hero}${team}${student && !me.leader ? `<p class="note" style="text-align:start;padding:0">${t("teamMemberNote")}</p>` : ""}
   <h2>${t("compQuizzes")}</h2>${list.map(tile).join("") || `<p class="note">${t("compNone")}</p>`}
   <p class="note">${t("compPrivate")}</p>`;
 }
@@ -2019,7 +2077,7 @@ document.addEventListener("click", (e) => {
   if (el.dataset.club) { S.club = el.dataset.club; store.set("club", S.club); if (el.dataset.go) { S.tab = el.dataset.go; S.filter = "all"; S.q = ""; } } // a club card on the welcome page also opens that club
   else if (el.dataset.grade) { S.grade = el.dataset.grade; store.set("grade", S.grade); }
   else if (el.dataset.filterSet) S.filter = el.dataset.filterSet;
-  else if (el.dataset.go) { S.supOk = false; S.supErr = ""; S.tab = el.dataset.go; S.filter = el.dataset.filter || "all"; S.q = ""; }
+  else if (el.dataset.go) { S.supOk = false; S.supErr = ""; S.tab = el.dataset.go; S.filter = el.dataset.filter || "all"; S.q = ""; if (S.tab === "comp") loadCompMe(); }
   else if (el.dataset.act === "setlang") { S.lang = el.dataset.v === "en" ? "en" : "ar"; store.set("lang", S.lang); }
   else if (el.dataset.act === "lang") { S.lang = S.lang === "ar" ? "en" : "ar"; store.set("lang", S.lang); }
   else if (el.dataset.act === "settheme") { S.theme = el.dataset.v === "dark" ? "dark" : "light"; store.set("theme", S.theme); }
