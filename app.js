@@ -1553,7 +1553,15 @@ function admTeam() {
       ${isMe ? "" : `<button class="mini" data-adm="role-edit" data-u="${esc(u.username)}">${t("changeRole")}</button><button class="mini" data-adm="pw-reset" data-u="${esc(u.username)}">${t("resetPw")}</button>${/(^|\+)super$/.test(u.role || "") ? "" : `<button class="mini danger" data-adm="user-del" data-u="${esc(u.username)}">${t("deleteAcct")}</button>`}`}</div>`;
   };
   const shown = A.pwShown ? `<div class="hero"><small>${t("tempPwTitle")} @${esc(A.pwShown.username)}</small><b dir="ltr" style="font-size:28px;letter-spacing:.14em;user-select:all">${esc(A.pwShown.password)}</b><span>${t("tempPwNote")}</span></div><div class="row-actions"><button class="mini primary" data-adm="pw-copy">${t("copy")}</button><button class="mini" data-adm="pw-close">${t("close")}</button></div>` : "";
-  return `${shown}${tabs}<input id="q" type="search" placeholder="${esc(t("searchUsers"))}" value="${esc(S.q)}" dir="auto">${list.map(tile).join("") || `<p class="note">${t("empty")}</p>`}`;
+  // Admins tab: one section for the main admins, then one per club (an admin of two clubs shows in both)
+  let body = list.map(tile).join("");
+  if (A.tsec === "admins" && list.length) {
+    const head = (label, n, c) => `<div class="adm-group"${c ? ` style="--c:${c.color}"` : ""}>${c ? ((c.logo || CFG.LOGOS?.[c.id]) ? `<img src="${esc(c.logo || CFG.LOGOS[c.id])}" alt="">` : `<span class="ag-gl" style="background:${c.color}">${esc(c.glyph || t(c.id).slice(0, 2))}</span>`) : `<span class="ag-gl" style="background:#1D3F6E">★</span>`}<b>${label}</b><span>${n}</span></div>`;
+    const supers = list.filter((u) => parseRoleStr(u.role).super);
+    body = (supers.length ? head(t("roleSuper"), supers.length) + supers.map(tile).join("") : "")
+      + CLUB_LIST.map((c) => { const us = list.filter((u) => !parseRoleStr(u.role).super && parseRoleStr(u.role).clubs.includes(c.id)); return us.length ? head(esc(t(c.id)), us.length, c) + us.map(tile).join("") : ""; }).join("");
+  }
+  return `${shown}${tabs}<input id="q" type="search" placeholder="${esc(t("searchUsers"))}" value="${esc(S.q)}" dir="auto">${body || `<p class="note">${t("empty")}</p>`}`;
 }
 function adminScreen() {
   if (!isAdmin()) return `<p class="note">${t("noAccess")}</p>`;
