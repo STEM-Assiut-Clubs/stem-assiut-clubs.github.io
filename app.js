@@ -169,7 +169,7 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 61";
+const VERSION = "final version 62";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#5B2A9E", tint: "#F0E9FA" }, { id: "physics", color: "#0E4A8A", tint: "#E4EDF7" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
@@ -2013,10 +2013,16 @@ function render(keep) {
 // Smoothness: a background refresh (new data arriving) waits while a finger is on the screen or the page is
 // still scrolling, so it never interrupts a swipe or a tap; and the page is only rebuilt when something changed.
 let touchAt = 0, touching = false, deferT = 0, skippedRender = false;
-addEventListener("focusout", () => setTimeout(() => { // a redraw that waited for the typing to finish
-  if (!skippedRender || document.activeElement?.matches?.("input,textarea,select")) return;
-  skippedRender = false; render(true);
-}, 0));
+addEventListener("focusout", () => { // a redraw that waited for the typing to finish
+  const at = Date.now();
+  // wait a moment: leaving a field is often the first half of a tap on a button (Save, Choose file). Redrawing
+  // right away swapped that button under the finger, so the tap was lost and it had to be pressed twice.
+  setTimeout(() => {
+    if (!skippedRender || document.activeElement?.matches?.("input,textarea,select")) return;
+    if (inputAt >= at) return; // the tap went through and its own action redraws the page
+    skippedRender = false; render(true);
+  }, 400);
+});
 addEventListener("touchstart", () => { touching = true; touchAt = Date.now(); }, { passive: true, capture: true });
 addEventListener("touchend", () => { touching = false; touchAt = Date.now(); }, { passive: true, capture: true });
 addEventListener("touchcancel", () => { touching = false; touchAt = Date.now(); }, { passive: true, capture: true });
