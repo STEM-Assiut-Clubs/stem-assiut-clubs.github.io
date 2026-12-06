@@ -2012,7 +2012,11 @@ function render(keep) {
 }
 // Smoothness: a background refresh (new data arriving) waits while a finger is on the screen or the page is
 // still scrolling, so it never interrupts a swipe or a tap; and the page is only rebuilt when something changed.
-let touchAt = 0, touching = false, deferT = 0;
+let touchAt = 0, touching = false, deferT = 0, skippedRender = false;
+addEventListener("focusout", () => setTimeout(() => { // a redraw that waited for the typing to finish
+  if (!skippedRender || document.activeElement?.matches?.("input,textarea,select")) return;
+  skippedRender = false; render(true);
+}, 0));
 addEventListener("touchstart", () => { touching = true; touchAt = Date.now(); }, { passive: true, capture: true });
 addEventListener("touchend", () => { touching = false; touchAt = Date.now(); }, { passive: true, capture: true });
 addEventListener("touchcancel", () => { touching = false; touchAt = Date.now(); }, { passive: true, capture: true });
@@ -2026,7 +2030,13 @@ function setHTML(el, html) { // skip the rebuild when the page would come out ex
 }
 function renderCore(keep) {
   // a background refresh must never drop the keyboard or wipe what someone is typing
-  if (keep && document.activeElement?.closest?.("[data-pw],[data-ar],[data-af],[data-aq],[data-qzt],[data-tmq],#tm-name,#f-user,#f-name,#f-pass,#f-msg")) return;
+  if (keep && document.activeElement?.closest?.("[data-pw],[data-ar],[data-af],[data-aq],[data-qzt],[data-tmq],#tm-name,#f-user,#f-name,#f-pass,#f-msg")) {
+    // someone is typing: don't redraw (the keyboard would close), but keep the Save button right — it used to stay
+    // greyed out when a file finished uploading while the admin was typing the title — and redraw once they leave the field
+    const sb = document.querySelector("#adm-form button[type=submit]");
+    if (sb && S.adm) sb.disabled = !!(S.adm.busy || S.adm.uploading || S.adm.form?.questions?.some?.((q) => q._up));
+    skippedRender = true; return;
+  }
   if (keep && busyHands()) { clearTimeout(deferT); deferT = setTimeout(() => render(true), 500); return; }
   clearTimeout(deferT);
   const vis = visClubs();
