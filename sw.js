@@ -1,4 +1,4 @@
-const CACHE = "stem-assiut-clubs-v83";
+const CACHE = "stem-assiut-clubs-v84";
 const SHELL = ["./", "index.html", "style.css", "app.js", "config.js", "manifest.webmanifest",
   "icons/chemistry_logo.png", "icons/physics_logo.png", "icons/math_logo.png", "icons/mechanics_logo.png", "icons/deutsch_logo.png", "icons/capstone_logo.png", "icons/english_logo.png", "icons/geology_logo.png", "icons/arabic_logo.png", "icons/app_logo.png", "icons/favicon-64.png", "icons/app-icon-192.png", "icons/club_logo.svg"];
 
@@ -29,4 +29,10 @@ self.addEventListener("fetch", (e) => {
     if (res && res.ok) c.put(req, res.clone());
     return res || Response.error();
   }));
+});
+
+// tapping a notification (e.g. a new member) opens the app
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => (list[0] ? list[0].focus() : self.clients.openWindow("./"))));
 });
