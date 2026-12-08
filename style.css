@@ -513,3 +513,12 @@ textarea.qz-text{resize:vertical}
 
 .grade-card{padding:14px;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
 .uv{padding:6px 14px;margin-bottom:12px}.uv-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}.uv-row:first-child{border-top:0}.uv-row span{color:var(--muted)}.uv-row b{text-align:end}
+
+.imp-steps{margin:0 0 10px;padding-inline-start:20px;font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.imp-team{padding:12px;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}.imp-team.off{opacity:.5}
+.imp-head{display:flex;align-items:center;gap:8px}.imp-head input{width:18px;height:18px}
+.imp-m{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-top:6px;border-top:1px solid var(--line)}
+.imp-name{flex:1 1 140px;font-size:14px}.imp-name small{color:var(--muted)}
+.imp-acc{display:flex;align-items:center;gap:6px;flex:1 1 170px}.imp-acc input{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:13.5px;background:var(--surface);color:var(--ink)}
+.imp-ok{color:#1E8E4E;font-weight:800}.imp-no{color:#C0392B;font-size:11.5px;font-weight:700;white-space:nowrap}
+.imp-opts{display:flex;flex-wrap:wrap;gap:6px;width:100%}
