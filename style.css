@@ -556,3 +556,9 @@ textarea.qz-text{resize:vertical}
 .tsearch{display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:14px;border:1px solid var(--line,#e2e0ec);background:var(--surface,#fff);margin:4px 0 6px}
 .tsearch input{flex:1;border:0;background:transparent;padding:13px 0;font:inherit;font-size:16px;color:inherit;outline:none;min-width:0}
 .team-item[hidden]{display:none!important}
+
+.run-box{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-size:13.5px;font-weight:600;border:1px solid var(--line,#e2e0ec)}
+.run-box.live{background:color-mix(in srgb,#1F8A4C 12%,transparent);border-color:#1F8A4C}
+.run-box.ended{background:color-mix(in srgb,#888 10%,transparent)}
+.round-clock.live{background:color-mix(in srgb,#1F8A4C 14%,transparent)}
+.round-clock.ended{background:color-mix(in srgb,#888 12%,transparent)}
