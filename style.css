@@ -587,3 +587,6 @@ b.grant{padding:1px 6px;border-radius:8px}
 
 .pts-box{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.pts-sub{font-size:11.5px;color:var(--muted);white-space:nowrap}
 .chk.elec{padding:10px 14px;border-radius:14px;line-height:1.5}
+
+.my-res{display:flex;flex-direction:column;gap:8px;padding:14px;margin:8px 0 12px;border-radius:16px;border:2px solid #E0A82E;background:color-mix(in srgb,#E0A82E 7%,var(--surface,#fff))}
+.tstat b small{font-size:12px;color:var(--muted);font-weight:600}
