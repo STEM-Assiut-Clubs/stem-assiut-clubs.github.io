@@ -570,3 +570,10 @@ textarea.qz-text{resize:vertical}
 .tres-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .tres-row{align-items:flex-start;padding-top:6px;border-top:1px solid var(--line,#e2e0ec)}.tres-row .grow{display:flex;flex-direction:column;gap:2px;min-width:0}
 .tres-sc{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+
+.xt-form{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:2px solid #E0A82E;background:color-mix(in srgb,#E0A82E 8%,transparent)}
+.xt-row{display:flex;gap:10px}.xt-row label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;flex:1}
+.xt-row select,.xt-row input{padding:10px;border-radius:10px;border:1px solid var(--line,#e2e0ec);background:var(--surface,#fff);color:inherit;font:inherit;font-size:16px;margin:0}
+.xt-form small{font-size:12px;color:var(--muted)}
+.xt-on{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;font-size:13.5px;font-weight:600;background:color-mix(in srgb,#1F8A4C 12%,transparent)}
+.xt-form .chk{padding:10px 14px;border-radius:14px;line-height:1.5}
