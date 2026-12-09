@@ -584,3 +584,6 @@ b.grant{padding:1px 6px;border-radius:8px}
 
 .tres-old{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;padding:6px 8px;border-radius:10px;font-size:12.5px;color:var(--muted);background:color-mix(in srgb,#888 9%,transparent)}
 .tres-old .badge{white-space:nowrap}
+
+.pts-box{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.pts-sub{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.chk.elec{padding:10px 14px;border-radius:14px;line-height:1.5}
