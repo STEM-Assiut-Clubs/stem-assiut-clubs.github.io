@@ -545,3 +545,8 @@ textarea.qz-text{resize:vertical}
 .tstat b{font-size:22px}.tstat span{font-size:12px;color:var(--muted);text-align:center}
 .imp-wait{font-size:12.5px;color:#9a6b00;white-space:nowrap}
 [data-theme="dark"] .imp-wait{color:#E0B455}
+
+.round-time{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--c,#1E3A6B) 6%,transparent);border:1px dashed var(--line,#e2e0ec)}
+.round-time label{font-weight:600;font-size:13.5px}.round-time small{font-size:12px;color:var(--muted)}
+.rt-row{display:flex;align-items:center;gap:8px}.rt-row input{width:90px;margin:0}.rt-row span{color:var(--muted);font-size:13px;flex:1}
+.rt-row input{padding:10px 12px;border-radius:12px;border:1px solid var(--line,#e2e0ec);background:var(--surface,#fff);color:inherit;font:inherit;font-size:16px}
