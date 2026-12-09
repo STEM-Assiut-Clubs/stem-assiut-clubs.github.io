@@ -529,3 +529,6 @@ textarea.qz-text{resize:vertical}
 .shuf{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px dashed var(--line);border-radius:14px}
 .shuf .chk{display:flex;gap:8px;align-items:center;font-size:14px}.shuf .chk input{width:18px;height:18px}.shuf small{color:var(--muted);font-size:12px}
 .qz-sec{display:flex;gap:8px;align-items:center;margin:14px 2px 2px;font-size:16px;color:var(--accent)}
+
+.draft-bar{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:-4px 0 12px;border-radius:16px;border:2px solid #E0A82E;background:color-mix(in srgb,#E0A82E 10%,var(--surface,#fff))}
+.draft-bar>span{font-size:22px}.draft-bar .grow{display:flex;flex-direction:column;min-width:0}.draft-bar .grow span{font-size:12.5px;color:var(--muted)}
