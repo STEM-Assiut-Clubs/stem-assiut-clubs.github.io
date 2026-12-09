@@ -539,3 +539,9 @@ textarea.qz-text{resize:vertical}
 .qz-locked{opacity:.72}.qz-locked .ico{display:grid;place-items:center;font-size:20px}
 .badge.lock{background:color-mix(in srgb,#E0A82E 18%,transparent);color:inherit;white-space:nowrap}
 .mini.lock-on{border-color:#E0A82E;background:color-mix(in srgb,#E0A82E 14%,transparent)}
+
+.tstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.tstat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:14px;background:var(--surface,#fff);border:1px solid var(--line,#e6e4ef)}
+.tstat b{font-size:22px}.tstat span{font-size:12px;color:var(--muted);text-align:center}
+.imp-wait{font-size:12.5px;color:#9a6b00;white-space:nowrap}
+[data-theme="dark"] .imp-wait{color:#E0B455}
