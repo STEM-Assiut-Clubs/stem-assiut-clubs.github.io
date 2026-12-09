@@ -532,3 +532,6 @@ textarea.qz-text{resize:vertical}
 
 .draft-bar{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:-4px 0 12px;border-radius:16px;border:2px solid #E0A82E;background:color-mix(in srgb,#E0A82E 10%,var(--surface,#fff))}
 .draft-bar>span{font-size:22px}.draft-bar .grow{display:flex;flex-direction:column;min-width:0}.draft-bar .grow span{font-size:12.5px;color:var(--muted)}
+
+.q-cnt{display:block;text-align:end;font-size:11.5px;color:var(--muted);margin-top:-4px}
+.q-head b,.qz-qtext{white-space:pre-line;overflow-wrap:anywhere}

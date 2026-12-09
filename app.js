@@ -169,7 +169,7 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "final version 69";
+const VERSION = "final version 70";
 const ALL_CLUBS = CFG.CLUBS || [{ id: "chemistry", color: "#5B2A9E", tint: "#F0E9FA" }, { id: "physics", color: "#0E4A8A", tint: "#E4EDF7" }];
 const CLUB_LIST = ALL_CLUBS.filter((c) => !c.external); // clubs that have their own pages inside the app
 const LINK_CLUBS = ALL_CLUBS.filter((c) => c.external && /^https:\/\/[^\s]+$/i.test(c.url || "")); // clubs that open their own website (hidden until a valid https link is set)
@@ -1370,17 +1370,17 @@ function quizForm() {
         ? `<div class="q-up" role="progressbar" aria-label="${esc(t("qPicUploading"))}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(q._pct || 0)}" id="qup-${i}"><div class="q-up-top"><span>🖼️ ${t(q._pct >= 100 ? "uploaded" : "qPicUploading")}</span><b id="qup-pct-${i}" dir="ltr">${Math.round(q._pct || 0)}%</b></div><div class="q-up-bar"><div class="q-up-fill" id="qup-fill-${i}" style="width:${q._pct || 0}%"></div></div></div>`
         : `<label class="btn ghost q-pick" style="margin:0">🖼️ ${t("qPicAdd")}<input type="file" accept="image/png,image/jpeg" data-aq-img="${i}" hidden></label>`;
     const body = ty === "mcq"
-      ? `${q.options.map((o, j) => `<div class="qrow"><input type="radio" name="qc-${i}" data-aq="correct" data-qi="${i}" value="${j}"${q.correct === j ? " checked" : ""} aria-label="${esc(t("correctMark"))}"><input class="qo" data-aq="opt" data-qi="${i}" data-oj="${j}" value="${esc(o)}" maxlength="150" dir="auto" placeholder="${esc(t("option"))} ${j + 1}">${q.options.length > 2 ? `<button type="button" class="mini" data-adm="opt-del" data-qi="${i}" data-oj="${j}" aria-label="${esc(t("del"))}">×</button>` : ""}</div>`).join("")}
+      ? `${q.options.map((o, j) => `<div class="qrow"><input type="radio" name="qc-${i}" data-aq="correct" data-qi="${i}" value="${j}"${q.correct === j ? " checked" : ""} aria-label="${esc(t("correctMark"))}"><input class="qo" data-aq="opt" data-qi="${i}" data-oj="${j}" value="${esc(o)}" maxlength="300" dir="auto" placeholder="${esc(t("option"))} ${j + 1}">${q.options.length > 2 ? `<button type="button" class="mini" data-adm="opt-del" data-qi="${i}" data-oj="${j}" aria-label="${esc(t("del"))}">×</button>` : ""}</div>`).join("")}
     ${q.options.length < 6 ? `<button type="button" class="mini" data-adm="opt-add" data-qi="${i}">${t("addOption")}</button>` : ""}
-    <input data-aq="explain" data-qi="${i}" value="${esc(q.explain || "")}" maxlength="300" dir="auto" placeholder="${esc(t("explainLbl"))}">`
+    <input data-aq="explain" data-qi="${i}" value="${esc(q.explain || "")}" maxlength="1000" dir="auto" placeholder="${esc(t("explainLbl"))}">`
       : `<div class="q-prev">${ty === "long" ? `<div class="q-prev-box tall">${t("qtLongPrev")}</div>` : `<div class="q-prev-box">${t("qtShortPrev")}</div>`}</div>
-    <input data-aq="model" data-qi="${i}" value="${esc(q.model || "")}" maxlength="500" dir="auto" placeholder="${esc(t("qModel"))}">
+    <input data-aq="model" data-qi="${i}" value="${esc(q.model || "")}" maxlength="1000" dir="auto" placeholder="${esc(t("qModel"))}">
     <p class="note" style="text-align:start;padding:0;margin:0">${t("qWrittenNote")}</p>`;
     return `<div class="lo" style="padding:14px;display:flex;flex-direction:column;gap:8px">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${t("question")} ${i + 1}</b>${f.questions.length > 1 ? `<button type="button" class="mini danger" data-adm="q-del" data-qi="${i}">${t("del")}</button>` : ""}</div>
     <div class="q-meta"><div><label class="q-lbl" for="qt-${i}">${t("qTypeLbl")}</label><select id="qt-${i}" data-aq-type="${i}">${types}</select></div>
     <div class="q-pts"><label class="q-lbl" for="qp-${i}">${t("qPoints")}</label><input id="qp-${i}" type="number" inputmode="numeric" min="1" max="100" step="1" data-aq="points" data-qi="${i}" value="${qPts(q)}"></div></div>
-    <textarea class="ta" data-aq="q" data-qi="${i}" rows="2" maxlength="300" dir="auto" placeholder="${esc(t(q.img ? "qTextOpt" : "question"))}">${esc(q.q)}</textarea>
+    <textarea class="ta" data-aq="q" data-qi="${i}" rows="${Math.min(8, Math.max(2, Math.ceil((q.q || "").length / 45)))}" maxlength="2000" dir="auto" placeholder="${esc(t(q.img ? "qTextOpt" : "question"))}">${esc(q.q)}</textarea><small class="q-cnt" id="qc-${i}">${(q.q || "").length} / 2000</small>
     ${pic}
     ${body}</div>`;
   })()).join("");
@@ -2048,7 +2048,7 @@ document.addEventListener("input", (e) => {
   else if (d.aq && A.form?.questions) {
     const q = A.form.questions[+d.qi];
     if (!q) return;
-    if (d.aq === "q") q.q = el.value; else if (d.aq === "explain") q.explain = el.value; else if (d.aq === "model") q.model = el.value; else if (d.aq === "points") { q.points = el.value; const tt = document.getElementById("q-total"); if (tt) tt.textContent = t("qTotal").replace("{n}", A.form.questions.reduce((a, x) => a + qPts(x), 0)); }
+    if (d.aq === "q") { q.q = el.value; const c = document.getElementById("qc-" + d.qi); if (c) c.textContent = el.value.length + " / 2000"; el.rows = Math.min(8, Math.max(2, Math.ceil(el.value.length / 45) + (el.value.match(/\n/g) || []).length)); } else if (d.aq === "explain") q.explain = el.value; else if (d.aq === "model") q.model = el.value; else if (d.aq === "points") { q.points = el.value; const tt = document.getElementById("q-total"); if (tt) tt.textContent = t("qTotal").replace("{n}", A.form.questions.reduce((a, x) => a + qPts(x), 0)); }
     else if (d.aq === "opt") q.options[+d.oj] = el.value;
     else if (d.aq === "correct" && el.checked) q.correct = +el.value;
   }
