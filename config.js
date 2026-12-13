@@ -36,5 +36,7 @@ window.APP_CONFIG = {
     { id: "geology",   color: "#6E4A2E", tint: "#F5EDE3", logo: "icons/geology_logo.png" },
     { id: "english",   color: "#9A7318", tint: "#F7F0DE", logo: "icons/english_logo.png" },
     { id: "arabic",    color: "#262B57", tint: "#E9EAF3", logo: "icons/arabic_logo.png" },
+    // Opens the Biology club's own website (it has no pages inside the app)
+    { id: "biology",   color: "#0B5A46", tint: "#E3F1EB", logo: "icons/biology_logo.png", external: true, url: "https://biologyteam.github.io/SABC/home.html" },
   ],
 };
