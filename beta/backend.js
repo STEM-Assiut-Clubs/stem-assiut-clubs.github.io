@@ -2,7 +2,9 @@
 // with the same shapes, so the screens in app.js stay the same.
 (() => {
 const CFG = window.APP_CONFIG;
-const db = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY, { auth: { storageKey: "beta_auth" } });
+const db = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY, { auth: { storageKey: "beta_auth" },
+  // leaving a quiz is sent while the page is closing, so the browser must finish sending it
+  global: { fetch: (u, o) => fetch(u, String(u).endsWith("/rpc/quiz_abandon") ? { ...o, keepalive: true } : o) } });
 let pendingEmail = ""; // reset flow: the email whose code is being checked
 
 const AUTH_ERRORS = { invalid_credentials: "bad_login", email_not_confirmed: "not_confirmed", user_already_exists: "email_exists", email_exists: "email_exists",
@@ -12,6 +14,7 @@ const AUTH_ERRORS = { invalid_credentials: "bad_login", email_not_confirmed: "no
 function fail(e) {
   if (!e.status && !e.code || e.name === "AuthRetryableFetchError") throw e;
   if (e.code === "PGRST301" || e.code === "PGRST303") return { ok: false, error: "auth" };
+  if (e.code === "P0001") return { ok: false, error: e.message }; // an error raised by our own functions, e.g. quiz_locked
   if (e.code === "42501") return { ok: false, error: "forbidden" };
   return { ok: false, error: AUTH_ERRORS[e.code] || "server_error" };
 }
@@ -22,6 +25,30 @@ async function user() {
 }
 const clean = (s, max) => String(s ?? "").trim().slice(0, max);
 const grades = (g) => { g = String(g || "").trim(); return !g || g === "all" ? [] : g.split("+"); };
+
+// The attempt that is open for each quiz, kept on the device so it can still be closed after the app was shut.
+const attempt = {
+  get(id) { try { return localStorage.getItem("beta_att_" + id) || null; } catch { return this[id] || null; } },
+  set(id, v) { try { v ? localStorage.setItem("beta_att_" + id, v) : localStorage.removeItem("beta_att_" + id); } catch { this[id] = v; } },
+};
+const questionsOf = (id) => db.from("quiz_questions").select("type, q, img, section, points, options, correct, explain, model").eq("quiz_id", id).order("position");
+// The same rules as the old server. Empty choices are dropped, and the right answer's number moves with them. null = not valid.
+function checkQuestions(list) {
+  if (!Array.isArray(list) || !list.length || list.length > 100) return null;
+  const out = [];
+  for (const x of list) {
+    const type = ["short", "long"].includes(x.type) ? x.type : "mcq", n = parseInt(x.points, 10);
+    const q = { type, q: clean(x.q, 2000), img: /^[\w-]{10,100}$/.test(x.img || "") ? x.img : "", section: clean(x.section, 60), points: n >= 1 && n <= 100 ? n : 1 };
+    if (!q.q && !q.img) return null;
+    if (type === "mcq") {
+      const opts = (x.options || []).map((o, i) => ({ o: clean(o, 300), right: i === Number(x.correct) })).filter((o) => o.o);
+      q.options = opts.map((o) => o.o); q.correct = opts.findIndex((o) => o.right); q.explain = clean(x.explain, 1000);
+      if (opts.length < 2 || opts.length > 6 || q.correct < 0) return null;
+    } else q.model = clean(x.model, 1000);
+    out.push(q);
+  }
+  return out;
+}
 
 async function me() {
   const u = await user();
@@ -104,16 +131,70 @@ const A = {
   async content() {
     const comp = { on: false, name: "STEM Challenge", closes: "", rounds: [], total: 3, form: "", roundMin: 0, run: {}, publish: false };
     if (!(await user())) return { ok: true, events: [], resources: [], quizzes: [], comp };
-    const [e, r] = await Promise.all([
+    const [e, r, q] = await Promise.all([
       db.from("events").select("id, clubs, title, event_date, event_time, place, note, grades"),
-      db.from("resources").select("id, clubs, type, title, description, url, item_date, lo, credit, grades").order("created_at")]);
+      db.from("resources").select("id, clubs, type, title, description, url, item_date, lo, credit, grades").order("created_at"),
+      db.rpc("quiz_list")]);
     if (e.error || r.error) return fail(e.error || r.error);
     const base = (x) => ({ id: x.id, club: x.clubs.join("+"), title: x.title, grade: x.grades.join("+") });
-    return { ok: true, comp, quizzes: [],
+    return { ok: true, comp, quizzes: q.error ? [] : q.data,
       events: e.data.map((x) => ({ ...base(x), date: x.event_date || "", time: x.event_time, place: x.place, note: x.note })),
       resources: r.data.map((x) => ({ ...base(x), type: x.type, description: x.description, url: x.url, date: x.item_date || "", lo: x.lo, credit: x.credit })) };
   },
-  async results() { return { ok: true, results: [] }; },
+
+  // ---- quizzes ----
+  async results() {
+    const { data, error } = await db.rpc("my_quiz_results");
+    return error ? fail(error) : { ok: true, results: data };
+  },
+  async quizGet({ id }) {
+    const { data, error } = await db.rpc("quiz_start", { p_quiz: id });
+    if (error) return fail(error);
+    attempt.set(id, data.attempt);
+    return { ok: true, quiz: data };
+  },
+  async quizSubmit({ id, answers, timedOut }) {
+    const { data, error } = await db.rpc("quiz_submit", { p_quiz: id, p_attempt: attempt.get(id), p_answers: answers, p_timed_out: !!timedOut });
+    if (error) return fail(error);
+    attempt.set(id, null);
+    return { ok: true, correct: Number(data.score), total: Number(data.total), pending: data.pending, details: data.details };
+  },
+  async quizAbandon({ id }) {
+    const a = attempt.get(id);
+    if (!a) return { ok: true };
+    const { error } = await db.rpc("quiz_abandon", { p_attempt: a });
+    if (error) return fail(error);
+    if (attempt.get(id) === a) attempt.set(id, null);
+    return { ok: true };
+  },
+  async adminQuizGet({ id }) {
+    const [z, q] = await Promise.all([db.from("quizzes").select("*").eq("id", id).maybeSingle(), questionsOf(id)]);
+    if (z.error || q.error) return fail(z.error || q.error);
+    if (!z.data || !q.data.length) return { ok: false, error: "not_found" };
+    return { ok: true, quiz: { ...z.data, club: z.data.clubs.join("+"), grade: z.data.grades.join("+"), questions: q.data } };
+  },
+  async adminQuizSave({ id, item }) {
+    const title = clean(item.title, 120), questions = checkQuestions(item.questions);
+    if (!title) return { ok: false, error: "invalid_title" };
+    if (!questions) return { ok: false, error: "invalid_questions" };
+    const num = (v, max) => { v = parseInt(v, 10); return v > 0 && v <= max ? v : 0; };
+    const { data, error } = await db.rpc("quiz_save", { p_id: id || null, p_quiz: { clubs: item.club.split("+"), grades: grades(item.grade), title, lo: clean(item.lo, 80),
+      attempts: num(item.attempts, 5), minutes: num(item.minutes, 300), shuffle: ["q", "qa"].includes(item.shuffle) ? item.shuffle : "", optional: !!item.optional, questions } });
+    return error ? fail(error) : { ok: true, id: data };
+  },
+  async adminQuizLock({ id, locked }) {
+    const r = changed(await db.from("quizzes").update({ locked: !!locked }).eq("id", id).select("id"));
+    return r.ok ? { ok: true, locked: !!locked } : r;
+  },
+  async adminQuizResults({ id }) {
+    const [r, q] = await Promise.all([db.rpc("quiz_admin_results", { p_quiz: id }), questionsOf(id)]);
+    if (r.error || q.error) return fail(r.error || q.error);
+    return { ok: true, results: r.data, questions: q.data };
+  },
+  async adminQuizMark({ rid, marks }) {
+    const { data, error } = await db.rpc("quiz_mark", { p_result: rid, p_marks: marks });
+    return error ? fail(error) : { ok: true, score: Number(data.score) + "/" + Number(data.total), marks: data.marks, pending: data.pending };
+  },
 
   async inbox() {
     const u = await user();
@@ -151,8 +232,11 @@ const A = {
     const table = db.from(kind === "event" ? "events" : "resources");
     return changed(id ? await table.update(row).eq("id", id).select("id") : await table.insert(row).select("id"));
   },
-  async adminDelete({ kind, id }) {
-    if (kind === "quiz") return { ok: false, error: "beta" };
+  async adminDelete({ kind, id, purge }) {
+    if (kind === "quiz") {
+      const { data, error } = await db.rpc("quiz_delete", { p_id: id, p_purge: !!purge });
+      return error ? fail(error) : { ok: true, removed: data };
+    }
     return changed(await db.from(kind === "event" ? "events" : "resources").delete().eq("id", id).select("id"));
   },
 };

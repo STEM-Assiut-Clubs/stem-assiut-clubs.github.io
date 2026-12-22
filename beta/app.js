@@ -169,16 +169,16 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "beta 1";
+const VERSION = "beta 2";
 Object.assign(T.en, { gateLogin: "Sign in with your email to continue. STEM Assiut students: use your school email.", email: "Email", regEmailNote: "STEM Assiut students must use their school email (@stemassiut.moe.edu.eg). Other STEM schools: your school email. Everyone else: any email. We'll send a code to it.",
-  newPassword8: "New password (8 characters or more)", accountNote: "Only you and your club's admins can see your results.", cfTitle: "Confirm your email", cfResent: "A new code is on its way.", studentAt: "Student at {s}", visitor: "Visitor",
+  newPassword8: "New password (8 characters or more)", accountNote: "Only you and your club's admins can see your results.", cfTitle: "Confirm your email", cfResent: "A new code is on its way.", studentAt: "Student at {s}", visitor: "Visitor", visitors: "Visitors",
   fpIntro: "Type your account's email. We'll send a code to it.", fpEmailLbl: "Email", fpSent: "We emailed a code to", fpAdmin: "No code? Check Junk or Spam first, then ask the main admin.",
   fpNoEmail: "", lkTitle: "Had an account in the old app?", lkNote: "Type its username and password once. Your name, grade and admin role move here.", lkUser: "Old username", lkPass: "Old password", lkBtn: "Move my account", lkDone: "Your old account is here now ✓",
   err_bad_login: "Wrong email or password.", err_not_confirmed: "Confirm your email first: type the code, or ask for a new one.", err_email_exists: "This email already has an account. Sign in with it.", err_weak_password: "That password is too weak. Choose a longer one.", err_same_password: "Choose a password different from the old one.",
   err_bad_code: "That code is wrong or has expired.", err_bad_old_password: "The current password is wrong.", err_beta: "This part isn't in the trial version yet.", err_server_error: "Something went wrong. Try again.",
   err_link_bad_credentials: "Wrong old username or password.", err_link_locked: "Too many wrong tries. Wait 10 minutes.", err_link_already_used: "That old account was already moved.", err_link_already_linked: "Your account is already linked to an old one.", err_link_school_email_only: "Sign in with your school email first." });
 Object.assign(T.ar, { gateLogin: "سجّل دخولك بالإيميل عشان تكمل. طلاب ستيم أسيوط: بإيميل المدرسة.", email: "الإيميل", regEmailNote: "طلاب ستيم أسيوط لازم يستخدموا إيميل المدرسة (@stemassiut.moe.edu.eg). ستيم تانية: إيميل مدرستك. أي حد تاني: أي إيميل. هنبعتلك عليه كود.",
-  newPassword8: "كلمة سر جديدة (8 حروف أو أكتر)", accountNote: "نتايجك محدش يشوفها غيرك وأدمن النادي.", cfTitle: "أكّد إيميلك", cfResent: "بعتنا كود جديد.", studentAt: "طالب في {s}", visitor: "زائر",
+  newPassword8: "كلمة سر جديدة (8 حروف أو أكتر)", accountNote: "نتايجك محدش يشوفها غيرك وأدمن النادي.", cfTitle: "أكّد إيميلك", cfResent: "بعتنا كود جديد.", studentAt: "طالب في {s}", visitor: "زائر", visitors: "الزوار",
   fpIntro: "اكتب إيميل حسابك، وهنبعتلك عليه كود.", fpEmailLbl: "الإيميل", fpSent: "بعتنا كود على", fpAdmin: "الكود ماوصلش؟ بص في الـ Junk أو الـ Spam الأول، وبعدها كلّم الأدمن.",
   fpNoEmail: "", lkTitle: "عندك حساب في التطبيق القديم؟", lkNote: "اكتب بياناته مرة واحدة، واسمك وصفك وصلاحياتك هتتنقل هنا.", lkUser: "اسم المستخدم القديم", lkPass: "كلمة السر القديمة", lkBtn: "انقل حسابي", lkDone: "حسابك القديم اتنقل ✓",
   err_bad_login: "الإيميل أو كلمة السر غلط.", err_not_confirmed: "أكّد إيميلك الأول: اكتب الكود، أو اطلب كود جديد.", err_email_exists: "الإيميل ده عليه حساب. سجّل دخولك بيه.", err_weak_password: "كلمة السر ضعيفة. اختار واحدة أطول.", err_same_password: "اختار كلمة سر مختلفة عن القديمة.",
@@ -1293,7 +1293,8 @@ async function admQuizResults(it) {
   A.qres = { state: "loading", title: it.title, list: [] }; render();
   try {
     const r = await api("adminQuizResults", { token: S.user.token, id: it.qid });
-    A.qres = r.ok ? { state: "ok", qid: it.qid, title: r.title, list: r.results || [], questions: r.questions || [], open: -1, view: "people" } : { state: "error", title: it.title, list: [] };
+    const all = r.results || [];
+    A.qres = r.ok ? { state: "ok", qid: it.qid, title: it.title, all, group: "student", list: all.filter((x) => x.kind === "student"), questions: r.questions || [], open: -1, view: "people" } : { state: "error", title: it.title, list: [] };
     if (r.error === "auth") { signOut(); return; }
   } catch { A.qres = { state: "error", title: it.title, list: [] }; }
   render(true);
@@ -1844,7 +1845,7 @@ function qresScreen() {
   }).join("");
   const people = R.list.map((x, i) => {
     const open = R.open === i, has = Array.isArray(x.answers) && Q.length;
-    const head = `<div class="grow"><b dir="auto">${esc(x.name)}</b><span dir="ltr">@${esc(x.username)}${when(x.when) ? " · " + esc(when(x.when)) : ""}</span></div>${x.reopened ? `<span class="badge">🕘 ${t("oldReopened")}</span>` : x.cancelled ? `<span class="badge no">${t("qzCancelled")}</span>` : x.timedOut ? `<span class="badge no">${t("qaLate")}</span>` : ""}${x.pending ? `<span class="badge wait">${t("qaToMark").replace("{n}", x.pending)}</span>` : ""}<span class="badge" dir="ltr">${esc(x.score)}</span>`;
+    const head = `<div class="grow"><b dir="auto">${esc(x.name)}</b><span dir="auto">${esc(x.kind === "visitor" ? x.school || t("visitor") : x.username ? "@" + x.username : x.school)}${when(x.when) ? " · " + esc(when(x.when)) : ""}</span></div>${x.reopened ? `<span class="badge">🕘 ${t("oldReopened")}</span>` : x.cancelled ? `<span class="badge no">${t("qzCancelled")}</span>` : x.timedOut ? `<span class="badge no">${t("qaLate")}</span>` : ""}${x.pending ? `<span class="badge wait">${t("qaToMark").replace("{n}", x.pending)}</span>` : ""}<span class="badge" dir="ltr">${esc(x.score)}</span>`;
     if (!has) return `<div class="card">${head}</div>`;
     return `<div class="qres-item"><button class="card" data-adm="qres-pick" data-i="${i}" aria-expanded="${open}">${head}<span class="chev" aria-hidden="true">${open ? "▴" : "▾"}</span></button>${open ? `<div class="qa-list">${answersOf(x, i)}</div>` : ""}</div>`;
   }).join("");
@@ -1866,7 +1867,9 @@ function qresScreen() {
   const seg = Q.length && done.length ? `<div class="seg" style="margin:10px 0"><button class="${R.view !== "questions" ? "on" : ""}" data-adm="qres-view" data-v="people">${t("qaByStudent")}</button><button class="${R.view === "questions" ? "on" : ""}" data-adm="qres-view" data-v="questions">${t("qaByQuestion")}</button></div>` : "";
   const hint = seg && R.view !== "questions" ? `<p class="note" style="text-align:start;padding:0">${t("qaTap")}</p>` : "";
   const body = R.view === "questions" && seg ? perQ : (people || `<p class="note">${t("noAttempts")}</p>`) ;
-  return `<button class="btn ghost" data-adm="qres-close" style="margin:0">${t("back")}</button><h2 dir="auto">${esc(R.title)}</h2>${R.state === "loading" ? `${skel()}` : R.state === "error" ? `<div class="warn">${t("supportErr")}</div>` : seg + hint + body}`;
+  const nOf = (g) => (R.all || []).filter((x) => x.kind === g).length;
+  const groups = R.state === "ok" ? `<div class="seg" role="group" style="margin:10px 0">${["student", "visitor"].map((g) => `<button class="${R.group === g ? "on" : ""}" aria-pressed="${R.group === g}" data-adm="qres-group" data-v="${g}">${g === "student" ? "STEM Assiut" : t("visitors")} (${nOf(g)})</button>`).join("")}</div>` : "";
+  return `<button class="btn ghost" data-adm="qres-close" style="margin:0">${t("back")}</button><h2 dir="auto">${esc(R.title)}</h2>${groups}${R.state === "loading" ? `${skel()}` : R.state === "error" ? `<div class="warn">${t("supportErr")}</div>` : seg + hint + body}`;
 }
 function admMsgTile(m) {
   const d = new Date(m.when);
@@ -2026,7 +2029,7 @@ async function openQuiz(id) {
         if (Q.comp) { const dr = qzDraftGet(Q); if (dr) Q.answers = dr; } // came back to it: answers they had picked on this device
         qzMark(Q); }
     } else if (r.error === "auth") { signOut(); return; }
-    else { Q.state = "error"; Q.err = r.error === "comp_closed" ? t("compClosed") : r.error === "round_over" ? t("roundEndedNote") : r.error === "round_wait" ? t("roundWaitNote") : r.error === "team_done" ? t("teamDoneMsg").replace("{n}", r.by || "") : r.error === "quiz_locked" ? t("err_quiz_locked") : t("qzLoadErr"); if (r.error === "quiz_locked") S.quizzes.forEach((x) => { if (x.qid === id) x.locked = true; }); }
+    else { Q.state = "error"; Q.err = r.error === "comp_closed" ? t("compClosed") : r.error === "round_over" ? t("roundEndedNote") : r.error === "round_wait" ? t("roundWaitNote") : r.error === "team_done" ? t("teamDoneMsg").replace("{n}", r.by || "") : r.error === "quiz_locked" ? t("err_quiz_locked") : r.error === "attempts_done" ? t("err_attempts_done") : t("qzLoadErr"); if (r.error === "quiz_locked") S.quizzes.forEach((x) => { if (x.qid === id) x.locked = true; }); }
   } catch { Q.state = "error"; Q.err = t("err_generic"); }
   render();
 }
@@ -2260,6 +2263,7 @@ document.addEventListener("click", (e) => {
   else if (d.adm === "qres-close") { A.qres = null; render(); }
   else if (d.adm === "qres-pick") { const i = +d.i; A.qres.open = A.qres.open === i ? -1 : i; render(true); }
   else if (d.adm === "qmark") qMark(+d.i, +d.k, +d.v);
+  else if (d.adm === "qres-group") { Object.assign(A.qres, { group: d.v, open: -1, list: A.qres.all.filter((x) => x.kind === d.v) }); render(true); }
   else if (d.adm === "qres-view") { A.qres.view = d.v; A.qres.open = -1; render(true); }
   else if (d.adm === "opens") { const it = S.resources.find((x) => x.id === d.id); admOpens(d.id, it?.title || ""); }
   else if (d.adm === "opens-close") { A.opens = null; render(); loadOpenCounts(); }
