@@ -232,6 +232,46 @@ const A = {
     const table = db.from(kind === "event" ? "events" : "resources");
     return changed(id ? await table.update(row).eq("id", id).select("id") : await table.insert(row).select("id"));
   },
+  // ---- the main admin's Team screen: people are known by their email ----
+  async adminUsers() {
+    const { data, error } = await db.rpc("admin_users");
+    return error ? fail(error) : { ok: true, users: data };
+  },
+  async adminJoins({ since }) {
+    const r = await A.adminUsers();
+    if (!r.ok) return r;
+    const joins = r.users.filter((u) => new Date(u.created) > new Date(since));
+    return { ok: true, count: joins.length, joins: joins.slice(0, 30) };
+  },
+  async adminUserInfo({ username }) {
+    const { data, error } = await db.rpc("admin_user_info", { p_email: username });
+    return error ? fail(error) : { ok: true, ...data, team: null };
+  },
+  async adminSetRole({ username, role }) {
+    const { error } = await db.rpc("admin_set_role", { p_email: username, p_role: role });
+    return error ? fail(error) : { ok: true };
+  },
+  async adminSetGrade({ username, grade }) {
+    const { error } = await db.rpc("admin_set_grade", { p_email: username, p_grade: grade });
+    return error ? fail(error) : { ok: true, grade };
+  },
+  async adminLinkOld({ username, old }) {
+    const { data, error } = await db.rpc("admin_link_account", { p_email: username, p_username: old });
+    return error ? fail(error) : data.ok ? { ok: true } : { ok: false, error: "link_" + data.error };
+  },
+  async adminDeleteUser({ username }) {
+    const { error } = await db.rpc("admin_delete_user", { p_email: username });
+    return error ? fail(error) : { ok: true };
+  },
+  async deleteMyAccount({ password }) {
+    const u = await user();
+    if (!u) return { ok: false, error: "auth" };
+    const check = await db.auth.signInWithPassword({ email: u.email, password });
+    if (check.error) return check.error.code === "invalid_credentials" ? { ok: false, error: "bad_old_password" } : fail(check.error);
+    const { error } = await db.rpc("delete_my_account");
+    return error ? fail(error) : { ok: true };
+  },
+
   async adminDelete({ kind, id, purge }) {
     if (kind === "quiz") {
       const { data, error } = await db.rpc("quiz_delete", { p_id: id, p_purge: !!purge });
