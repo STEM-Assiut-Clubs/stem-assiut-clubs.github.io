@@ -169,16 +169,16 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "beta 3";
+const VERSION = "beta 4";
 Object.assign(T.en, { gateLogin: "Sign in with your email to continue. STEM Assiut students: use your school email.", email: "Email", regEmailNote: "STEM Assiut students must use their school email (@stemassiut.moe.edu.eg). Other STEM schools: your school email. Everyone else: any email. We'll send a code to it.",
-  newPassword8: "New password (8 characters or more)", accountNote: "Only you and your club's admins can see your results.", cfTitle: "Confirm your email", cfResent: "A new code is on its way.", studentAt: "Student at {s}", visitor: "Visitor", visitors: "Visitors", lkAdmin: "Link old account", lkAdminAsk: "Make sure the old account is really theirs, because its admin role moves too.\nOld username for:", lkAdminDone: "Linked ✓", err_link_not_found: "No old account with that username.", err_link_no_confirmed_student: "Only for students with a confirmed school email.", err_is_super: "Take away the main admin role first.", delNote: "Your account, quiz results and messages are deleted for good.", confirmDelete: "Delete this account with its results and messages?", searchUsers: "Search by name or email",
+  newPassword8: "New password (8 characters or more)", accountNote: "Only you and your club's admins can see your results.", cfTitle: "Confirm your email", cfResent: "A new code is on its way.", studentAt: "Student at {s}", visitor: "Visitor", visitors: "Visitors", lkAdmin: "Link old account", oldTab: "Not moved yet", oldNote: "Owners of old accounts who have not made a new account and moved the old one yet. Admins come first.", err_upload_setup: "Uploading is not set up yet. Paste a Drive link for now.", lkAdminAsk: "Make sure the old account is really theirs, because its admin role moves too.\nOld username for:", lkAdminDone: "Linked ✓", err_link_not_found: "No old account with that username.", err_link_no_confirmed_student: "Only for students with a confirmed school email.", err_is_super: "Take away the main admin role first.", delNote: "Your account, quiz results and messages are deleted for good.", confirmDelete: "Delete this account with its results and messages?", searchUsers: "Search by name or email",
   fpIntro: "Type your account's email. We'll send a code to it.", fpEmailLbl: "Email", fpSent: "We emailed a code to", fpAdmin: "No code? Check Junk or Spam first, then ask the main admin.",
   fpNoEmail: "", lkTitle: "Had an account in the old app?", lkNote: "Type its username and password once. Your name, grade and admin role move here.", lkUser: "Old username", lkPass: "Old password", lkBtn: "Move my account", lkDone: "Your old account is here now ✓",
   err_bad_login: "Wrong email or password.", err_not_confirmed: "Confirm your email first: type the code, or ask for a new one.", err_email_exists: "This email already has an account. Sign in with it.", err_weak_password: "That password is too weak. Choose a longer one.", err_same_password: "Choose a password different from the old one.",
   err_bad_code: "That code is wrong or has expired.", err_bad_old_password: "The current password is wrong.", err_beta: "This part isn't in the trial version yet.", err_server_error: "Something went wrong. Try again.",
   err_link_bad_credentials: "Wrong old username or password.", err_link_locked: "Too many wrong tries. Wait 10 minutes.", err_link_already_used: "That old account was already moved.", err_link_already_linked: "Your account is already linked to an old one.", err_link_school_email_only: "Sign in with your school email first." });
 Object.assign(T.ar, { gateLogin: "سجّل دخولك بالإيميل عشان تكمل. طلاب ستيم أسيوط: بإيميل المدرسة.", email: "الإيميل", regEmailNote: "طلاب ستيم أسيوط لازم يستخدموا إيميل المدرسة (@stemassiut.moe.edu.eg). ستيم تانية: إيميل مدرستك. أي حد تاني: أي إيميل. هنبعتلك عليه كود.",
-  newPassword8: "كلمة سر جديدة (8 حروف أو أكتر)", accountNote: "نتايجك محدش يشوفها غيرك وأدمن النادي.", cfTitle: "أكّد إيميلك", cfResent: "بعتنا كود جديد.", studentAt: "طالب في {s}", visitor: "زائر", visitors: "الزوار", lkAdmin: "ربط حساب قديم", lkAdminAsk: "اتأكد إن الحساب القديم بتاعه فعلًا، لأن صلاحيات الأدمن بتتنقل معاه.\nاسم المستخدم القديم لـ:", lkAdminDone: "اتربط ✓", err_link_not_found: "مفيش حساب قديم بالاسم ده.", err_link_no_confirmed_student: "لطلاب المدرسة اللي أكدوا إيميلهم بس.", err_is_super: "شيل صلاحية الأدمن الرئيسي الأول.", delNote: "حسابك ونتايجك ورسايلك هيتمسحوا نهائي.", confirmDelete: "تمسح الحساب ده بنتايجه ورسايله؟", searchUsers: "ابحث بالاسم أو الإيميل",
+  newPassword8: "كلمة سر جديدة (8 حروف أو أكتر)", accountNote: "نتايجك محدش يشوفها غيرك وأدمن النادي.", cfTitle: "أكّد إيميلك", cfResent: "بعتنا كود جديد.", studentAt: "طالب في {s}", visitor: "زائر", visitors: "الزوار", lkAdmin: "ربط حساب قديم", oldTab: "لسه ما انتقلوش", oldNote: "أصحاب الحسابات القديمة اللي لسه ماعملوش حساب جديد ونقلوا القديم. الأدمن الأول.", err_upload_setup: "رفع الملفات لسه ماتجهّزش. حط لينك Drive دلوقتي.", lkAdminAsk: "اتأكد إن الحساب القديم بتاعه فعلًا، لأن صلاحيات الأدمن بتتنقل معاه.\nاسم المستخدم القديم لـ:", lkAdminDone: "اتربط ✓", err_link_not_found: "مفيش حساب قديم بالاسم ده.", err_link_no_confirmed_student: "لطلاب المدرسة اللي أكدوا إيميلهم بس.", err_is_super: "شيل صلاحية الأدمن الرئيسي الأول.", delNote: "حسابك ونتايجك ورسايلك هيتمسحوا نهائي.", confirmDelete: "تمسح الحساب ده بنتايجه ورسايله؟", searchUsers: "ابحث بالاسم أو الإيميل",
   fpIntro: "اكتب إيميل حسابك، وهنبعتلك عليه كود.", fpEmailLbl: "الإيميل", fpSent: "بعتنا كود على", fpAdmin: "الكود ماوصلش؟ بص في الـ Junk أو الـ Spam الأول، وبعدها كلّم الأدمن.",
   fpNoEmail: "", lkTitle: "عندك حساب في التطبيق القديم؟", lkNote: "اكتب بياناته مرة واحدة، واسمك وصفك وصلاحياتك هتتنقل هنا.", lkUser: "اسم المستخدم القديم", lkPass: "كلمة السر القديمة", lkBtn: "انقل حسابي", lkDone: "حسابك القديم اتنقل ✓",
   err_bad_login: "الإيميل أو كلمة السر غلط.", err_not_confirmed: "أكّد إيميلك الأول: اكتب الكود، أو اطلب كود جديد.", err_email_exists: "الإيميل ده عليه حساب. سجّل دخولك بيه.", err_weak_password: "كلمة السر ضعيفة. اختار واحدة أطول.", err_same_password: "اختار كلمة سر مختلفة عن القديمة.",
@@ -1348,7 +1348,7 @@ async function loadUsers() {
   if (!A.users.list.length) { A.users.state = "loading"; render(true); }
   try {
     const r = await api("adminUsers", { token: S.user.token });
-    if (r.ok) A.users = { state: "ok", list: r.users || [] };
+    if (r.ok) { A.users = { state: "ok", list: r.users || [] }; A.old = r.old || []; }
     else if (r.error === "auth") { signOut(); return; }
     else A.users = { state: "error", list: [] };
   } catch { A.users = { state: "error", list: A.users.list }; }
@@ -1935,11 +1935,11 @@ function admTeam() {
   const q = S.q.trim().toLowerCase();
   const isAdm = (u) => !!parseRoleStr(u.role).super || parseRoleStr(u.role).clubs.length > 0;
   const groups = { admins: (u) => isAdm(u), ...Object.fromEntries(GRADES.map((g) => [g, (u) => !isAdm(u) && u.kind === "student" && u.grade === g])), none: (u) => !isAdm(u) && u.kind === "student" && !GRADES.includes(u.grade), visitors: (u) => !isAdm(u) && u.kind === "visitor" };
-  const countOf = (k) => U.list.filter(groups[k]).length;
-  const keys = ["admins", ...GRADES, ...(countOf("none") ? ["none"] : []), "visitors"];
+  const countOf = (k) => k === "old" ? A.old.length : U.list.filter(groups[k]).length;
+  const keys = ["admins", ...GRADES, ...(countOf("none") ? ["none"] : []), "visitors", ...(A.old?.length ? ["old"] : [])];
   if (!keys.includes(A.tsec)) A.tsec = "admins";
-  const tabs = `<div class="seg" role="group">${keys.map((k) => `<button data-adm="tsec" data-v="${k}" class="${A.tsec === k ? "on" : ""}">${k === "admins" ? t("tAdmins") : k === "none" ? t("tNoGrade") : k === "visitors" ? t("visitors") : gradeName(k)} (${countOf(k)})</button>`).join("")}</div>`;
-  const list = U.list.filter(groups[A.tsec]).filter((u) => !q || u.username.includes(q) || u.name.toLowerCase().includes(q))
+  const tabs = `<div class="seg" role="group" style="display:grid;grid-template-columns:repeat(3,1fr);border-radius:22px">${keys.map((k) => `<button data-adm="tsec" data-v="${k}" class="${A.tsec === k ? "on" : ""}">${k === "admins" ? t("tAdmins") : k === "none" ? t("tNoGrade") : k === "visitors" ? t("visitors") : k === "old" ? t("oldTab") : gradeName(k)} (${countOf(k)})</button>`).join("")}</div>`;
+  const list = A.tsec === "old" ? [] : U.list.filter(groups[A.tsec]).filter((u) => !q || u.username.includes(q) || u.name.toLowerCase().includes(q))
     .sort((a, b) => a.name.localeCompare(b.name)).slice(0, 200);
   const tile = (u) => {
     const e = A.roleEdit;
@@ -1959,6 +1959,10 @@ function admTeam() {
   const shown = A.pwShown ? `<div class="hero"><small>${t("tempPwTitle")} @${esc(A.pwShown.username)}</small><b dir="ltr" style="font-size:28px;letter-spacing:.14em;user-select:all">${esc(A.pwShown.password)}</b><span>${t("tempPwNote")}</span></div><div class="row-actions"><button class="mini primary" data-adm="pw-copy">${t("copy")}</button><button class="mini" data-adm="pw-close">${t("close")}</button></div>` : "";
   // Admins tab: one section for the main admins, then one per club (an admin of two clubs shows in both)
   let body = list.map(tile).join("");
+  if (A.tsec === "old") body = `<p class="note" style="text-align:start;padding:0">${t("oldNote")}</p>` + A.old.filter((u) => !q || u.username.includes(q) || u.name.toLowerCase().includes(q)).slice(0, 300).map((u) => {
+    const r = parseRoleStr(u.role), adm = r.super || r.clubs.length;
+    return `<div class="card"><div class="grow"><b dir="auto">${esc(u.name || u.username)}</b><span dir="ltr">@${esc(u.username)}</span></div><span class="badge">${esc(adm ? roleLabel(r) : GRADES.includes(u.grade) ? gradeName(u.grade) : t("student"))}</span></div>`;
+  }).join("");
   if (A.tsec === "admins" && list.length) {
     // each group opens and closes (closed at first; searching opens them so matches show)
     const isOpen = (k) => !!q || !!S.open["ag-" + k];

@@ -232,10 +232,22 @@ const A = {
     const table = db.from(kind === "event" ? "events" : "resources");
     return changed(id ? await table.update(row).eq("id", id).select("id") : await table.insert(row).select("id"));
   },
+  // ---- files from the device: a small Google script puts them on Drive, after asking the database who this is ----
+  async adminUpload({ name, data, club }) {
+    const { data: url, error } = await db.rpc("upload_url");
+    if (error) return fail(error);
+    if (!url) return { ok: false, error: "upload_setup" };
+    const { data: { session } } = await db.auth.getSession();
+    if (!session) return { ok: false, error: "auth" };
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ token: session.access_token, name, data, club }) });
+    const out = await r.json();
+    return out.error === "auth" ? { ok: false, error: "server_error" } : out; // the app itself is still signed in: don't throw the admin out
+  },
+
   // ---- the main admin's Team screen: people are known by their email ----
   async adminUsers() {
-    const { data, error } = await db.rpc("admin_users");
-    return error ? fail(error) : { ok: true, users: data };
+    const [u, o] = await Promise.all([db.rpc("admin_users"), db.rpc("admin_old_accounts")]);
+    return u.error ? fail(u.error) : { ok: true, users: u.data, old: o.error ? [] : o.data };
   },
   async adminJoins({ since }) {
     const r = await A.adminUsers();
