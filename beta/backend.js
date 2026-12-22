@@ -26,6 +26,8 @@ async function user() {
 const clean = (s, max) => String(s ?? "").trim().slice(0, max);
 const grades = (g) => { g = String(g || "").trim(); return !g || g === "all" ? [] : g.split("+"); };
 
+const PIECE = 8 * 1024 * 1024; // Drive wants pieces that are multiples of 256 KB
+const base64 = (blob) => new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(",")[1] || ""); f.onerror = () => no(new Error("read")); f.readAsDataURL(blob); });
 // The attempt that is open for each quiz, kept on the device so it can still be closed after the app was shut.
 const attempt = {
   get(id) { try { return localStorage.getItem("beta_att_" + id) || null; } catch { return this[id] || null; } },
@@ -233,15 +235,35 @@ const A = {
     return changed(id ? await table.update(row).eq("id", id).select("id") : await table.insert(row).select("id"));
   },
   // ---- files from the device: a small Google script puts them on Drive, after asking the database who this is ----
-  async adminUpload({ name, data, club }) {
+  async adminUpload({ name, data, file, club, onPct }) {
     const { data: url, error } = await db.rpc("upload_url");
     if (error) return fail(error);
     if (!url) return { ok: false, error: "upload_setup" };
     const { data: { session } } = await db.auth.getSession();
     if (!session) return { ok: false, error: "auth" };
-    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ token: session.access_token, name, data, club }) });
-    const out = await r.json();
-    return out.error === "auth" ? { ok: false, error: "server_error" } : out; // the app itself is still signed in: don't throw the admin out
+    const token = session.access_token;
+    const post = async (body) => {
+      const r = await fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) });
+      const out = await r.json();
+      return out.error === "auth" ? { ok: false, error: "server_error" } : out; // the app itself is still signed in: don't throw the admin out
+    };
+    if (!file) return post({ token, name, data, club });
+    // A big file goes in pieces. After a dropped connection the script says how much arrived, and it goes on from there.
+    let r = await post({ op: "start", token, name, club, size: file.size });
+    const id = r.id;
+    for (let tries = 0; r.ok && !r.url;) {
+      onPct?.(r.next / file.size);
+      const from = r.next;
+      try {
+        const piece = await base64(file.slice(from, from + PIECE));
+        r = await post({ op: "piece", id, from, data: piece });
+        if (r.ok && (r.url || r.next > from)) { tries = 0; continue; }
+      } catch { r = { ok: false, error: "server_error" }; }
+      if (++tries > 5) return r.ok ? { ok: false, error: "server_error" } : r;
+      await new Promise((ok) => setTimeout(ok, 2000 * tries));
+      try { const s = await post({ op: "status", id }); r = s.ok ? s : { ok: true, next: from }; } catch { r = { ok: true, next: from }; }
+    }
+    return r;
   },
 
   // ---- the main admin's Team screen: people are known by their email ----

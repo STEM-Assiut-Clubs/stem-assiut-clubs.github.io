@@ -20,9 +20,9 @@ window.APP_CONFIG = {
   // جرايد اتشالت من التطبيق: مفيش لها تاب، والمحتوى اللي متسجل لها بس (مثلًا 12) بيفضل مخفي مش بيظهر في جرايد تانية.
   // Grades that were removed: no tab, and content tagged only with them (for example 12) stays hidden instead of showing in other grades.
   RETIRED_GRADES: [],
-  // أكبر حجم لملف يترفع من الجهاز (بالميجا). لازم يبقى نفس الرقم MAX_UPLOAD_MB في Code.gs.
-  // Largest file (in MB) that can be uploaded from the device. Keep it equal to MAX_UPLOAD_MB in Code.gs.
-  MAX_UPLOAD_MB: 25,
+  // أكبر حجم لملف يترفع من الجهاز (بالميجا). لازم يبقى نفس الرقم MAX_UPLOAD_MB في Upload.gs.
+  // Largest file (in MB) that can be uploaded from the device. Keep it equal to MAX_UPLOAD_MB in Upload.gs.
+  MAX_UPLOAD_MB: 200,
   // Each club's colour is taken from its logo (English: the bee's gold, Arabic: the calligraphy's ink navy).
   CLUBS: [
     { id: "chemistry", color: "#5B2A9E", tint: "#F0E9FA", logo: "../icons/chemistry_logo.png" },

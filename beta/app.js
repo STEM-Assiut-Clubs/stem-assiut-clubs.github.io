@@ -169,7 +169,7 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "beta 4";
+const VERSION = "beta 5";
 Object.assign(T.en, { gateLogin: "Sign in with your email to continue. STEM Assiut students: use your school email.", email: "Email", regEmailNote: "STEM Assiut students must use their school email (@stemassiut.moe.edu.eg). Other STEM schools: your school email. Everyone else: any email. We'll send a code to it.",
   newPassword8: "New password (8 characters or more)", accountNote: "Only you and your club's admins can see your results.", cfTitle: "Confirm your email", cfResent: "A new code is on its way.", studentAt: "Student at {s}", visitor: "Visitor", visitors: "Visitors", lkAdmin: "Link old account", oldTab: "Not moved yet", oldNote: "Owners of old accounts who have not made a new account and moved the old one yet. Admins come first.", err_upload_setup: "Uploading is not set up yet. Paste a Drive link for now.", lkAdminAsk: "Make sure the old account is really theirs, because its admin role moves too.\nOld username for:", lkAdminDone: "Linked ✓", err_link_not_found: "No old account with that username.", err_link_no_confirmed_student: "Only for students with a confirmed school email.", err_is_super: "Take away the main admin role first.", delNote: "Your account, quiz results and messages are deleted for good.", confirmDelete: "Delete this account with its results and messages?", searchUsers: "Search by name or email",
   fpIntro: "Type your account's email. We'll send a code to it.", fpEmailLbl: "Email", fpSent: "We emailed a code to", fpAdmin: "No code? Check Junk or Spam first, then ask the main admin.",
@@ -1226,10 +1226,11 @@ async function admUpload(file) {
   if (file.size > MAX_MB * 1024 * 1024) { A.big = true; A.err = ""; A.prog = null; render(true); return; }
   A.err = ""; A.big = false; A.uploading = file.name; A.prog = { name: file.name, size: file.size, pct: 0, phase: "read" }; render(true); paintProg();
   try {
-    const data = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(",")[1] || ""); fr.onerror = () => rej(new Error("read")); fr.readAsDataURL(file); });
+    const pct = (f) => setProg({ phase: "send", pct: f * 100 }), big = file.size > 10 * 1024 * 1024;
+    const data = big ? "" : await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(",")[1] || ""); fr.onerror = () => rej(new Error("read")); fr.readAsDataURL(file); });
     setProg({ phase: "send", pct: 0 });
-    const r = await apiUpload({ action: "adminUpload", token: S.user.token, name: file.name, data, club: upClub() },
-      (f) => setProg({ phase: "send", pct: f * 100 }));
+    const r = big ? await api("adminUpload", { name: file.name, file, club: upClub(), onPct: pct }) : await apiUpload({ action: "adminUpload", token: S.user.token, name: file.name, data, club: upClub() },
+      pct);
     if (r.ok) { A.form.url = r.url; A.prog = { name: file.name, size: file.size, pct: 100, phase: "done" }; if (!A.form.title) A.form.title = r.name.replace(/\.[^.]+$/, ""); toast(t("uploaded"), 2000); }
     else if (r.error === "auth") { signOut(); return; }
     else { A.prog = null; A.err = admErr(r) + (r.detail ? " (" + r.detail + ")" : ""); }
