@@ -1,9 +1,10 @@
-const CACHE = "stem-assiut-clubs-v107";
-const SHELL = ["./", "index.html", "style.css", "app.js", "config.js", "manifest.webmanifest",
+const CACHE = "stem-assiut-clubs-v108";
+const SHELL = ["./", "index.html", "style.css", "app.js", "config.js", "backend.js", "supabase.js", "manifest.webmanifest",
   "icons/chemistry_logo.png", "icons/physics_logo.png", "icons/math_logo.png", "icons/mechanics_logo.png", "icons/deutsch_logo.png", "icons/capstone_logo.png", "icons/english_logo.png", "icons/biology_logo.png", "icons/geology_logo.png", "icons/arabic_logo.png", "icons/app_logo.png", "icons/favicon-64.png", "icons/app-icon-192.png", "icons/club_logo.svg"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // a unique address for each file, so an old copy kept by GitHub or the browser is never stored
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(SHELL.map(async (u) => { const r = await fetch(u + "?u=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw new Error(u); await c.put(u, r); }))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))

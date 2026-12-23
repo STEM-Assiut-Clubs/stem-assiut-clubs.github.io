@@ -1,13 +1,11 @@
 // ===== إعدادات التطبيق / App settings =====
 window.APP_CONFIG = {
   // ورقة المحتوى (LOs: ملفات وفيديوهات وكويزات) وورقة المواعيد
-  RESOURCES_CSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQDHLN3C02SvWfWU7Gqy1vivQepcbSKrTyfJAUOly1pOYDqMOG0OzGLccFVhoyrspjYDt_pbbv4CCWK/pub?gid=2028042843&single=true&output=csv",
-  EVENTS_CSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQDHLN3C02SvWfWU7Gqy1vivQepcbSKrTyfJAUOly1pOYDqMOG0OzGLccFVhoyrspjYDt_pbbv4CCWK/pub?gid=8042362&single=true&output=csv",
   // شيت المراجع وشيت المراجعة والامتحانات (كل واحد لوحده)
-  REFERENCES_CSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vS7ChD7wCalTrkJtqcFiKMs6yCKwi8qXVGu1rdcbIgKGurm1EcfSP2uY8aWvDOpQA/pub?gid=1019266989&single=true&output=csv",
-  REVISION_CSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTig4BxAJkrB7B20LesAZwjDirZR0fba4oj73rZRNgqY96x6sadZiIeNQNTQSSBcw/pub?gid=1649821499&single=true&output=csv",
   // خدمة الحسابات ونتائج الكويزات (Apps Script)
-  API_URL: "https://script.google.com/macros/s/AKfycbyE7XaAzTWPdpU6Q1BXOmLr4h5WGAQgphRTSwB0g0qZzKAC6Sr5gZ18GQ--8i061YKjtw/exec",
+  API_URL: "supabase", // only means "the app has a server"; backend.js does the talking
+  SUPABASE_URL: "https://zpvzkxlqcbjbjmyiiulp.supabase.co",
+  SUPABASE_KEY: "sb_publishable_TMt0dqG8sTv5qYWyW6IVkg_W-OgmImJ",
   // true = لسه بيقرا الشيتات القديمة جنب المحتوى اللي من التطبيق (من غير تكرار). بعد ما تشغّل importLegacy خليها false.
   // true = also read the old published sheets next to the in-app content. Set false after running importLegacy.
   LEGACY_CSV: false, // everything was moved into the app's own sheets with importLegacy (Dec 2026), so the slow old published sheets are no longer loaded
@@ -22,9 +20,9 @@ window.APP_CONFIG = {
   // جرايد اتشالت من التطبيق: مفيش لها تاب، والمحتوى اللي متسجل لها بس (مثلًا 12) بيفضل مخفي مش بيظهر في جرايد تانية.
   // Grades that were removed: no tab, and content tagged only with them (for example 12) stays hidden instead of showing in other grades.
   RETIRED_GRADES: [],
-  // أكبر حجم لملف يترفع من الجهاز (بالميجا). لازم يبقى نفس الرقم MAX_UPLOAD_MB في Code.gs.
-  // Largest file (in MB) that can be uploaded from the device. Keep it equal to MAX_UPLOAD_MB in Code.gs.
-  MAX_UPLOAD_MB: 25,
+  // أكبر حجم لملف يترفع من الجهاز (بالميجا). لازم يبقى نفس الرقم MAX_UPLOAD_MB في Upload.gs.
+  // Largest file (in MB) that can be uploaded from the device. Keep it equal to MAX_UPLOAD_MB in Upload.gs.
+  MAX_UPLOAD_MB: 200,
   // Each club's colour is taken from its logo (English: the bee's gold, Arabic: the calligraphy's ink navy).
   CLUBS: [
     { id: "chemistry", color: "#5B2A9E", tint: "#F0E9FA", logo: "icons/chemistry_logo.png" },
