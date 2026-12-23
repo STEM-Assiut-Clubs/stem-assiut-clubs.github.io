@@ -87,7 +87,7 @@ async function me() {
   const perms = clubs.includes("all") ? PERMS : k.data?.perms || PERMS.filter((x) => x !== "comp");
   const role = clubs.length ? { super: clubs.includes("all"), clubs: clubs.filter((c) => c !== "all"), perms } : null;
   return { ok: true, token: "session", username: p.data.old_username || u.email.split("@")[0], name: p.data.name || u.email.split("@")[0], role, mustChange: false,
-    email: u.email, grade, kind: p.data.kind, school: p.data.school, canLink: p.data.kind === "student" && !p.data.old_username };
+    email: u.email, grade, kind: p.data.kind, school: p.data.school };
 }
 
 const A = {
@@ -135,11 +135,6 @@ const A = {
     if (check.error) return check.error.code === "invalid_credentials" ? { ok: false, error: "bad_old_password" } : fail(check.error);
     const { error } = await db.auth.updateUser({ password: newPassword });
     return error ? fail(error) : { ok: true };
-  },
-  async linkOld({ username, password }) {
-    const { data, error } = await db.rpc("link_old_account", { p_username: username, p_password: password });
-    if (error) return fail(error);
-    return data.ok ? me() : { ok: false, error: "link_" + data.error };
   },
   async setMyGrade({ grade }) {
     const u = await user();
@@ -348,10 +343,6 @@ const A = {
   async adminSetGrade({ username, grade }) {
     const { error } = await db.rpc("admin_set_grade", { p_email: username, p_grade: grade });
     return error ? fail(error) : { ok: true, grade };
-  },
-  async adminLinkOld({ username, old }) {
-    const { data, error } = await db.rpc("admin_link_account", { p_email: username, p_username: old });
-    return error ? fail(error) : data.ok ? { ok: true } : { ok: false, error: "link_" + data.error };
   },
   async adminDeleteUser({ username }) {
     const { error } = await db.rpc("admin_delete_user", { p_email: username });

@@ -169,11 +169,11 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "beta 6";
+const VERSION = "beta 8";
 Object.assign(T.en, { permsTitle: "What can they do?", pm_content: "Files and events", pm_quizzes: "Make quizzes", pm_results: "Results and marking", pm_messages: "Messages", pm_comp: "See the competition", permsNone: "No permissions", err_need_perm: "Pick at least one permission, or remove the role.", err_need_club: "Pick at least one club for these permissions.", err_too_fast: "Too many waiting requests. Wait for the main admin to answer them.", err_bad_request: "This request can't be saved. Check the details.", noPerms: "The main admin hasn't given you any permission yet.",
   caShow: "Show the competition to students", caShowYes: "Shown. Each student sees their own team's results only.", caShowNo: "Hidden. Only admins with permission can see it.", caRank: "Teams and results", caQuizzes: "Quizzes", caView: "View", caCopy: "Copy to a club", caCopied: "Pick the club, then save. The competition copy stays as it is.", caNoTeams: "No results yet. In the old app open Admin > Competition, press the download button, then choose that file here.", caImport: "Choose the results file (CSV)", caReplace: "Replace the results file", caImported: "{n} teams added ✓", caBad: "This isn't the results file from the old app.", caAsk: "Replace the {n} teams that are here now?", caNoteAdmin: "Phone numbers in the file are not saved.", caNoTeam: "We couldn't find a team for your account. Ask the main admin if you were in one.", caLink: "Move your old account first (Account page), so we can find your team.", caOver: "The competition is over. Thanks to every team 👏", caPlace: "Place {n} of {m}",
-  gateLogin: "Sign in with your email to continue. STEM Assiut students: use your school email.", email: "Email", regEmailNote: "STEM Assiut students must use their school email (@stemassiut.moe.edu.eg). Other STEM schools: your school email. Everyone else: any email. We'll send a code to it.",
-  newPassword8: "New password (8 characters or more)", accountNote: "Only you and your club's admins can see your results.", cfTitle: "Confirm your email", cfResent: "A new code is on its way.", studentAt: "Student at {s}", visitor: "Visitor", visitors: "Visitors", lkAdmin: "Link old account", oldTab: "Not moved yet", oldNote: "Owners of old accounts who have not made a new account and moved the old one yet. Admins come first.", err_upload_setup: "Uploading is not set up yet. Paste a Drive link for now.", lkAdminAsk: "Make sure the old account is really theirs, because its admin role moves too.\nOld username for:", lkAdminDone: "Linked ✓", err_link_not_found: "No old account with that username.", err_link_no_confirmed_student: "Only for students with a confirmed school email.", err_is_super: "Take away the main admin role first.", delNote: "Your account, quiz results and messages are deleted for good.", confirmDelete: "Delete this account with its results and messages?", searchUsers: "Search by name or email",
+  gateLogin: "Sign in with your email to continue. STEM Assiut students: use your school email.", email: "Email", err_school_typo: "The school address looks wrong. It is @stemassiut.moe.edu.eg, or type only the part before the @.", newTitle: "The app is new. Make one account and use it from now on.", newNote: "The old username and password don't work here. You make the account once, then sign in with your email.", regEmailNote: "STEM Assiut students: your school email, or just the part before the @. Everyone else: your full email. We'll send a code to it once.",
+  newPassword8: "New password (8 characters or more)", accountNote: "Only you and your club's admins can see your results.", cfTitle: "Confirm your email", cfResent: "A new code is on its way.", studentAt: "Student at {s}", visitor: "Visitor", visitors: "Visitors", lkAdmin: "Link old account", oldTab: "Old admins", oldNote: "Who was an admin in the old app, and of which club. When they make their new account, find them under their grade and press Change role.", err_upload_setup: "Uploading is not set up yet. Paste a Drive link for now.", lkAdminAsk: "Make sure the old account is really theirs, because its admin role moves too.\nOld username for:", lkAdminDone: "Linked ✓", err_link_not_found: "No old account with that username.", err_link_no_confirmed_student: "Only for students with a confirmed school email.", err_is_super: "Take away the main admin role first.", delNote: "Your account, quiz results and messages are deleted for good.", confirmDelete: "Delete this account with its results and messages?", searchUsers: "Search by name or email",
   fpIntro: "Type your account's email. We'll send a code to it.", fpEmailLbl: "Email", fpSent: "We emailed a code to", fpAdmin: "No code? Check Junk or Spam first, then ask the main admin.",
   fpNoEmail: "", lkTitle: "Had an account in the old app?", lkNote: "Type its username and password once. Your name, grade and admin role move here.", lkUser: "Old username", lkPass: "Old password", lkBtn: "Move my account", lkDone: "Your old account is here now ✓",
   err_bad_login: "Wrong email or password.", err_not_confirmed: "Confirm your email first: type the code, or ask for a new one.", err_email_exists: "This email already has an account. Sign in with it.", err_weak_password: "That password is too weak. Choose a longer one.", err_same_password: "Choose a password different from the old one.",
@@ -181,8 +181,8 @@ Object.assign(T.en, { permsTitle: "What can they do?", pm_content: "Files and ev
   err_link_bad_credentials: "Wrong old username or password.", err_link_locked: "Too many wrong tries. Wait 10 minutes.", err_link_already_used: "That old account was already moved.", err_link_already_linked: "Your account is already linked to an old one.", err_link_school_email_only: "Sign in with your school email first." });
 Object.assign(T.ar, { permsTitle: "يقدر يعمل إيه؟", pm_content: "الملفات والمواعيد", pm_quizzes: "عمل الكويزات", pm_results: "النتايج والتصحيح", pm_messages: "الرسايل", pm_comp: "يشوف المسابقة", permsNone: "من غير صلاحيات", err_need_perm: "اختار صلاحية واحدة على الأقل، أو شيل الدور خالص.", err_need_club: "اختار نادي واحد على الأقل للصلاحيات دي.", err_too_fast: "فيه طلبات كتير مستنية. استنى الأدمن الرئيسي يرد عليها.", err_bad_request: "الطلب ده مينفعش يتحفظ. راجع البيانات.", noPerms: "الأدمن الرئيسي لسه ماداكش أي صلاحية.",
   caShow: "إظهار المسابقة للطلاب", caShowYes: "ظاهرة. كل طالب بيشوف نتايج فريقه بس.", caShowNo: "مخفية. بيشوفها الأدمن اللي معاه صلاحية بس.", caRank: "الفرق والنتايج", caQuizzes: "الكويزات", caView: "عرض", caCopy: "انسخه لنادي", caCopied: "اختار النادي وبعدها احفظ. نسخة المسابقة هتفضل زي ما هي.", caNoTeams: "لسه مفيش نتايج. افتح التطبيق القديم، ومن الإدارة ← المسابقة دوس على زرار التنزيل، وبعدها اختار الملف هنا.", caImport: "اختار ملف النتايج (CSV)", caReplace: "غيّر ملف النتايج", caImported: "اتضاف {n} فريق ✓", caBad: "ده مش ملف النتايج بتاع التطبيق القديم.", caAsk: "تبدّل الـ {n} فريق الموجودين دلوقتي؟", caNoteAdmin: "أرقام التليفونات اللي في الملف مش بتتحفظ.", caNoTeam: "مالقيناش فريق لحسابك. لو كنت في فريق، كلّم الأدمن الرئيسي.", caLink: "انقل حسابك القديم الأول (من صفحة حسابي) عشان نعرف فريقك.", caOver: "المسابقة خلصت. شكرًا لكل الفرق 👏", caPlace: "المركز {n} من {m}",
-  gateLogin: "سجّل دخولك بالإيميل عشان تكمل. طلاب ستيم أسيوط: بإيميل المدرسة.", email: "الإيميل", regEmailNote: "طلاب ستيم أسيوط لازم يستخدموا إيميل المدرسة (@stemassiut.moe.edu.eg). ستيم تانية: إيميل مدرستك. أي حد تاني: أي إيميل. هنبعتلك عليه كود.",
-  newPassword8: "كلمة سر جديدة (8 حروف أو أكتر)", accountNote: "نتايجك محدش يشوفها غيرك وأدمن النادي.", cfTitle: "أكّد إيميلك", cfResent: "بعتنا كود جديد.", studentAt: "طالب في {s}", visitor: "زائر", visitors: "الزوار", lkAdmin: "ربط حساب قديم", oldTab: "لسه ما انتقلوش", oldNote: "أصحاب الحسابات القديمة اللي لسه ماعملوش حساب جديد ونقلوا القديم. الأدمن الأول.", err_upload_setup: "رفع الملفات لسه ماتجهّزش. حط لينك Drive دلوقتي.", lkAdminAsk: "اتأكد إن الحساب القديم بتاعه فعلًا، لأن صلاحيات الأدمن بتتنقل معاه.\nاسم المستخدم القديم لـ:", lkAdminDone: "اتربط ✓", err_link_not_found: "مفيش حساب قديم بالاسم ده.", err_link_no_confirmed_student: "لطلاب المدرسة اللي أكدوا إيميلهم بس.", err_is_super: "شيل صلاحية الأدمن الرئيسي الأول.", delNote: "حسابك ونتايجك ورسايلك هيتمسحوا نهائي.", confirmDelete: "تمسح الحساب ده بنتايجه ورسايله؟", searchUsers: "ابحث بالاسم أو الإيميل",
+  gateLogin: "سجّل دخولك بالإيميل عشان تكمل. طلاب ستيم أسيوط: بإيميل المدرسة.", email: "الإيميل", err_school_typo: "إيميل المدرسة فيه غلطة. الصح @stemassiut.moe.edu.eg، أو اكتب الجزء اللي قبل الـ @ بس.", newTitle: "التطبيق اتجدّد. اعمل حساب واحد، وهو ده اللي هتستخدمه على طول.", newNote: "اسم المستخدم وكلمة السر القدام مش شغالين هنا. بتعمل الحساب مرة واحدة، وبعدها بتدخل بإيميلك.", regEmailNote: "طلاب ستيم أسيوط: إيميل المدرسة، أو الجزء اللي قبل الـ @ بس. غير كده: إيميلك كامل. هنبعتلك عليه كود مرة واحدة.",
+  newPassword8: "كلمة سر جديدة (8 حروف أو أكتر)", accountNote: "نتايجك محدش يشوفها غيرك وأدمن النادي.", cfTitle: "أكّد إيميلك", cfResent: "بعتنا كود جديد.", studentAt: "طالب في {s}", visitor: "زائر", visitors: "الزوار", lkAdmin: "ربط حساب قديم", oldTab: "الأدمن القدامى", oldNote: "اللي كانوا أدمن في التطبيق القديم، وأنهي نادي. لما يعملوا حسابهم الجديد، هتلاقيهم في صفهم، ودوس تغيير الصلاحية.", err_upload_setup: "رفع الملفات لسه ماتجهّزش. حط لينك Drive دلوقتي.", lkAdminAsk: "اتأكد إن الحساب القديم بتاعه فعلًا، لأن صلاحيات الأدمن بتتنقل معاه.\nاسم المستخدم القديم لـ:", lkAdminDone: "اتربط ✓", err_link_not_found: "مفيش حساب قديم بالاسم ده.", err_link_no_confirmed_student: "لطلاب المدرسة اللي أكدوا إيميلهم بس.", err_is_super: "شيل صلاحية الأدمن الرئيسي الأول.", delNote: "حسابك ونتايجك ورسايلك هيتمسحوا نهائي.", confirmDelete: "تمسح الحساب ده بنتايجه ورسايله؟", searchUsers: "ابحث بالاسم أو الإيميل",
   fpIntro: "اكتب إيميل حسابك، وهنبعتلك عليه كود.", fpEmailLbl: "الإيميل", fpSent: "بعتنا كود على", fpAdmin: "الكود ماوصلش؟ بص في الـ Junk أو الـ Spam الأول، وبعدها كلّم الأدمن.",
   fpNoEmail: "", lkTitle: "عندك حساب في التطبيق القديم؟", lkNote: "اكتب بياناته مرة واحدة، واسمك وصفك وصلاحياتك هتتنقل هنا.", lkUser: "اسم المستخدم القديم", lkPass: "كلمة السر القديمة", lkBtn: "انقل حسابي", lkDone: "حسابك القديم اتنقل ✓",
   err_bad_login: "الإيميل أو كلمة السر غلط.", err_not_confirmed: "أكّد إيميلك الأول: اكتب الكود، أو اطلب كود جديد.", err_email_exists: "الإيميل ده عليه حساب. سجّل دخولك بيه.", err_weak_password: "كلمة السر ضعيفة. اختار واحدة أطول.", err_same_password: "اختار كلمة سر مختلفة عن القديمة.",
@@ -257,8 +257,15 @@ const S = {
   lang: store.get("lang", (navigator.language || "en").startsWith("ar") ? "ar" : "en"),
   resources: [], events: [], quizzes: [], qz: null, live: true,
   user: (() => { try { return JSON.parse(store.get("acct", "")) || null; } catch { return null; } })(),
-  results: { state: "idle", list: [] }, support: { state: "idle", list: [] }, draft: "", supErr: "", supOk: false, sending: false, acct: { mode: "login", err: "" }, form: {},
+  results: { state: "idle", list: [] }, support: { state: "idle", list: [] }, draft: "", supErr: "", supOk: false, sending: false, acct: { mode: store.get("seen", "") ? "login" : "register", err: "" }, form: {},
 };
+if (S.user) store.set("seen", "1");
+else if (!store.get("seen", "")) try { const o = JSON.parse(localStorage.getItem("acct") || "null"); if (o?.name) S.form = { name: String(o.name).slice(0, 80), grade: GRADES.includes(String(o.grade)) ? String(o.grade) : "" }; } catch {}
+// STEM Assiut students can type only the part before the @
+const SCHOOL = "stemassiut.moe.edu.eg";
+const fullEmail = (v) => { v = String(v || "").trim().toLowerCase().replace(/\s/g, ""); return v && !v.includes("@") ? v + "@" + SCHOOL : v; };
+const emailHint = (v) => { const f = fullEmail(v); return f && !String(v).includes("@") ? f : ""; };
+document.addEventListener("input", (e) => { if (e.target.id === "f-email" || e.target.id === "fp-email") { const h = document.getElementById("em-hint"); if (h) h.textContent = emailHint(e.target.value); } });
 // Who sees what: the main admin sees every club, a club leader sees only their own club(s),
 // and everyone else (a normal student) gets the student view with all clubs.
 const roleClubs = () => (S.user?.role?.clubs || []).filter((c) => clubInfo(c));
@@ -478,18 +485,21 @@ async function loadResults() {
   } catch { S.results = { state: "error", list: [] }; }
   render(true);
 }
-const userFrom = (r) => ({ username: r.username, name: r.name, token: r.token, role: r.role || null, temp: false, email: r.email || "", grade: r.grade || "", kind: r.kind, school: r.school || "", canLink: !!r.canLink });
+const userFrom = (r) => ({ username: r.username, name: r.name, token: r.token, role: r.role || null, temp: false, email: r.email || "", grade: r.grade || "", kind: r.kind, school: r.school || "" });
 function enterApp(r) {
   setUser(userFrom(r)); S.acct = { mode: "login", err: "" }; S.form = {};
   if (GRADES.includes(r.grade)) { S.grade = r.grade; store.set("grade", r.grade); }
-  S.tab = r.canLink ? "account" : isAdmin() ? "admin" : "welcome"; // someone who may have an old account sees that card first
+  S.tab = isAdmin() ? "admin" : "welcome"; store.set("seen", "1");
   render(); loadAll(); loadResults(); loadSupport(); loadAdminInbox();
 }
 async function submitAccount(form) {
   const v = Object.fromEntries(new FormData(form)), mode = S.acct.mode;
-  const email = mode === "confirm" ? S.acct.email : String(v.email || "").trim().toLowerCase();
+  const email = mode === "confirm" ? S.acct.email : fullEmail(v.email);
   if (mode !== "confirm") S.form = { ...S.form, email, name: v.name ?? S.form.name, grade: v.grade || S.form.grade };
   S.acct.ok = "";
+  // a slip in the school's address would turn a student into a visitor, or send the code nowhere
+  const dom = email.split("@")[1] || "";
+  if (mode !== "confirm" && dom !== SCHOOL && /ste?m.?as/.test(dom)) { S.acct.err = t("err_school_typo"); render(); return; }
   const btn = form.querySelector("button[type=submit]");
   btn.disabled = true; btn.textContent = t("pleaseWait");
   try {
@@ -506,25 +516,6 @@ async function resendCode(btn) {
   btn.disabled = true;
   try { const r = await api("resend", { email: S.acct.email }); toast(r.ok ? t("cfResent") : admErr(r), 3000); } catch { toast(t("err_generic"), 3000); }
   setTimeout(() => { btn.disabled = false; }, 30000);
-}
-function linkCard() {
-  if (!S.user?.canLink) return "";
-  const L = S.link || (S.link = { user: "", err: "", busy: false });
-  return `<div class="emcard"><b>${t("lkTitle")}</b><span>${t("lkNote")}</span><form id="lk-form" class="form">
-    <label for="lk-user">${t("lkUser")}</label><input id="lk-user" name="username" autocomplete="off" autocapitalize="none" spellcheck="false" dir="ltr" required value="${esc(L.user)}">
-    <label for="lk-pass">${t("lkPass")}</label><input id="lk-pass" name="password" type="password" autocomplete="off" required>
-    ${L.err ? `<div class="warn" role="alert">${esc(L.err)}</div>` : ""}<button class="btn" type="submit"${L.busy ? " disabled" : ""}>${L.busy ? t("pleaseWait") : t("lkBtn")}</button></form></div>`;
-}
-async function submitLink(form) {
-  const L = S.link, v = Object.fromEntries(new FormData(form));
-  L.user = v.username; L.busy = true; L.err = ""; render();
-  try {
-    const r = await api("linkOld", { username: v.username, password: v.password });
-    if (r.ok) { S.link = null; enterApp(r); toast(t("lkDone"), 3000); return; }
-    if (r.error === "auth") { signOut(); return; }
-    L.err = admErr(r);
-  } catch { L.err = t("err_generic"); }
-  L.busy = false; render();
 }
 function resultTile(x) {
   const m = /([\d.]+)\s*\/\s*([\d.]+)/.exec(String(x.score));
@@ -603,7 +594,7 @@ function forgotScreen() {
   const back = `<button class="linkbtn" data-fp="back">← ${t("fpBack")}</button>`;
   const err = F.err ? `<div class="warn" role="alert">${esc(F.err)}</div>` : "";
   if (F.step === 1) return `<p class="note" style="text-align:start">${back}</p><h2>${t("fpTitle")}</h2><form id="fp1-form" class="form"><p class="note" style="text-align:start;padding:0">${t("fpIntro")}</p>
-    <label for="fp-email">${t("fpEmailLbl")}</label><input id="fp-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" dir="ltr" required value="${esc(F.email)}" placeholder="name@gmail.com">
+    <label for="fp-email">${t("fpEmailLbl")}</label><input id="fp-email" name="email" type="text" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" dir="ltr" required value="${esc(F.email)}"><small id="em-hint" dir="ltr" style="color:var(--muted);min-height:18px;display:block">${esc(emailHint(F.email))}</small>
     ${err}<button class="btn" type="submit"${F.busy ? " disabled" : ""}>${F.busy ? t("pleaseWait") : t("fpSend")}</button></form><p class="note">${t("fpNoEmail")}</p>`;
   if (F.step === 2) return `<p class="note" style="text-align:start">${back}</p><h2>${t("fpVerifyTitle")}</h2><form id="fp2-form" class="form">
     <div class="warn" role="status" style="background:#E8F6EC;border-color:#9AD3AB;color:#14532D">✓ ${t("fpSent")} <b dir="ltr">${esc(F.masked)}</b><br><small>${t("fpSpam")}</small></div>
@@ -759,17 +750,17 @@ function themePicker() {
 }
 function accountScreen() {
   if (S.user && gate() === "password") return `<div class="warn" role="alert">${t("mustChangeNote")}</div>${pwForm(true)}<button class="btn ghost" data-act="signout">${t("signOut")}</button>`;
-  if (S.user) return `<div class="hero"><small>${t("hello")}</small><b dir="auto">${esc(S.user.name)}</b><span>${esc(S.user.kind === "visitor" && !S.user.school ? t("visitor") : t("studentAt").replace("{s}", S.user.school))}</span><span dir="ltr" style="display:block">${esc(S.user.email)}</span>${isAdmin() ? `<span style="display:block;margin-top:8px"><span class="badge">${t("adminBadge")} · ${esc(roleLabel(S.user.role))}</span></span>` : ""}</div>${linkCard()}${gradeCard()}${installRow()}${langPicker()}${themePicker()}${pwForm(false)}${isSuper() ? "" : delForm()}<p class="note">${t("accountNote")}</p>${privacyLink()}<button class="btn ghost" data-act="signout">${t("signOut")}</button><p class="note" dir="ltr" style="opacity:.6">${/^\d/.test(VERSION) ? "v" : ""}${VERSION}</p>`;
+  if (S.user) return `<div class="hero"><small>${t("hello")}</small><b dir="auto">${esc(S.user.name)}</b><span>${esc(S.user.kind === "visitor" && !S.user.school ? t("visitor") : t("studentAt").replace("{s}", S.user.school))}</span><span dir="ltr" style="display:block">${esc(S.user.email)}</span>${isAdmin() ? `<span style="display:block;margin-top:8px"><span class="badge">${t("adminBadge")} · ${esc(roleLabel(S.user.role))}</span></span>` : ""}</div>${gradeCard()}${installRow()}${langPicker()}${themePicker()}${pwForm(false)}${isSuper() ? "" : delForm()}<p class="note">${t("accountNote")}</p>${privacyLink()}<button class="btn ghost" data-act="signout">${t("signOut")}</button><p class="note" dir="ltr" style="opacity:.6">${/^\d/.test(VERSION) ? "v" : ""}${VERSION}</p>`;
   if (S.acct.mode === "forgot") return forgotScreen();
   if (S.acct.mode === "confirm") return `<p class="note" style="text-align:start"><button class="linkbtn" data-acct-mode="login">← ${t("fpBack")}</button></p><h2>${t("cfTitle")}</h2><form id="acct-form" class="form">
     <div class="warn" role="status" style="background:#E8F6EC;border-color:#9AD3AB;color:#14532D">✓ ${t("fpSent")} <b dir="ltr">${esc(S.acct.email)}</b><br><small>${t("fpSpam")}</small></div>
     <label for="f-code">${t("fpCode")}</label><input id="f-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" pattern="[0-9]{6,10}" dir="ltr" required autofocus data-fpcode style="letter-spacing:.3em;font-size:22px;font-weight:700;text-align:center">
     ${S.acct.err ? `<div class="warn" role="alert">${esc(S.acct.err)}</div>` : ""}<button class="btn" type="submit">${t("fpVerify")}</button></form><p class="note"><button class="linkbtn" data-resend>${t("fpResend")}</button></p>`;
   const reg = S.acct.mode === "register";
-  return `${S.acct.ok ? `<div class="warn" role="status" style="background:#E8F6EC;border-color:#9AD3AB;color:#14532D">${esc(S.acct.ok)}</div>` : ""}${gate() === "login" ? `<p class="note">${t("gateLogin")}</p>` : ""}<div class="seg" role="group"><button data-acct-mode="login" class="${reg ? "" : "on"}">${t("signIn")}</button><button data-acct-mode="register" class="${reg ? "on" : ""}">${t("createAccount")}</button></div>
+  return `${S.acct.ok ? `<div class="warn" role="status" style="background:#E8F6EC;border-color:#9AD3AB;color:#14532D">${esc(S.acct.ok)}</div>` : ""}${!store.get("seen", "") ? `<div class="warn" role="note"><b>${t("newTitle")}</b><br>${t("newNote")}</div>` : gate() === "login" ? `<p class="note">${t("gateLogin")}</p>` : ""}<div class="seg" role="group"><button data-acct-mode="login" class="${reg ? "" : "on"}">${t("signIn")}</button><button data-acct-mode="register" class="${reg ? "on" : ""}">${t("createAccount")}</button></div>
   <form id="acct-form" class="form">
     ${reg ? `<label for="f-name">${t("fullName")}</label><input id="f-name" name="name" autocomplete="name" maxlength="80" required value="${esc(S.form.name || "")}">` : ""}
-    <label for="f-email">${t("email")}</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr" required value="${esc(S.form.email || "")}">
+    <label for="f-email">${t("email")}</label><input id="f-email" name="email" type="text" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr" required value="${esc(S.form.email || "")}"><small id="em-hint" dir="ltr" style="color:var(--muted);min-height:18px;display:block">${esc(emailHint(S.form.email))}</small>
     ${reg ? `<p class="note" style="text-align:start;padding:0;margin:-2px 0 0">${t("regEmailNote")}</p>` : ""}
     ${reg ? `<label>${t("regGrade")}</label><div class="checks" role="radiogroup">${GRADES.map((g) => `<label class="chk"><input type="radio" name="grade" value="${esc(g)}" required${S.form.grade === g ? " checked" : ""}>${esc(gradeName(g))}</label>`).join("")}</div>` : ""}
     <label for="f-pass">${t(reg ? "newPassword8" : "password")}</label><input id="f-pass" name="password" type="password" autocomplete="${reg ? "new-password" : "current-password"}" minlength="${reg ? 8 : 6}" required>
@@ -1358,7 +1349,7 @@ async function loadUsers() {
   if (!A.users.list.length) { A.users.state = "loading"; render(true); }
   try {
     const r = await api("adminUsers", { token: S.user.token });
-    if (r.ok) { A.users = { state: "ok", list: r.users || [] }; A.old = r.old || []; }
+    if (r.ok) { A.users = { state: "ok", list: r.users || [] }; A.old = (r.old || []).filter((u) => { const x = parseRoleStr(u.role); return x.super || x.clubs.length; }); }
     else if (r.error === "auth") { signOut(); return; }
     else A.users = { state: "error", list: [] };
   } catch { A.users = { state: "error", list: A.users.list }; }
@@ -1371,16 +1362,6 @@ async function admResetPw(username) {
     if (r.ok) { S.adm.pwShown = { username: r.username, password: r.password }; render(true); document.querySelector("main")?.scrollTo?.(0, 0); return; }
     if (r.error === "auth") { signOut(); return; }
     toast(admErr(r), 3000);
-  } catch { toast(t("err_generic"), 3000); }
-}
-async function admLinkOld(username) {
-  const old = (prompt(t("lkAdminAsk") + "\n" + username) || "").trim().toLowerCase();
-  if (!old) return;
-  try {
-    const r = await api("adminLinkOld", { username, old });
-    if (r.ok) { toast(t("lkAdminDone"), 2500); loadUsers(); return; }
-    if (r.error === "auth") { signOut(); return; }
-    toast(admErr(r), 3500);
   } catch { toast(t("err_generic"), 3000); }
 }
 async function admDeleteUser(username) {
@@ -2008,7 +1989,7 @@ function admTeam() {
     return `<div class="card" style="flex-wrap:wrap"><div class="grow" style="flex:1 1 100%;overflow-wrap:anywhere"><b dir="auto">${esc(u.name)}</b><span dir="ltr">${esc(u.username)}</span>${u.created ? `<span class="joined">${t("joinedOn")} ${esc(joinedAt(u.created))}</span>` : ""}</div>
       <span class="badge">${esc(r.super || r.clubs.length ? roleLabel(r) : u.kind === "visitor" ? u.school || t("visitor") : t("student"))}</span>${r.clubs.length && !r.super ? `<small style="color:var(--muted);flex:1 1 60%">✓ ${(u.perms || []).map((p) => esc(t("pm_" + p))).join(" · ") || t("permsNone")}</small>` : ""}
       ${r.super || r.clubs.length ? "" : `<select data-ugrade="${esc(u.username)}" aria-label="${esc(t("setGrade"))}" style="min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0 8px"><option value=""${GRADES.includes(u.grade) ? "" : " selected"}>${esc(t("tNoGrade"))}</option>${GRADES.map((g) => `<option value="${esc(g)}"${u.grade === g ? " selected" : ""}>${esc(gradeName(g))}</option>`).join("")}</select>`}
-      <button class="mini primary" data-adm="uview" data-u="${esc(u.username)}">👤 ${t("viewAccount")}</button>${isMe ? "" : `<button class="mini" data-adm="role-edit" data-u="${esc(u.username)}">${t("changeRole")}</button>${u.kind === "student" && !u.oldUser ? `<button class="mini" data-adm="link-old" data-u="${esc(u.username)}">${t("lkAdmin")}</button>` : ""}${/(^|\+)super$/.test(u.role || "") ? "" : `<button class="mini danger" data-adm="user-del" data-u="${esc(u.username)}">${t("deleteAcct")}</button>`}`}</div>`;
+      <button class="mini primary" data-adm="uview" data-u="${esc(u.username)}">👤 ${t("viewAccount")}</button>${isMe ? "" : `<button class="mini" data-adm="role-edit" data-u="${esc(u.username)}">${t("changeRole")}</button>${/(^|\+)super$/.test(u.role || "") ? "" : `<button class="mini danger" data-adm="user-del" data-u="${esc(u.username)}">${t("deleteAcct")}</button>`}`}</div>`;
   };
   const shown = A.pwShown ? `<div class="hero"><small>${t("tempPwTitle")} @${esc(A.pwShown.username)}</small><b dir="ltr" style="font-size:28px;letter-spacing:.14em;user-select:all">${esc(A.pwShown.password)}</b><span>${t("tempPwNote")}</span></div><div class="row-actions"><button class="mini primary" data-adm="pw-copy">${t("copy")}</button><button class="mini" data-adm="pw-close">${t("close")}</button></div>` : "";
   // Admins tab: one section for the main admins, then one per club (an admin of two clubs shows in both)
@@ -2280,7 +2261,6 @@ document.addEventListener("click", (e) => {
   if (el.hasAttribute("data-qzs")) { submitQuiz(); return; }
   const qi = +d.qi, oj = +d.oj;
   if (d.adm === "tsec") { A.tsec = d.v; S.q = ""; A.roleEdit = null; render(); return; }
-  if (d.adm === "link-old") { admLinkOld(d.u); return; }
   if (d.adm === "uview") { openUser(d.u); return; }
   if (d.adm === "inbox-f") { S.adm.inboxF = d.v; render(true); return; }
   if (d.adm === "uview-close") { A.uview = null; render(); return; }
@@ -2547,7 +2527,7 @@ function compScreen() {
   if (me.state === "idle") setTimeout(loadCompMe, 0);
   if (me.state === "error") return hero + `<div class="warn">${t("supportErr")}</div>`;
   if (me.state !== "ok") return hero + skel();
-  if (!x) return hero + `<p class="note">${t(S.user.canLink ? "caLink" : "caNoTeam")}</p>`;
+  if (!x) return hero + `<p class="note">${t("caNoTeam")}</p>`;
   return `${hero}<div class="card team-card"><span class="ico comp-ico" aria-hidden="true">👥</span><div class="grow"><b dir="auto">${esc(x.team)}</b><span dir="auto" class="tm-members">${x.members.map((m) => esc(m) + (m === x.leader ? " ⭐" : "")).join(" · ")}</span></div></div>
     <div class="my-res"><h2 style="margin:0">📊 ${t("myResTitle")}</h2><div class="tstats"><div class="tstat"><b>${["🥇", "🥈", "🥉"][x.place - 1] || nf.format(x.place)}</b><span>${t("caPlace").replace("{n}", nf.format(x.place)).replace("{m}", nf.format(x.teams))}</span></div><div class="tstat"><b dir="ltr">${nf.format(x.net)}<small>/${nf.format(x.net_max)}</small></b><span>${t("rankNet")}</span></div><div class="tstat"><b dir="ltr">${nf.format(x.points)}<small>/${nf.format(x.max)}</small></b><span>${t("rankTotal")}</span></div></div>${archiveScores(x)}</div>`;
 }
@@ -2752,9 +2732,8 @@ document.addEventListener("input", (e) => {
   if (e.target.dataset?.fpcode !== undefined) { const v = e.target.value.replace(/\D/g, "").slice(0, 10); if (e.target.value !== v) e.target.value = v; }
 });
 document.addEventListener("submit", (e) => {
-  if (e.target.id === "lk-form") { e.preventDefault(); submitLink(e.target); }
   if (e.target.id === "acct-form") { e.preventDefault(); submitAccount(e.target); }
-  if (e.target.id === "fp1-form") { e.preventDefault(); fpRequest(String(new FormData(e.target).get("email") || "").trim().toLowerCase()); }
+  if (e.target.id === "fp1-form") { e.preventDefault(); fpRequest(fullEmail(new FormData(e.target).get("email"))); }
   if (e.target.id === "fp2-form") { e.preventDefault(); fpVerify(e.target); }
   if (e.target.id === "fp3-form") { e.preventDefault(); fpReset(e.target); }
   if (e.target.id === "em-form") { e.preventDefault(); saveEmail(e.target); }
