@@ -169,15 +169,19 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "beta 5";
-Object.assign(T.en, { gateLogin: "Sign in with your email to continue. STEM Assiut students: use your school email.", email: "Email", regEmailNote: "STEM Assiut students must use their school email (@stemassiut.moe.edu.eg). Other STEM schools: your school email. Everyone else: any email. We'll send a code to it.",
+const VERSION = "beta 6";
+Object.assign(T.en, { permsTitle: "What can they do?", pm_content: "Files and events", pm_quizzes: "Make quizzes", pm_results: "Results and marking", pm_messages: "Messages", pm_comp: "See the competition", permsNone: "No permissions", err_need_perm: "Pick at least one permission, or remove the role.", err_need_club: "Pick at least one club for these permissions.", err_too_fast: "Too many waiting requests. Wait for the main admin to answer them.", err_bad_request: "This request can't be saved. Check the details.", noPerms: "The main admin hasn't given you any permission yet.",
+  caShow: "Show the competition to students", caShowYes: "Shown. Each student sees their own team's results only.", caShowNo: "Hidden. Only admins with permission can see it.", caRank: "Teams and results", caQuizzes: "Quizzes", caView: "View", caCopy: "Copy to a club", caCopied: "Pick the club, then save. The competition copy stays as it is.", caNoTeams: "No results yet. In the old app open Admin > Competition, press the download button, then choose that file here.", caImport: "Choose the results file (CSV)", caReplace: "Replace the results file", caImported: "{n} teams added ✓", caBad: "This isn't the results file from the old app.", caAsk: "Replace the {n} teams that are here now?", caNoteAdmin: "Phone numbers in the file are not saved.", caNoTeam: "We couldn't find a team for your account. Ask the main admin if you were in one.", caLink: "Move your old account first (Account page), so we can find your team.", caOver: "The competition is over. Thanks to every team 👏", caPlace: "Place {n} of {m}",
+  gateLogin: "Sign in with your email to continue. STEM Assiut students: use your school email.", email: "Email", regEmailNote: "STEM Assiut students must use their school email (@stemassiut.moe.edu.eg). Other STEM schools: your school email. Everyone else: any email. We'll send a code to it.",
   newPassword8: "New password (8 characters or more)", accountNote: "Only you and your club's admins can see your results.", cfTitle: "Confirm your email", cfResent: "A new code is on its way.", studentAt: "Student at {s}", visitor: "Visitor", visitors: "Visitors", lkAdmin: "Link old account", oldTab: "Not moved yet", oldNote: "Owners of old accounts who have not made a new account and moved the old one yet. Admins come first.", err_upload_setup: "Uploading is not set up yet. Paste a Drive link for now.", lkAdminAsk: "Make sure the old account is really theirs, because its admin role moves too.\nOld username for:", lkAdminDone: "Linked ✓", err_link_not_found: "No old account with that username.", err_link_no_confirmed_student: "Only for students with a confirmed school email.", err_is_super: "Take away the main admin role first.", delNote: "Your account, quiz results and messages are deleted for good.", confirmDelete: "Delete this account with its results and messages?", searchUsers: "Search by name or email",
   fpIntro: "Type your account's email. We'll send a code to it.", fpEmailLbl: "Email", fpSent: "We emailed a code to", fpAdmin: "No code? Check Junk or Spam first, then ask the main admin.",
   fpNoEmail: "", lkTitle: "Had an account in the old app?", lkNote: "Type its username and password once. Your name, grade and admin role move here.", lkUser: "Old username", lkPass: "Old password", lkBtn: "Move my account", lkDone: "Your old account is here now ✓",
   err_bad_login: "Wrong email or password.", err_not_confirmed: "Confirm your email first: type the code, or ask for a new one.", err_email_exists: "This email already has an account. Sign in with it.", err_weak_password: "That password is too weak. Choose a longer one.", err_same_password: "Choose a password different from the old one.",
   err_bad_code: "That code is wrong or has expired.", err_bad_old_password: "The current password is wrong.", err_beta: "This part isn't in the trial version yet.", err_server_error: "Something went wrong. Try again.",
   err_link_bad_credentials: "Wrong old username or password.", err_link_locked: "Too many wrong tries. Wait 10 minutes.", err_link_already_used: "That old account was already moved.", err_link_already_linked: "Your account is already linked to an old one.", err_link_school_email_only: "Sign in with your school email first." });
-Object.assign(T.ar, { gateLogin: "سجّل دخولك بالإيميل عشان تكمل. طلاب ستيم أسيوط: بإيميل المدرسة.", email: "الإيميل", regEmailNote: "طلاب ستيم أسيوط لازم يستخدموا إيميل المدرسة (@stemassiut.moe.edu.eg). ستيم تانية: إيميل مدرستك. أي حد تاني: أي إيميل. هنبعتلك عليه كود.",
+Object.assign(T.ar, { permsTitle: "يقدر يعمل إيه؟", pm_content: "الملفات والمواعيد", pm_quizzes: "عمل الكويزات", pm_results: "النتايج والتصحيح", pm_messages: "الرسايل", pm_comp: "يشوف المسابقة", permsNone: "من غير صلاحيات", err_need_perm: "اختار صلاحية واحدة على الأقل، أو شيل الدور خالص.", err_need_club: "اختار نادي واحد على الأقل للصلاحيات دي.", err_too_fast: "فيه طلبات كتير مستنية. استنى الأدمن الرئيسي يرد عليها.", err_bad_request: "الطلب ده مينفعش يتحفظ. راجع البيانات.", noPerms: "الأدمن الرئيسي لسه ماداكش أي صلاحية.",
+  caShow: "إظهار المسابقة للطلاب", caShowYes: "ظاهرة. كل طالب بيشوف نتايج فريقه بس.", caShowNo: "مخفية. بيشوفها الأدمن اللي معاه صلاحية بس.", caRank: "الفرق والنتايج", caQuizzes: "الكويزات", caView: "عرض", caCopy: "انسخه لنادي", caCopied: "اختار النادي وبعدها احفظ. نسخة المسابقة هتفضل زي ما هي.", caNoTeams: "لسه مفيش نتايج. افتح التطبيق القديم، ومن الإدارة ← المسابقة دوس على زرار التنزيل، وبعدها اختار الملف هنا.", caImport: "اختار ملف النتايج (CSV)", caReplace: "غيّر ملف النتايج", caImported: "اتضاف {n} فريق ✓", caBad: "ده مش ملف النتايج بتاع التطبيق القديم.", caAsk: "تبدّل الـ {n} فريق الموجودين دلوقتي؟", caNoteAdmin: "أرقام التليفونات اللي في الملف مش بتتحفظ.", caNoTeam: "مالقيناش فريق لحسابك. لو كنت في فريق، كلّم الأدمن الرئيسي.", caLink: "انقل حسابك القديم الأول (من صفحة حسابي) عشان نعرف فريقك.", caOver: "المسابقة خلصت. شكرًا لكل الفرق 👏", caPlace: "المركز {n} من {m}",
+  gateLogin: "سجّل دخولك بالإيميل عشان تكمل. طلاب ستيم أسيوط: بإيميل المدرسة.", email: "الإيميل", regEmailNote: "طلاب ستيم أسيوط لازم يستخدموا إيميل المدرسة (@stemassiut.moe.edu.eg). ستيم تانية: إيميل مدرستك. أي حد تاني: أي إيميل. هنبعتلك عليه كود.",
   newPassword8: "كلمة سر جديدة (8 حروف أو أكتر)", accountNote: "نتايجك محدش يشوفها غيرك وأدمن النادي.", cfTitle: "أكّد إيميلك", cfResent: "بعتنا كود جديد.", studentAt: "طالب في {s}", visitor: "زائر", visitors: "الزوار", lkAdmin: "ربط حساب قديم", oldTab: "لسه ما انتقلوش", oldNote: "أصحاب الحسابات القديمة اللي لسه ماعملوش حساب جديد ونقلوا القديم. الأدمن الأول.", err_upload_setup: "رفع الملفات لسه ماتجهّزش. حط لينك Drive دلوقتي.", lkAdminAsk: "اتأكد إن الحساب القديم بتاعه فعلًا، لأن صلاحيات الأدمن بتتنقل معاه.\nاسم المستخدم القديم لـ:", lkAdminDone: "اتربط ✓", err_link_not_found: "مفيش حساب قديم بالاسم ده.", err_link_no_confirmed_student: "لطلاب المدرسة اللي أكدوا إيميلهم بس.", err_is_super: "شيل صلاحية الأدمن الرئيسي الأول.", delNote: "حسابك ونتايجك ورسايلك هيتمسحوا نهائي.", confirmDelete: "تمسح الحساب ده بنتايجه ورسايله؟", searchUsers: "ابحث بالاسم أو الإيميل",
   fpIntro: "اكتب إيميل حسابك، وهنبعتلك عليه كود.", fpEmailLbl: "الإيميل", fpSent: "بعتنا كود على", fpAdmin: "الكود ماوصلش؟ بص في الـ Junk أو الـ Spam الأول، وبعدها كلّم الأدمن.",
   fpNoEmail: "", lkTitle: "عندك حساب في التطبيق القديم؟", lkNote: "اكتب بياناته مرة واحدة، واسمك وصفك وصلاحياتك هتتنقل هنا.", lkUser: "اسم المستخدم القديم", lkPass: "كلمة السر القديمة", lkBtn: "انقل حسابي", lkDone: "حسابك القديم اتنقل ✓",
@@ -224,15 +228,13 @@ const COMP_GRADE = "10"; // the competition is for Grade 10 only, in teams; only
 const compForMe = () => isAdmin() || !S.user || String(S.user.grade) === COMP_GRADE;
 let compMe = { state: "idle", team: null, leader: false, done: [], err: "" };
 async function loadCompMe() {
-  if (!CFG.API_URL || !S.user || isAdmin()) return;
-  compMe = { ...compMe, state: compMe.state === "ok" ? "ok" : "loading" }; if (S.tab === "comp") render(true);
+  if (!S.user || isAdmin() || !S.comp?.on) return;
   try {
-    const r = await api("compMe", { token: S.user.token });
+    const r = await api("compMine");
     if (r.error === "auth") { signOut(); return; }
-    if (r.ok) { if (r.comp) { S.comp = r.comp; S.compAt = Date.now(); } compMe = { ...compFrom(r), mode: compMe.mode, q: compMe.q, draft: compMe.draft }; if (r.grade && r.grade !== S.user.grade) setUser({ ...S.user, grade: r.grade }); }
-    else compMe = { ...compMe, state: "error" };
-  } catch { compMe = { ...compMe, state: "error" }; }
-  if (S.tab === "comp" || S.tab === "welcome") render(true);
+    compMe = r.ok ? { state: "ok", team: r.team } : { state: "error" };
+  } catch { compMe = { ...compMe, state: compMe.state === "ok" ? "ok" : "error" }; }
+  if (S.tab === "comp") render(true);
 }
 // create a team / ask to join one / cancel the request / (leader) accept or decline a request
 async function compAct(action, data, okMsg) {
@@ -315,7 +317,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const safeUrl = (u) => (/^https?:\/\//i.test(u) ? u : "#");
 
 // ---- CSV ----
-function parseCsv(text) {
+function csvRows(text) {
   const rows = []; let row = [], f = "", q = false;
   text = text.replace(/^﻿/, "");
   for (let i = 0; i < text.length; i++) {
@@ -327,6 +329,10 @@ function parseCsv(text) {
     else f += c;
   }
   if (f !== "" || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
+function parseCsv(text) {
+  const rows = csvRows(text);
   if (!rows.length) return [];
   const head = rows[0].map((h) => h.trim().toLowerCase());
   return rows.slice(1).filter((r) => r.some((x) => x.trim())).map((r) => Object.fromEntries(head.map((h, i) => [h, (r[i] ?? "").trim()])));
@@ -969,6 +975,9 @@ function jointScreen() {
 // ---- admin (club admins manage their own club, the main admin manages everything) ----
 const isAdmin = () => !!(S.user && S.user.role && (S.user.role.super || roleClubs().length));
 const isSuper = () => !!(S.user && S.user.role && S.user.role.super);
+// What an admin may do, chosen by the main admin on the Team screen (the main admin can do everything)
+const PERMS = ["content", "quizzes", "results", "messages", "comp"];
+const can = (p) => isAdmin() && (isSuper() || (S.user.role.perms || PERMS.filter((x) => x !== "comp")).includes(p));
 const myClubs = () => (isSuper() ? CLUB_LIST.map((c) => c.id) : roleClubs());
 // A club admin manages an item only if EVERY club on it is theirs. Shared items are the main admin's (club admins send a request).
 const canManage = (x) => isAdmin() && (isSuper() || (x.clubs.length > 0 && !x.clubs.includes("*") && x.clubs.every((c) => (S.user.role.clubs || []).includes(c))));
@@ -1387,9 +1396,10 @@ async function admSaveRole() {
   const A = S.adm, e = A.roleEdit;
   if (!e) return;
   const role = e.super ? "super" : e.clubs.join("+");
+  if (role && !e.super && !e.perms.length) { toast(t("err_need_perm"), 3500); return; }
   try {
-    const r = await api("adminSetRole", { token: S.user.token, username: e.username, role });
-    if (r.ok) { const u = A.users.list.find((x) => x.username === e.username); if (u) u.role = role; A.roleEdit = null; toast(t("roleSaved"), 2000); render(true); return; }
+    const r = await api("adminSetRole", { token: S.user.token, username: e.username, role, perms: e.perms });
+    if (r.ok) { const u = A.users.list.find((x) => x.username === e.username); if (u) { u.role = role; u.perms = e.super ? PERMS : role ? [...e.perms] : []; } A.roleEdit = null; toast(t("roleSaved"), 2000); render(true); return; }
     if (r.error === "auth") { signOut(); return; }
     toast(admErr(r), 3000);
   } catch { toast(t("err_generic"), 3000); }
@@ -1501,7 +1511,7 @@ function reqTile(rq, canDecide) {
   return `<div class="lo" style="padding:14px;display:flex;flex-direction:column;gap:8px">
     <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap"><b dir="auto">${esc(it.title || "")}</b><span class="badge ${rq.status === "approved" ? "ok" : rq.status === "rejected" ? "no" : ""}">${reqStatus(rq.status)}</span></div>
     <span dir="auto" style="font-size:13px;color:var(--muted)">${esc(meta)}</span>
-    ${canDecide ? `<span style="font-size:13px;color:var(--muted)">${t("by")}: ${esc(rq.byName)} (@${esc(rq.by)})</span>` : ""}
+    ${canDecide ? `<span style="font-size:13px;color:var(--muted)">${t("by")}: ${esc(rq.byName)}${rq.by ? ` (@${esc(rq.by)})` : ""}</span>${rq.item?.url ? `<button class="mini" style="align-self:flex-start" data-view="${esc(rq.item.url)}" data-title="${esc(it.title || "")}">${t("caView")}</button>` : ""}` : ""}
     ${rq.note ? `<div dir="auto" style="font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere">${esc(rq.note)}</div>` : ""}
     ${canDecide && rq.status === "pending" ? `<div class="row-actions"><button class="mini primary" data-adm="decide" data-id="${esc(rq.id)}" data-ok="1">${t("approve")}</button><button class="mini danger" data-adm="decide" data-id="${esc(rq.id)}" data-ok="0">${t("reject")}</button></div>` : ""}</div>`;
 }
@@ -1510,33 +1520,78 @@ function admRequests() {
   return list.map((r) => reqTile(r, true)).join("") || `<p class="note">${t("noRequests")}</p>`;
 }
 
-function admComp() {
-  const A = S.adm, c = S.comp || {}, list = compQuizzes();
-  if (!A.tlist) setTimeout(teamCountLoad, 0);
-  const btn = (act, id, label, cls) => `<button class="mini${cls ? " " + cls : ""}" data-adm="${act}" data-kind="quiz" data-id="${esc(id)}">${label}</button>`;
-  const row = (q) => `<div class="card" style="flex-wrap:wrap"><div class="grow" style="flex:1 1 200px"><b dir="auto">${esc(q.title)}</b><span>${q.count} ${t("questionsWord")}${q.minutes && !(+(S.comp?.roundMin || {})[q.round || 1]) ? ` · ⏱ ${q.minutes} ${t("minWord")}` : ""}${q.elective ? ` · 🌐 ${t("elecShort")}` : ""}${q.locked ? " · 🔒 " + t("qLocked") : ""}</span></div><div class="row-actions">${`<button class="mini${q.locked ? " lock-on" : ""}" data-adm="qlock" data-id="${esc(q.qid)}" aria-pressed="${q.locked}">${q.locked ? "🔓 " + t("qUnlock") : "🔒 " + t("qLock")}</button>`}${btn("qedit", q.qid, t("edit"))}${btn("qres", q.qid, t("results"))}${btn("del", q.qid, t("del"), "danger")}</div></div>`;
-  return `${A.tlist ? `<h2 style="margin-top:4px">👥 ${t("tsTitle")}</h2>${teamStatsBox(A.tlist)}` : ""}<div class="card comp-set"><div class="grow"><b>${t("compOnLbl")}</b><span>${c.on ? t("compOnYes") : t("compOnNo")}</span></div><button class="switch-btn${c.on ? " on" : ""}" data-adm="comp-on" role="switch" aria-checked="${!!c.on}" aria-label="${t("compOnLbl")}"></button></div>
-  <div class="card comp-set"><div class="grow"><b>📢 ${t("pubLbl")}</b><span>${c.publish ? t("pubYes") : t("pubNo")}</span></div><button class="switch-btn${c.publish ? " on" : ""}" data-adm="comp-pub" role="switch" aria-checked="${!!c.publish}" aria-label="${t("pubLbl")}"></button></div>
-  <button class="btn ghost" data-adm="comp-dl" style="margin:0 0 6px"${A.dlBusy ? " disabled" : ""}>⬇️ ${A.dlBusy ? t("dlBusy") : t("dlBtn")}</button>
-  <form id="comp-form" class="form" style="margin-top:4px">
-    <label for="cp-name">${t("compNameLbl")}</label><input id="cp-name" name="name" value="${esc(c.name || "STEM Challenge")}" maxlength="60" dir="auto">
-    <label for="cp-closes">${t("compClosesLbl")}</label><input id="cp-closes" name="closes" type="date" value="${esc(c.closes || "")}">
-    <p class="note" style="text-align:start;padding:0;margin:0">${t("compClosesHint")}</p>
-    <label for="cp-form">${t("compFormLbl")}</label><input id="cp-form" name="form" type="url" dir="ltr" value="${esc(c.form || "")}" placeholder="https://forms.cloud.microsoft/r/…">
-    <p class="note" style="text-align:start;padding:0;margin:0">${t("compFormHint")}</p>
-    <button class="btn ghost" type="submit"${A.compBusy ? " disabled" : ""}>${A.compBusy ? t("saving") : t("save")}</button></form>
-  <div class="grid"><button class="btn gold" data-adm="crank" style="margin:0">🏆 ${t("compRanking")}</button><button class="btn ghost" data-adm="cteams" style="margin:0">👥 ${t("teamsBtn")}${A.tlist ? ` (${new Intl.NumberFormat(locale()).format(A.tlist.length)})` : ""}</button></div>
-  <p class="note" style="text-align:start;padding:0">${t("roundsHint")}</p>
-  ${[1, 2, 3].map((n) => { const shown = (c.rounds || [1]).includes(n), qs = list.filter((q) => (q.round || 1) === n), rm = +(c.roundMin || {})[n] || 0;
-    return `<div class="round-box${shown ? " shown" : ""}"><div class="round-head"><div class="grow"><b>${t("roundN").replace("{n}", n)}</b><span>${shown ? t("roundShown") : t("roundHidden")}</span></div><button class="switch-btn${shown ? " on" : ""}" data-adm="round-show" data-v="${n}" role="switch" aria-checked="${shown}" aria-label="${esc(t("roundShowLbl").replace("{n}", n))}"></button></div>
-    ${(() => { const r = roundRun(n), st = r.state, nf2 = new Intl.NumberFormat(locale());
-      const info = st === "wait" ? t("runWait") : st === "ended" ? t("runEnded") : r.left !== null && r.left !== undefined ? t("runLive").replace("{m}", nf2.format(Math.ceil(r.left / 60))) : t("runLiveNoEnd");
-      return `<div class="run-box ${st}"><span class="grow">${info}</span>${st === "live" ? `<button class="mini danger" data-adm="round-run" data-act="end" data-v="${n}"${A.compBusy ? " disabled" : ""}>⏹ ${t("runEnd")}</button>` : `<button class="mini primary" data-adm="round-run" data-act="start" data-v="${n}"${A.compBusy ? " disabled" : ""}>▶ ${t(st === "ended" ? "runAgain" : "runStart")}</button>`}</div>`; })()}
-    <div class="round-time"><label for="rmin-${n}">⏱ ${t("roundMinLbl")}</label><div class="rt-row"><input id="rmin-${n}" data-rmin="${n}" type="number" inputmode="numeric" min="0" max="300" value="${rm || ""}" placeholder="—"><span>${t("minWord")}</span><button class="mini primary" data-adm="round-min" data-v="${n}"${A.compBusy ? " disabled" : ""}>${t("save")}</button></div>
-      <small>${rm ? t("roundMinOn").replaceAll("{m}", rm) : t("roundMinOff")}</small></div>
-    ${qs.map(row).join("") || `<p class="note" style="padding:4px 0">${t("nothingYet")}</p>`}
-    <button class="btn ghost" data-adm="add" data-kind="quiz" data-cround="${n}" style="margin:0">${t("roundAddQuiz").replace("{n}", n)}</button></div>`; }).join("")}
-  <p class="note" style="text-align:start;padding:0">${t("compAdminNote")}</p>`;
+// The results file the old app downloads: 10 fixed columns, then one column per quiz. Read by position, so both languages work.
+function archiveRows(text) {
+  const rows = csvRows(text), un = (v) => String(v ?? "").replace(/^="?|"(?=\s*\*?\s*$)/g, "").trim(), num = (v) => Number(un(v)) || 0;
+  const head = (rows[0] || []).map((h) => h.trim()), netMax = Number(/\/\s*(\d+(?:\.\d+)?)\s*$/.exec(head[6] || "")?.[1]) || 0;
+  if (head.length < 11) return null;
+  const teams = rows.slice(1).filter((x) => (x[1] || "").trim()).map((x) => ({ team: x[1].trim().slice(0, 80), lang: x[2]?.trim() || "", leader: x[3]?.trim() || "", members: (x[4] || "").split(" / ").map((m) => m.trim()).filter(Boolean),
+    net: num(x[6]), netMax: netMax || num(x[8]), points: num(x[7]), max: num(x[8]), // column 5 holds phone numbers: left out on purpose
+    results: head.slice(10).map((quiz, i) => { const m = /(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/.exec(un(x[10 + i])); return m ? { quiz, score: +m[1], total: +m[2] } : null; }).filter(Boolean) }));
+  return teams.length && teams.some((x) => x.results.length) ? teams : null;
+}
+async function archiveLoad() {
+  const A = S.adm; A.arch = { state: "loading", teams: [], quizzes: [], by: A.arch?.by || "net" };
+  try {
+    const r = await api("compAdmin");
+    if (r.error === "auth") { signOut(); return; }
+    A.arch = { ...A.arch, ...(r.ok ? { state: "ok", teams: r.teams, quizzes: r.quizzes } : { state: "error" }) };
+    if (r.error === "forbidden") refreshMe();
+  } catch { A.arch.state = "error"; }
+  render(true);
+}
+async function archiveSet(data) {
+  try {
+    const r = await api("compSet", data);
+    if (r.ok) { S.comp = r.comp; toast(t("saved"), 1800); }
+    else if (r.error === "auth") { signOut(); return; }
+    else toast(admErr(r), 3000);
+  } catch { toast(t("err_generic"), 3000); }
+  render(true);
+}
+async function archiveImport(file) {
+  if (!file) return;
+  try {
+    const teams = archiveRows(await file.text()), had = S.adm.arch?.teams.length || 0;
+    if (!teams) { toast(t("caBad"), 3500); return; }
+    if (had && !confirm(t("caAsk").replace("{n}", had))) return;
+    const r = await api("compImport", { teams });
+    if (r.ok) { toast(t("caImported").replace("{n}", r.count), 3000); archiveLoad(); }
+    else if (r.error === "auth") signOut();
+    else toast(admErr(r), 3000);
+  } catch { toast(t("err_generic"), 3000); }
+}
+// Shows one competition quiz with its answers, or opens a copy of it in the quiz editor for a club
+async function archiveQuiz(id, copy) {
+  const A = S.adm;
+  try {
+    const r = await api("adminQuizGet", { id });
+    if (r.error === "auth") { signOut(); return; }
+    if (!r.ok) { toast(admErr(r), 3000); return; }
+    if (!copy) { A.archQ = r.quiz; render(); return; }
+    if (quizDraft.offer("")) return;
+    const q = r.quiz; A.kind = "quiz"; A.editId = ""; A.req = false; A.err = "";
+    A.form = { round: "1", clubs: isSuper() ? [] : myClubs().slice(0, 1), title: q.title, lo: "", grades: ["all"], attempts: "0", minutes: "0", mode: "questions", url: "", shuffle: q.shuffle || "", optional: false, elective: false, questions: q.questions.map((x) => ({ ...newQ(qType(x)), ...x, options: [...(x.options || [])] })) };
+    render(); toast(t("caCopied"), 4500);
+  } catch { toast(t("err_generic"), 3000); }
+}
+const archiveScores = (x) => x.results.map((q) => `<div class="tres-row"><div class="grow"><b dir="auto">${esc(q.quiz)}</b></div><span class="badge ok"><bdi dir="ltr">${q.score}/${q.total}</bdi></span></div>`).join("");
+function admArchive() {
+  const A = S.adm, R = A.arch, nf = new Intl.NumberFormat(locale());
+  if (!R) { setTimeout(archiveLoad, 0); return skel(); }
+  if (R.state === "loading") return skel();
+  if (R.state === "error") return `<div class="warn">${t("supportErr")}</div><button class="btn ghost" data-adm="arch-load">↻ ${t("refresh")}</button>`;
+  if (A.archQ) return `<button class="btn ghost" data-adm="arch-close" style="margin:0">${t("back")}</button><h2 dir="auto">${esc(A.archQ.title)}</h2>${A.archQ.questions.map((q, i) => `<div class="lo" style="padding:14px;display:flex;flex-direction:column;gap:6px"><b dir="auto" style="white-space:pre-wrap">${nf.format(i + 1)}. ${esc(q.q)}</b>${q.img ? `<img src="${esc(qImg(q.img, 800))}" alt="" loading="lazy" style="max-width:100%;border-radius:10px">` : ""}${(q.options || []).map((o, j) => `<span dir="auto" style="font-size:14px${j === q.correct ? ";font-weight:700" : ";color:var(--muted)"}">${j === q.correct ? "✓ " : ""}${esc(o)}</span>`).join("")}</div>`).join("")}`;
+  const net = R.by !== "total", val = (x) => +(net ? x.net : x.points), list = [...R.teams].sort((a, b) => val(b) - val(a) || a.team.localeCompare(b.team));
+  const row = (x) => { const place = 1 + list.filter((y) => val(y) > val(x)).length, key = "ar-" + x.team, open = !!S.open[key];
+    return `<button class="card rank${place <= 3 ? " top" : ""}" data-lo="${esc(key)}" data-open="${open ? "1" : "0"}" aria-expanded="${open}"><span class="rk">${["🥇", "🥈", "🥉"][place - 1] || nf.format(place)}</span><div class="grow"><b dir="auto">${esc(x.team)}</b><span dir="auto">${x.leader ? "⭐ " + esc(x.leader) : ""}${x.lang ? " · " + esc(x.lang) : ""}</span></div><div class="pts-box"><b class="pts" dir="ltr">${nf.format(val(x))}<small>/${nf.format(net ? x.net_max : x.max)}</small></b></div></button>
+      ${open ? `<div class="my-res"><span dir="auto" style="font-size:13px;color:var(--muted)">${x.members.map(esc).join(" · ")}</span>${archiveScores(x)}</div>` : ""}`; };
+  const pick = isSuper() ? `<label class="btn ghost filebtn" for="arch-file" style="margin:8px 0">📄 ${t(R.teams.length ? "caReplace" : "caImport")}</label><input id="arch-file" class="vh" type="file" accept=".csv,text/csv" data-arch-file><p class="note" style="text-align:start;padding:0">${t("caNoteAdmin")}</p>` : "";
+  return `${isSuper() ? `<div class="card comp-set"><div class="grow"><b>${t("caShow")}</b><span>${t(S.comp?.on ? "caShowYes" : "caShowNo")}</span></div><button class="switch-btn${S.comp?.on ? " on" : ""}" data-adm="arch-show" role="switch" aria-checked="${!!S.comp?.on}" aria-label="${t("caShow")}"></button></div>` : ""}
+  <h2>🏆 ${t("caRank")}${R.teams.length ? ` (${nf.format(R.teams.length)})` : ""}</h2>
+  ${R.teams.length ? `<div class="seg" role="group"><button data-adm="arch-by" data-v="net" class="${net ? "on" : ""}">${t("rankNet")}</button><button data-adm="arch-by" data-v="total" class="${net ? "" : "on"}">${t("rankTotal")}</button></div>${list.map(row).join("")}` : `<p class="note" style="text-align:start;padding:0">${isSuper() ? t("caNoTeams") : t("nothingYet")}</p>`}${pick}
+  <h2>📝 ${t("caQuizzes")} (${nf.format(R.quizzes.length)})</h2>
+  ${R.quizzes.map((q) => `<div class="card" style="flex-wrap:wrap"><div class="grow" style="flex:1 1 150px"><b dir="auto">${esc(q.title)}</b><span>${q.count} ${t("questionsWord")}${q.elective ? " · 🌐 " + t("elecShort") : ""}</span></div><div class="row-actions"><button class="mini" data-adm="arch-q" data-id="${esc(q.id)}">${t("caView")}</button>${can("quizzes") ? `<button class="mini" data-adm="arch-copy" data-id="${esc(q.id)}">${t("caCopy")}</button>` : ""}</div></div>`).join("") || `<p class="note">${t("nothingYet")}</p>`}`;
 }
 async function compSet(data) {
   const A = S.adm; A.compBusy = true; render(true);
@@ -1818,20 +1873,20 @@ function admContent() {
   const btn = (act, kind, id, label, cls) => `<button class="mini${cls ? " " + cls : ""}" data-adm="${act}" data-kind="${kind}" data-id="${esc(id)}">${label}</button>`;
   const evRow = (e) => `<div class="card" style="flex-wrap:wrap"><div class="grow"><b dir="auto">${esc(e.title)}</b><span dir="auto">${esc([shortDate(e.date), e.time, clubsLabel(e), gradesLabel(e)].filter(Boolean).join(" · "))}</span></div><div class="row-actions">${btn("edit", "event", e.id, t("edit"))}${btn("del", "event", e.id, t("del"), "danger")}</div></div>`;
   const resRow = (r) => `<div class="card" style="flex-wrap:wrap"><div class="grow" style="flex:1 1 150px"><b dir="auto">${esc(r.title)}</b><span dir="auto">${esc([t(TYPE_KEY[r.type] || "refs"), clubsLabel(r), gradesLabel(r), shortDate(r.date)].filter(Boolean).join(" · "))}</span></div><div class="row-actions">${btn("opens", "resource", r.id, `${t("opens")}${A.ocnt[r.id] ? " · " + A.ocnt[r.id].n : ""}`)}${btn("edit", "resource", r.id, t("edit"))}${btn("del", "resource", r.id, t("del"), "danger")}</div></div>`;
-  const qzRow = (q) => `<div class="card" style="flex-wrap:wrap"><div class="grow" style="flex:1 1 200px"><b dir="auto">${esc(q.title)}</b><span dir="auto">${esc([`${q.count} ${t("questionsWord")}`, clubsLabel(q), gradesLabel(q), q.locked ? "🔒 " + t("qLocked") : ""].filter(Boolean).join(" · "))}</span></div><div class="row-actions">${`<button class="mini${q.locked ? " lock-on" : ""}" data-adm="qlock" data-id="${esc(q.qid)}" aria-pressed="${q.locked}">${q.locked ? "🔓 " + t("qUnlock") : "🔒 " + t("qLock")}</button>`}${btn("qedit", "quiz", q.qid, t("edit"))}${btn("qres", "quiz", q.qid, t("results"))}${btn("del", "quiz", q.qid, t("del"), "danger")}</div></div>`;
+  const qzRow = (q) => `<div class="card" style="flex-wrap:wrap"><div class="grow" style="flex:1 1 200px"><b dir="auto">${esc(q.title)}</b><span dir="auto">${esc([`${q.count} ${t("questionsWord")}`, clubsLabel(q), gradesLabel(q), q.locked ? "🔒 " + t("qLocked") : ""].filter(Boolean).join(" · "))}</span></div><div class="row-actions">${!can("quizzes") ? "" : `<button class="mini${q.locked ? " lock-on" : ""}" data-adm="qlock" data-id="${esc(q.qid)}" aria-pressed="${q.locked}">${q.locked ? "🔓 " + t("qUnlock") : "🔒 " + t("qLock")}</button>`}${can("quizzes") ? btn("qedit", "quiz", q.qid, t("edit")) : ""}${can("results") ? btn("qres", "quiz", q.qid, t("results")) : ""}${can("quizzes") ? btn("del", "quiz", q.qid, t("del"), "danger") : ""}</div></div>`;
   const shared = isSuper() ? "" : `<h2>${t("reqTitle")}</h2><p class="note" style="text-align:start;padding:0">${t("reqHint")}</p>
     <div class="grid"><button class="btn ghost" data-adm="add" data-kind="event" data-req="1" style="margin:0">${t("reqEvent")}</button><button class="btn ghost" data-adm="add" data-kind="resource" data-req="1" style="margin:0">${t("reqMat")}</button></div>
     ${A.reqs.length ? `<h2>${t("myRequests")}</h2>${A.reqs.map((r) => reqTile(r, false)).join("")}` : ""}`;
   return `${legacy ? `<div class="warn">${t("legacyNote")}</div>` : ""}
-  <div class="adm-add"><button class="btn" data-adm="add" data-kind="event">${t("addEvent")}</button><button class="btn" data-adm="add" data-kind="resource">${t("addResource")}</button><button class="btn" data-adm="add" data-kind="quiz">${t("addQuiz")}</button></div>
-  <h2>${t("evSection")}</h2>${evs.map(evRow).join("") || `<p class="note">${t("nothingYet")}</p>`}
-  <h2>${t("resSection")}</h2>${res.map(resRow).join("") || `<p class="note">${t("nothingYet")}</p>`}
-  <h2>${t("qSection")}</h2>${qzs.map(qzRow).join("") || `<p class="note">${t("nothingYet")}</p>`}
-  ${shared}`;
+  <div class="adm-add">${can("content") ? `<button class="btn" data-adm="add" data-kind="event">${t("addEvent")}</button><button class="btn" data-adm="add" data-kind="resource">${t("addResource")}</button>` : ""}${can("quizzes") ? `<button class="btn" data-adm="add" data-kind="quiz">${t("addQuiz")}</button>` : ""}</div>
+  ${can("content") ? `<h2>${t("evSection")}</h2>${evs.map(evRow).join("") || `<p class="note">${t("nothingYet")}</p>`}
+  <h2>${t("resSection")}</h2>${res.map(resRow).join("") || `<p class="note">${t("nothingYet")}</p>`}` : ""}
+  ${can("quizzes") || can("results") ? `<h2>${t("qSection")}</h2>${qzs.map(qzRow).join("") || `<p class="note">${t("nothingYet")}</p>`}` : ""}
+  ${can("content") ? shared : ""}`;
 }
 function opensScreen() {
   const R = S.adm.opens;
-  const rows = R.list.map((x) => { const d = new Date(x.when); return `<div class="card"><div class="grow"><b dir="auto">${esc(x.name)}</b><span dir="ltr">@${esc(x.username)}${x.grade ? " · G" + esc(x.grade) : ""}${!isNaN(d) ? " · " + esc(new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(d)) : ""}</span></div>${x.times > 1 ? `<span class="badge" dir="ltr">×${x.times}</span>` : ""}</div>`; }).join("");
+  const rows = R.list.map((x) => { const d = new Date(x.when); return `<div class="card"><div class="grow"><b dir="auto">${esc(x.name)}</b><span dir="auto">${esc(x.kind === "visitor" ? x.school || t("visitor") : x.username ? "@" + x.username : x.school)}${x.grade ? " · G" + esc(x.grade) : ""}${!isNaN(d) ? " · " + esc(new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(d)) : ""}</span></div>${x.times > 1 ? `<span class="badge" dir="ltr">×${x.times}</span>` : ""}</div>`; }).join("");
   const sum = R.state === "ok" ? `<p class="note" style="text-align:start;padding:0">${t("opensSum").replace("{n}", R.total).replace("{p}", R.people)}</p>` : "";
   return `<button class="btn ghost" data-adm="opens-close" style="margin:0">${t("back")}</button><h2 dir="auto">${esc(R.title)}</h2>${sum}${R.state === "loading" ? `${skel()}` : R.state === "error" ? `<div class="warn">${t("supportErr")}</div>` : rows || `<p class="note">${t("noOpens")}</p>`}`;
 }
@@ -1922,11 +1977,8 @@ function userScreen() {
   const u = V.user, r = parseRoleStr(u.role), when = (iso) => joinedAt(iso);
   const row = (k, v) => v ? `<div class="uv-row"><span>${k}</span><b dir="auto">${v}</b></div>` : "";
   const res = V.results.map((x) => { const c = x.club.split(/[+,]/)[0], comp = c === COMP; return `<div class="card"><span class="ico" aria-hidden="true">${comp ? "🏆" : "📝"}</span><div class="grow"><b dir="auto">${esc(x.quiz)}</b><span>${esc(comp ? t("compWord") : clubInfo(c) ? t(c) : c)} · ${esc(when(x.when))}${x.status === "timed_out" ? " · " + t("qaLate") : ""}${x.pending ? " · " + t("qaToMark").replace("{n}", x.pending) : ""}</span></div><span class="badge${x.status === "cancelled" ? " no" : ""}" dir="ltr">${x.status === "cancelled" ? t("qzCancelled") : esc(x.score)}</span></div>`; }).join("");
-  // Whether the competition card shows on this student's phone, and if not, why
-  const isStu = !(r.super || r.clubs.length);
-  const compLine = !isStu ? "" : String(u.grade) !== COMP_GRADE ? "❌ " + t("uvCompGrade") : !S.comp?.on ? "❌ " + t("uvCompOff") : "✅ " + t("uvCompYes");
   return `${back}<div class="hero"><small>${t("viewAccount")}</small><b dir="auto">${esc(u.name)}</b><span>${esc(u.kind === "visitor" && !u.school ? t("visitor") : t("studentAt").replace("{s}", u.school))}</span></div>
-  <div class="lo uv">${row(t("roleLbl"), esc(r.super || r.clubs.length ? roleLabel(r) : u.kind === "visitor" ? t("visitor") : t("student")))}${row(t("lkUser"), esc(u.oldUser || ""))}${row(t("gradeWord"), u.grade ? esc(gradeName(u.grade)) : "—")}${row("🏆 " + esc(S.comp?.name || "STEM Challenge"), compLine)}${row(t("fpEmailLbl"), u.email ? `<span dir="ltr">${esc(u.email)}</span>` : "—")}${row(t("joinedOn"), esc(when(u.created)) || "—")}${V.team ? row(t("teamName"), esc(V.team.name) + (V.team.leader ? " ⭐" : V.team.pending ? " (" + t("reqWaitTitle") + ")" : "")) : ""}</div>
+  <div class="lo uv">${row(t("roleLbl"), esc(r.super || r.clubs.length ? roleLabel(r) : u.kind === "visitor" ? t("visitor") : t("student")))}${row(t("lkUser"), esc(u.oldUser || ""))}${row(t("gradeWord"), u.grade ? esc(gradeName(u.grade)) : "—")}${row(t("fpEmailLbl"), u.email ? `<span dir="ltr">${esc(u.email)}</span>` : "—")}${row(t("joinedOn"), esc(when(u.created)) || "—")}${V.team ? row(t("teamName"), esc(V.team.name) + (V.team.leader ? " ⭐" : V.team.pending ? " (" + t("reqWaitTitle") + ")" : "")) : ""}</div>
   <h2>${t("uvResults")} (${V.results.length})</h2>${res || `<p class="note">${t("noAttempts")}</p>`}`;
 }
 function admTeam() {
@@ -1949,11 +2001,12 @@ function admTeam() {
         <label class="chk"><input type="checkbox" data-arc="super"${e.super ? " checked" : ""}>${t("roleSuper")}</label>
         <div class="checks">${CLUB_LIST.map((c) => `<label class="chk"><input type="checkbox" data-arc="${esc(c.id)}"${e.clubs.includes(c.id) ? " checked" : ""}>${esc(t(c.id))}</label>`).join("")}</div>
         <p class="note" style="text-align:start;padding:0">${t("roleNote")}</p>
+        ${e.super ? "" : `<b style="font-size:14px">${t("permsTitle")}</b><div class="checks">${PERMS.map((p) => `<label class="chk"><input type="checkbox" data-aperm="${p}"${e.perms.includes(p) ? " checked" : ""}>${t("pm_" + p)}</label>`).join("")}</div>`}
         <div class="row-actions"><button class="mini primary" data-adm="role-save">${t("save")}</button><button class="mini" data-adm="role-cancel">${t("cancel")}</button></div></div>`;
     }
     const r = parseRoleStr(u.role), isMe = u.username === S.user.email;
     return `<div class="card" style="flex-wrap:wrap"><div class="grow" style="flex:1 1 100%;overflow-wrap:anywhere"><b dir="auto">${esc(u.name)}</b><span dir="ltr">${esc(u.username)}</span>${u.created ? `<span class="joined">${t("joinedOn")} ${esc(joinedAt(u.created))}</span>` : ""}</div>
-      <span class="badge">${esc(r.super || r.clubs.length ? roleLabel(r) : u.kind === "visitor" ? u.school || t("visitor") : t("student"))}</span>
+      <span class="badge">${esc(r.super || r.clubs.length ? roleLabel(r) : u.kind === "visitor" ? u.school || t("visitor") : t("student"))}</span>${r.clubs.length && !r.super ? `<small style="color:var(--muted);flex:1 1 60%">✓ ${(u.perms || []).map((p) => esc(t("pm_" + p))).join(" · ") || t("permsNone")}</small>` : ""}
       ${r.super || r.clubs.length ? "" : `<select data-ugrade="${esc(u.username)}" aria-label="${esc(t("setGrade"))}" style="min-height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0 8px"><option value=""${GRADES.includes(u.grade) ? "" : " selected"}>${esc(t("tNoGrade"))}</option>${GRADES.map((g) => `<option value="${esc(g)}"${u.grade === g ? " selected" : ""}>${esc(gradeName(g))}</option>`).join("")}</select>`}
       <button class="mini primary" data-adm="uview" data-u="${esc(u.username)}">👤 ${t("viewAccount")}</button>${isMe ? "" : `<button class="mini" data-adm="role-edit" data-u="${esc(u.username)}">${t("changeRole")}</button>${u.kind === "student" && !u.oldUser ? `<button class="mini" data-adm="link-old" data-u="${esc(u.username)}">${t("lkAdmin")}</button>` : ""}${/(^|\+)super$/.test(u.role || "") ? "" : `<button class="mini danger" data-adm="user-del" data-u="${esc(u.username)}">${t("deleteAcct")}</button>`}`}</div>`;
   };
@@ -2015,7 +2068,9 @@ function adminScreen() {
   if (A.qres) return qresScreen();
   if (A.opens) return opensScreen();
   if (A.form) return adminForm();
-  const secs = [["content", "adm_content"], ...(isSuper() ? [["requests", "adm_requests"]] : []), ["inbox", "adm_inbox"], ...(isSuper() ? [["team", "adm_team"], ["comp", "adm_comp"]] : [])];
+  const secs = [...(can("content") || can("quizzes") || can("results") ? [["content", "adm_content"]] : []), ...(isSuper() ? [["requests", "adm_requests"]] : []), ...(can("messages") ? [["inbox", "adm_inbox"]] : []),
+    ...(isSuper() ? [["team", "adm_team"]] : []), ...(can("comp") ? [["comp", "adm_comp"]] : [])];
+  if (secs.length && !secs.some(([k]) => k === A.sec)) A.sec = secs[0][0];
   const nm = S.adm.inbox.list.filter((m) => !m.reply).length;
   const count = (k) => (k === "inbox" ? nm : k === "requests" ? pendingReqs() : k === "team" ? JOINS.count : 0);
   const seg = `<div class="seg${secs.length > 4 ? " many" : ""}" role="group">${secs.map(([k, l]) => `<button data-adm="sec" data-v="${k}" class="${A.sec === k ? "on" : ""}">${t(l)}${count(k) ? ` (${count(k)})` : ""}</button>`).join("")}</div>`;
@@ -2025,7 +2080,8 @@ function adminScreen() {
   if (A.cimp) return compImportScreen();
   if (A.cteams) return compTeamsScreen();
   if (A.uview) return userScreen();
-  const body = A.sec === "comp" && isSuper() ? admComp() : A.sec === "inbox" ? admInbox() : A.sec === "requests" && isSuper() ? admRequests() : A.sec === "team" && isSuper() ? admTeam() : admContent();
+  if (!secs.length) return hero + `<p class="note">${t("noPerms")}</p>`;
+  const body = A.sec === "comp" ? admArchive() : A.sec === "inbox" ? admInbox() : A.sec === "requests" && isSuper() ? admRequests() : A.sec === "team" && isSuper() ? admTeam() : admContent();
   return hero + seg + body;
 }
 
@@ -2298,7 +2354,13 @@ document.addEventListener("click", (e) => {
   else if (d.adm === "q-img-del") { A.form.questions[qi].img = ""; render(true); }
   else if (d.adm === "opt-add") { A.form.questions[qi].options.push(""); render(true); }
   else if (d.adm === "opt-del") { const q = A.form.questions[qi]; q.options.splice(oj, 1); if (q.correct === oj) q.correct = 0; else if (q.correct > oj) q.correct -= 1; render(true); }
-  else if (d.adm === "role-edit") { const u = A.users.list.find((x) => x.username === d.u); if (u) { const r = parseRoleStr(u.role); A.roleEdit = { username: u.username, super: r.super, clubs: r.clubs.filter((c) => clubInfo(c)) }; render(true); } }
+  else if (d.adm === "role-edit") { const u = A.users.list.find((x) => x.username === d.u); if (u) { const r = parseRoleStr(u.role); A.roleEdit = { username: u.username, super: r.super, clubs: r.clubs.filter((c) => clubInfo(c)), perms: r.super || !r.clubs.length ? PERMS.filter((p) => p !== "comp") : [...(u.perms || [])] }; render(true); } }
+  else if (d.adm === "arch-load") { A.arch = null; render(true); }
+  else if (d.adm === "arch-by") { A.arch.by = d.v; render(true); }
+  else if (d.adm === "arch-show") archiveSet({ on: !S.comp?.on });
+  else if (d.adm === "arch-q") archiveQuiz(d.id);
+  else if (d.adm === "arch-copy") archiveQuiz(d.id, true);
+  else if (d.adm === "arch-close") { A.archQ = null; render(); }
   else if (d.adm === "role-save") admSaveRole();
   else if (d.adm === "pw-reset") admResetPw(d.u);
   else if (d.adm === "user-del") admDeleteUser(d.u);
@@ -2358,9 +2420,12 @@ document.addEventListener("change", async (e) => {
       if (g === "all" || cur.includes("all") || A.form.grades[0] === "all") render(true);
     } else A.form.grades = cur.filter((x) => x !== g);
   } else if (d.af === "type" && A.form) { A.form.type = el.value; render(true); }
+  else if (el.hasAttribute?.("data-arch-file")) { const f = el.files && el.files[0]; el.value = ""; archiveImport(f); }
   else if (el.hasAttribute?.("data-af-file")) admUpload(el.files && el.files[0]);
+  else if (d.aperm && A.roleEdit) A.roleEdit.perms = PERMS.filter((p) => (p === d.aperm ? el.checked : A.roleEdit.perms.includes(p)));
   else if (d.arc && A.roleEdit) {
     if (d.arc === "super") A.roleEdit.super = el.checked; else A.roleEdit.clubs = toggle(A.roleEdit.clubs, d.arc, el.checked);
+    if (d.arc === "super") { render(true); return; }
   } else if (d.xt !== undefined && A.xt) { A.xt[d.xt] = el.type === "checkbox" ? el.checked : el.value;
   } else if (d.elec !== undefined && A.form) { A.form.elective = el.checked;
   } else if (d.qopt !== undefined && A.form) { A.form.optional = d.qopt === "1";
@@ -2467,64 +2532,24 @@ function myResultsBox(m) {
     <div class="tstats">${m.place ? `<div class="tstat"><b>${m.place <= 3 ? ["🥇", "🥈", "🥉"][m.place - 1] : nf.format(m.place)}</b><span>${t("myPlace").replace("{n}", nf.format(m.teams))}</span></div>` : ""}<div class="tstat"><b dir="ltr">${nf.format(m.net)}<small>/${nf.format(m.maxNet)}</small></b><span>${t(elec ? "rankNet" : "rankTotal")}</span></div>${elec ? `<div class="tstat"><b dir="ltr">${nf.format(m.points)}<small>/${nf.format(m.max)}</small></b><span>${t("rankTotal")}</span></div>` : ""}</div>
     ${m.results.sort((a, b) => a.round - b.round).map((x) => `<div class="tres-row"><div class="grow"><b dir="auto">${esc(x.quiz)}</b><small>${t("roundN").replace("{n}", x.round)}${x.elective ? " · 🌐 " + t("elecShort") : ""}${x.pending ? " · " + t("myPending") : ""}</small></div><span class="badge ok">${sc(x.correct, x.total)}</span></div>`).join("") || `<p class="note">${t("tresNone")}</p>`}</div>`;
 }
-function compCard() {
-  if (!CFG.API_URL || !(S.comp?.on || isSuper()) || !compForMe()) return "";
-  const n = compQuizzes().length, open = compOpen();
-  const sub = !S.comp?.on ? t("compOffAdmin") : !open ? t("compClosed") : n ? t("compOpenN").replace("{n}", n) : t("compSoon");
-  return `<button class="comp-card" data-go="comp"><span class="comp-trophy" aria-hidden="true">🏆</span><span class="grow"><b dir="auto">${esc(S.comp?.name || "STEM Challenge")}</b><small>${sub}</small></span><span class="comp-go">${t(open ? "compJoin" : "compView")}</span></button>`;
+function compCard() { // only while the main admin shows the competition
+  if (!S.comp?.on || S.user?.kind === "visitor") return "";
+  return `<button class="comp-card" data-go="comp"><span class="comp-trophy" aria-hidden="true">🏆</span><span class="grow"><b dir="auto">${esc(S.comp.name)}</b><small>${t("myResTitle")}</small></span><span class="comp-go">${t("compView")}</span></button>`;
 }
 function compTeamList(list) {
   return list.map((x) => `<div class="card"><span class="ico comp-ico" aria-hidden="true">👥</span><div class="grow"><b dir="auto">${esc(x.name)}</b><span dir="auto">${x.leader ? "⭐ " + esc(x.leader) + " · " : ""}${t("teamMembersN").replace("{n}", x.size)}</span></div><button class="mini" data-comp="request" data-team="${esc(x.name)}"${compMe.busy ? " disabled" : ""}>${t("teamAsk")}</button></div>`).join("") || `<p class="note">${t(compMe.q ? "teamNoMatch" : "teamsNoneYet")}</p>`;
 }
 function compScreen() {
-  const c = S.comp || {}, open = compOpen(), list = recentFirst(compQuizzes());
-  // quizzes the main admin opened just for this team (they may be in a hidden round, so add them if missing)
-  Object.entries(compMe.grants || {}).forEach(([id, g]) => { if (!list.some((q) => q.qid === id)) list.push({ qid: id, title: g.title, round: g.round, count: g.count, native: true }); });
-  const grantLeft = (id) => { const g = compMe.grants?.[id]; if (!g) return 0; return Math.max(0, g.left - Math.floor((Date.now() - (compMe.grantsAt || Date.now())) / 1000)); };
-  const nf = new Intl.NumberFormat(locale());
-  const me = compMe, student = S.user && !isAdmin();
-  if (student && me.state === "idle") setTimeout(loadCompMe, 0);
-  const done = new Set(me.done || []);
-  const closes = c.closes ? new Intl.DateTimeFormat(locale(), { weekday: "short", day: "numeric", month: "short" }).format(new Date(c.closes + "T12:00:00")) : "";
-  const hero = `<div class="hero comp-hero"><small>${t("compWord")} · ${t("grade10")}</small><b dir="auto">${esc(c.name || "STEM Challenge")}</b><span>${!c.on ? t("compOffAdmin") : !open ? t("compClosed") : closes ? t("compCloses").replace("{d}", closes) : t("compBlurb")}</span><i aria-hidden="true">🏆</i></div>`;
-  if (!S.user) return hero + `<div class="warn" role="note">${t("compSignIn")}</div><button class="btn" data-go="account">${t("signIn")}</button>`;
-  if (student && !compForMe()) return hero + `<div class="warn" role="note">${t("compOnly10")}</div>`;
-  if (student && me.state !== "ok") return hero + (me.state === "error" ? `<div class="warn">${t("supportErr")}</div>` : skel());
-  const errBox = me.err ? `<div class="warn" role="alert">${esc(me.err)}</div>` : "";
-  // asked to join a team: waiting for its leader
-  if (student && !me.team && me.pending) return hero + `<div class="big-done" style="border-color:#C9CBD6"><div aria-hidden="true">⏳</div><b>${t("reqWaitTitle")}</b><span dir="auto">${t("reqWaitBody").replace("{t}", esc(me.pending.name)).replace("{l}", esc(me.pending.leader || "—"))}</span></div>${errBox}
-    <button class="btn ghost" data-comp="cancel"${me.busy ? " disabled" : ""}>${t("reqCancel")}</button>`;
-  // the competition uses an application form: teams are created by the admin from its answers (first name = leader)
-  if (student && !me.team && c.form) return hero + `<div class="big-done" style="border-color:#E0A82E"><div aria-hidden="true">📝</div><b>${t("applyTitle")}</b><span>${t("applyBody")}</span></div>
-    <button class="btn gold" data-view="${esc(c.form)}" data-title="${esc(c.name || "STEM Challenge")}">${t("applyBtn")}</button>
-    <p class="note">${t("applyAfter").replace("{u}", esc(S.user.username))}</p>`;
-  // no team yet: create one (and lead it) or find one to join
-  if (student && !me.team) {
-    const mode = me.mode || "join", q = (me.q || "").trim().toLowerCase();
-    const seg = `<div class="seg" role="group"><button data-comp="mode" data-v="join" class="${mode === "join" ? "on" : ""}">🔎 ${t("teamFind")}</button><button data-comp="mode" data-v="create" class="${mode === "create" ? "on" : ""}">⭐ ${t("teamCreate")}</button></div>`;
-    if (mode === "create") return hero + seg + `<p class="note" style="text-align:start;padding:0">${t("teamCreateHint")}</p>
-      <form id="team-form" class="form"><label for="tm-name">${t("teamName")}</label><input id="tm-name" name="team" required minlength="2" maxlength="40" dir="auto" placeholder="${esc(t("teamNamePh"))}" value="${esc(me.draft || "")}">
-      ${errBox}<button class="btn gold" type="submit"${me.busy ? " disabled" : ""}>${me.busy ? t("pleaseWait") : t("teamCreateBtn")}</button></form>`;
-    const found = (me.teams || []).filter((x) => !q || x.name.toLowerCase().includes(q) || (x.leader || "").toLowerCase().includes(q));
-    return hero + seg + `<p class="note" style="text-align:start;padding:0">${t("teamFindHint")}</p>
-      <input class="search" id="tm-q" type="search" placeholder="${esc(t("teamSearchPh"))}" value="${esc(me.q || "")}" dir="auto" data-tmq>${errBox}
-      <div id="tm-list">${compTeamList(found)}</div>`;
-  }
-  const team = me.team ? `<div class="card team-card"><span class="ico comp-ico" aria-hidden="true">👥</span><div class="grow"><b dir="auto">${esc(me.team.name)}</b><span dir="auto">${me.leader ? t("teamYouLead") : me.team.leader ? t("teamLeaderIs").replace("{n}", esc(me.team.leader)) : t("teamNoLeader")}</span><span dir="auto" class="tm-members">${me.team.members.map((m) => esc(m.name) + (m.leader ? " ⭐" : "")).join(" · ")}</span></div></div>` : "";
-  const tile = (q) => {
-    const sent = done.has(q.qid);
-    const meta = [`${nf.format(q.count)} ${t("questionsWord")}`, q.minutes && !(+(S.comp?.roundMin || {})[q.round || 1]) ? `${nf.format(q.minutes)} ${t("minWord")}` : ""].filter(Boolean).join(" · ");
-    const rs = roundRun(q.round || 1).state, wait = !isAdmin() && rs === "wait", over = !isAdmin() && rs === "ended";
-    const gl = isAdmin() ? 0 : grantLeft(q.qid);
-    const canStart = isAdmin() || (!!me.team && !sent && (gl > 0 || (open && !q.locked && rs === "live")));
-    const right = sent ? `<span class="badge ok">${me.doneBy?.[q.qid] ? t("tresSentBy").replace("{n}", esc(me.doneBy[q.qid])) : t("compSent")}</span>` : gl > 0 ? `<span class="btn" style="margin:0;padding:8px 14px;width:auto">${t("compStart")}</span>` : sent ? `<span class="badge ok">${me.doneBy?.[q.qid] ? t("tresSentBy").replace("{n}", esc(me.doneBy[q.qid])) : t("compSent")}</span>` : over ? `<span class="badge">🏁 ${t("roundOverShort")}</span>` : wait ? `<span class="badge">⏳ ${t("roundWaitShort")}</span>` : q.locked && !isAdmin() ? `<span class="badge lock">🔒 ${t("qLocked")}</span>` : !open && !isAdmin() ? `<span class="badge">${t("compClosedShort")}</span>`
-      : canStart ? `<span class="btn" style="margin:0;padding:8px 14px;width:auto">${t("compStart")}</span>` : `<span class="badge">${t(me.team ? "compClosedShort" : "teamJoinFirst")}</span>`;
-    return `<button class="card comp-q" ${canStart ? `data-qz="${esc(q.qid)}"` : "disabled"}><span class="ico comp-ico" aria-hidden="true">📝</span><div class="grow"><b dir="auto">${esc(q.title)}</b><span>${meta}${gl > 0 ? ` · <b class="grant">🔓 ${t("grantStu").replace("{m}", nf.format(Math.ceil(gl / 60)))}</b>` : ""}</span></div>${right}</button>`;
-  };
-  const reqs = student && me.leader && me.requests?.length ? `<h2>${t("reqTitleLead")} (${me.requests.length})</h2>${me.requests.map((x) => `<div class="card"><span class="ico comp-ico" aria-hidden="true">🙋</span><div class="grow"><b dir="auto">${esc(x.name)}</b><span dir="ltr">@${esc(x.username)}</span></div><div class="row-actions"><button class="mini" data-comp="accept" data-u="${esc(x.username)}"${me.busy ? " disabled" : ""}>✓ ${t("reqAccept")}</button><button class="mini danger" data-comp="decline" data-u="${esc(x.username)}"${me.busy ? " disabled" : ""}>${t("reqDecline")}</button></div></div>`).join("")}` : "";
-  return `${hero}${team}${student && me.mine ? myResultsBox(me.mine) : ""}${reqs}${student && me.team ? `<p class="note" style="text-align:start;padding:0">${t("teamMemberNote")}</p>` : ""}
-  ${[...new Set(list.map((q) => q.round || 1))].sort().map((n) => `<h2>${t("roundN").replace("{n}", n)}</h2>${roundClockNote(n)}${list.filter((q) => (q.round || 1) === n).map(tile).join("")}`).join("") || `<h2>${t("compQuizzes")}</h2><p class="note">${t("compNone")}</p>`}
-  <p class="note">${t("compPrivate")}</p>`;
+  const nf = new Intl.NumberFormat(locale()), me = compMe, x = me.team, back = `<button class="btn ghost" data-go="welcome">${t("back")}</button>`;
+  if (!S.comp?.on) return `<p class="note">${t("empty")}</p>${back}`;
+  const hero = `<div class="hero comp-hero"><small>${t("compWord")}</small><b dir="auto">${esc(S.comp.name)}</b><span>${t("caOver")}</span><i aria-hidden="true">🏆</i></div>`;
+  if (isAdmin()) return hero + `<p class="note">${t("caShowYes")}</p>${back}`; // an admin looking at the student view
+  if (me.state === "idle") setTimeout(loadCompMe, 0);
+  if (me.state === "error") return hero + `<div class="warn">${t("supportErr")}</div>`;
+  if (me.state !== "ok") return hero + skel();
+  if (!x) return hero + `<p class="note">${t(S.user.canLink ? "caLink" : "caNoTeam")}</p>`;
+  return `${hero}<div class="card team-card"><span class="ico comp-ico" aria-hidden="true">👥</span><div class="grow"><b dir="auto">${esc(x.team)}</b><span dir="auto" class="tm-members">${x.members.map((m) => esc(m) + (m === x.leader ? " ⭐" : "")).join(" · ")}</span></div></div>
+    <div class="my-res"><h2 style="margin:0">📊 ${t("myResTitle")}</h2><div class="tstats"><div class="tstat"><b>${["🥇", "🥈", "🥉"][x.place - 1] || nf.format(x.place)}</b><span>${t("caPlace").replace("{n}", nf.format(x.place)).replace("{m}", nf.format(x.teams))}</span></div><div class="tstat"><b dir="ltr">${nf.format(x.net)}<small>/${nf.format(x.net_max)}</small></b><span>${t("rankNet")}</span></div><div class="tstat"><b dir="ltr">${nf.format(x.points)}<small>/${nf.format(x.max)}</small></b><span>${t("rankTotal")}</span></div></div>${archiveScores(x)}</div>`;
 }
 function welcomeHtml(vis) {
   const glyph = (c) => (c.logo || CFG.LOGOS?.[c.id]) ? `<img src="${esc(c.logo || CFG.LOGOS[c.id])}" alt="">` : `<span class="wg" style="background:${c.color}">${esc(c.glyph || t(c.id).slice(0, 2))}</span>`;

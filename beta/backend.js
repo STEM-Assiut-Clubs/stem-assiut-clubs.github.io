@@ -52,12 +52,28 @@ function checkQuestions(list) {
   return out;
 }
 
+const PERMS = ["content", "quizzes", "results", "messages", "comp"];
+// What the form holds, as a row for the events or resources table. { error } = something is missing.
+function itemRow(kind, item) {
+  const title = clean(item.title, 120);
+  if (!title) return { error: "invalid_title" };
+  const row = { clubs: item.club.split("+"), title, grades: grades(item.grade) };
+  if (kind === "event") {
+    if (!item.date) return { error: "invalid_date" };
+    return { row: { ...row, event_date: item.date, event_time: clean(item.time, 20), place: clean(item.place, 120), note: clean(item.note, 500) } };
+  }
+  const url = clean(item.url, 1000);
+  if (!/^https:\/\/\S+$/i.test(url)) return { error: "invalid_url" };
+  return { row: { ...row, type: item.type, url, description: clean(item.description, 500), lo: clean(item.lo, 80), credit: clean(item.credit, 80), item_date: item.date || null } };
+}
+
 async function me() {
   const u = await user();
   if (!u) return { ok: false, error: "auth" };
-  const [p, r] = await Promise.all([
+  const [p, r, k] = await Promise.all([
     db.from("profiles").select("name, grade, kind, school, old_username").eq("id", u.id).maybeSingle(),
-    db.from("club_admins").select("club").eq("user_id", u.id)]);
+    db.from("club_admins").select("club").eq("user_id", u.id),
+    db.from("admin_perms").select("perms").eq("user_id", u.id).maybeSingle()]);
   if (p.error || r.error) return fail(p.error || r.error);
   if (!p.data) return { ok: false, error: "auth" }; // the account was deleted
   let grade = p.data.grade || "";
@@ -67,7 +83,9 @@ async function me() {
     if (!s.error) grade = wanted;
   }
   const clubs = r.data.map((x) => x.club);
-  const role = clubs.length ? { super: clubs.includes("all"), clubs: clubs.filter((c) => c !== "all") } : null;
+  // what this admin may do. The database checks it again on every action; here it only decides which buttons show
+  const perms = clubs.includes("all") ? PERMS : k.data?.perms || PERMS.filter((x) => x !== "comp");
+  const role = clubs.length ? { super: clubs.includes("all"), clubs: clubs.filter((c) => c !== "all"), perms } : null;
   return { ok: true, token: "session", username: p.data.old_username || u.email.split("@")[0], name: p.data.name || u.email.split("@")[0], role, mustChange: false,
     email: u.email, grade, kind: p.data.kind, school: p.data.school, canLink: p.data.kind === "student" && !p.data.old_username };
 }
@@ -131,12 +149,13 @@ const A = {
   },
 
   async content() {
-    const comp = { on: false, name: "STEM Challenge", closes: "", rounds: [], total: 3, form: "", roundMin: 0, run: {}, publish: false };
+    const comp = { on: false, name: "STEM Challenge" };
     if (!(await user())) return { ok: true, events: [], resources: [], quizzes: [], comp };
-    const [e, r, q] = await Promise.all([
+    const [e, r, q, c] = await Promise.all([
       db.from("events").select("id, clubs, title, event_date, event_time, place, note, grades"),
       db.from("resources").select("id, clubs, type, title, description, url, item_date, lo, credit, grades").order("created_at"),
-      db.rpc("quiz_list")]);
+      db.rpc("quiz_list"), db.rpc("comp_status")]);
+    if (c.data) Object.assign(comp, c.data);
     if (e.error || r.error) return fail(e.error || r.error);
     const base = (x) => ({ id: x.id, club: x.clubs.join("+"), title: x.title, grade: x.grades.join("+") });
     return { ok: true, comp, quizzes: q.error ? [] : q.data,
@@ -209,9 +228,59 @@ const A = {
     return error ? fail(error) : { ok: true };
   },
   async adminInbox() {
-    const { data, error } = await db.from("support_messages").select("id, message, reply, club, created_at, sender:profiles!support_messages_user_id_fkey(name, old_username, school)").order("created_at", { ascending: false }).limit(300);
+    const who = await me();
+    if (!who.ok) return who;
+    const can = (p) => who.role?.perms.includes(p);
+    const [m, q] = await Promise.all([
+      can("messages") ? db.from("support_messages").select("id, message, reply, club, created_at, sender:profiles!support_messages_user_id_fkey(name, old_username, school)").order("created_at", { ascending: false }).limit(300) : { data: [] },
+      can("content") ? db.rpc("share_list") : { data: [] }]);
+    if (m.error) return fail(m.error);
+    const mine = (x) => who.role.super || who.role.clubs.includes(x.club); // leaves out a message the admin sent themself to another club
+    return { ok: true, messages: m.data.filter(mine).map((x) => ({ id: x.id, username: x.sender?.old_username || x.sender?.school || "", name: x.sender?.name || "—", club: x.club, message: x.message, reply: x.reply, repliedBy: "", when: x.created_at })),
+      requests: (q.data || []).map((x) => ({ ...x, clubs: x.item.clubs.join("+"), item: { title: x.item.title, date: x.item.event_date || x.item.item_date || "", time: x.item.event_time || "", url: x.item.url || "" } })) };
+  },
+  // ---- sharing requests between clubs ----
+  async adminRequest({ kind, item, note }) {
+    const { row, error } = itemRow(kind, item);
+    if (error) return { ok: false, error };
+    const r = await db.rpc("share_ask", { p_kind: kind, p_item: row, p_note: clean(note, 300) });
+    return r.error ? fail(r.error) : { ok: true };
+  },
+  async adminDecide({ id, approve }) {
+    const { error } = await db.rpc("share_decide", { p_id: id, p_ok: !!approve });
+    return error ? fail(error) : { ok: true };
+  },
+  // ---- who opened each link ----
+  async trackOpen({ id }) {
+    const { error } = await db.rpc("track_open", { p_id: id });
+    return error ? fail(error) : { ok: true };
+  },
+  async adminOpenCounts() {
+    const { data, error } = await db.rpc("open_counts");
+    return error ? fail(error) : { ok: true, counts: data };
+  },
+  async adminOpens({ id }) {
+    const { data, error } = await db.rpc("open_list", { p_id: id });
+    return error ? fail(error) : { ok: true, ...data };
+  },
+  // ---- the competition archive ----
+  async compAdmin() {
+    const { data, error } = await db.rpc("comp_admin");
+    return error ? fail(error) : { ok: true, ...data };
+  },
+  async compSet({ on, name }) {
+    const { error } = await db.rpc("comp_set", { p_visible: on ?? null, p_name: name ?? null });
     if (error) return fail(error);
-    return { ok: true, requests: [], messages: data.map((m) => ({ id: m.id, username: m.sender?.old_username || m.sender?.school || "", name: m.sender?.name || "—", club: m.club, message: m.message, reply: m.reply, repliedBy: "", when: m.created_at })) };
+    const c = await db.rpc("comp_status");
+    return c.error ? fail(c.error) : { ok: true, comp: c.data };
+  },
+  async compImport({ teams }) {
+    const { data, error } = await db.rpc("comp_import", { p_rows: teams });
+    return error ? fail(error) : { ok: true, count: data };
+  },
+  async compMine() {
+    const { data, error } = await db.rpc("comp_mine");
+    return error ? fail(error) : { ok: true, team: data };
   },
   async adminReply({ id, reply }) {
     const u = await user();
@@ -220,17 +289,8 @@ const A = {
   },
 
   async adminSave({ kind, id, item }) {
-    const title = clean(item.title, 120);
-    if (!title) return { ok: false, error: "invalid_title" };
-    const row = { clubs: item.club.split("+"), title, grades: grades(item.grade) };
-    if (kind === "event") {
-      if (!item.date) return { ok: false, error: "invalid_date" };
-      Object.assign(row, { event_date: item.date, event_time: clean(item.time, 20), place: clean(item.place, 120), note: clean(item.note, 500) });
-    } else {
-      const url = clean(item.url, 1000);
-      if (!/^https:\/\/\S+$/i.test(url)) return { ok: false, error: "invalid_url" };
-      Object.assign(row, { type: item.type, url, description: clean(item.description, 500), lo: clean(item.lo, 80), credit: clean(item.credit, 80), item_date: item.date || null });
-    }
+    const { row, error } = itemRow(kind, item);
+    if (error) return { ok: false, error };
     const table = db.from(kind === "event" ? "events" : "resources");
     return changed(id ? await table.update(row).eq("id", id).select("id") : await table.insert(row).select("id"));
   },
@@ -281,8 +341,8 @@ const A = {
     const { data, error } = await db.rpc("admin_user_info", { p_email: username });
     return error ? fail(error) : { ok: true, ...data, team: null };
   },
-  async adminSetRole({ username, role }) {
-    const { error } = await db.rpc("admin_set_role", { p_email: username, p_role: role });
+  async adminSetRole({ username, role, perms }) {
+    const { error } = await db.rpc("admin_set_access", { p_email: username, p_role: role, p_perms: perms || [] });
     return error ? fail(error) : { ok: true };
   },
   async adminSetGrade({ username, grade }) {
