@@ -169,8 +169,9 @@ Object.assign(T.en, { fpVerifyTitle: "Enter the code", fpVerify: "Check the code
 Object.assign(T.ar, { fpVerifyTitle: "اكتب الكود", fpVerify: "تأكد من الكود", fpOkCode: "الكود صح ✓", fpNewTitle: "اختار كلمة سر جديدة" });
 Object.assign(T.ar, { viewerHint: "لو الصفحة فضلت فاضية، الموقع ده مش بيسمح يتفتح جوه تطبيقات تانية. اضغط «فتح في المتصفح»." });
 
-const VERSION = "beta 8";
+const VERSION = "beta 9";
 Object.assign(T.en, { permsTitle: "What can they do?", pm_content: "Files and events", pm_quizzes: "Make quizzes", pm_results: "Results and marking", pm_messages: "Messages", pm_comp: "See the competition", permsNone: "No permissions", err_need_perm: "Pick at least one permission, or remove the role.", err_need_club: "Pick at least one club for these permissions.", err_too_fast: "Too many waiting requests. Wait for the main admin to answer them.", err_bad_request: "This request can't be saved. Check the details.", noPerms: "The main admin hasn't given you any permission yet.",
+  omTitle: "Messages from the old app", omNote: "Only you see these. Choose the Support sheet of the old app, downloaded as CSV.", omPick: "Choose the old messages file (CSV)", omReplace: "Choose a newer file", omShow: "Show them", omHide: "Hide them", omDone: "{n} messages added ✓", omAsk: "Replace the {n} messages that are here now?", omEmpty: "This file has no messages.", omNoTable: "Run file 11 in Supabase first, then refresh.", omBad: "I couldn't find the message column. The columns in this file: {h}",
   caShow: "Show the competition to students", caShowYes: "Shown. Each student sees their own team's results only.", caShowNo: "Hidden. Only admins with permission can see it.", caRank: "Teams and results", caQuizzes: "Quizzes", caView: "View", caCopy: "Copy to a club", caCopied: "Pick the club, then save. The competition copy stays as it is.", caNoTeams: "No results yet. In the old app open Admin > Competition, press the download button, then choose that file here.", caImport: "Choose the results file (CSV)", caReplace: "Replace the results file", caImported: "{n} teams added ✓", caBad: "This isn't the results file from the old app.", caAsk: "Replace the {n} teams that are here now?", caNoteAdmin: "Phone numbers in the file are not saved.", caNoTeam: "We couldn't find a team for your account. Ask the main admin if you were in one.", caLink: "Move your old account first (Account page), so we can find your team.", caOver: "The competition is over. Thanks to every team 👏", caPlace: "Place {n} of {m}",
   gateLogin: "Sign in with your email to continue. STEM Assiut students: use your school email.", email: "Email", err_school_typo: "The school address looks wrong. It is @stemassiut.moe.edu.eg, or type only the part before the @.", newTitle: "The app is new. Make one account and use it from now on.", newNote: "The old username and password don't work here. You make the account once, then sign in with your email.", regEmailNote: "STEM Assiut students: your school email, or just the part before the @. Everyone else: your full email. We'll send a code to it once.",
   newPassword8: "New password (8 characters or more)", accountNote: "Only you and your club's admins can see your results.", cfTitle: "Confirm your email", cfResent: "A new code is on its way.", studentAt: "Student at {s}", visitor: "Visitor", visitors: "Visitors", lkAdmin: "Link old account", oldTab: "Old admins", oldNote: "Who was an admin in the old app, and of which club. When they make their new account, find them under their grade and press Change role.", err_upload_setup: "Uploading is not set up yet. Paste a Drive link for now.", lkAdminAsk: "Make sure the old account is really theirs, because its admin role moves too.\nOld username for:", lkAdminDone: "Linked ✓", err_link_not_found: "No old account with that username.", err_link_no_confirmed_student: "Only for students with a confirmed school email.", err_is_super: "Take away the main admin role first.", delNote: "Your account, quiz results and messages are deleted for good.", confirmDelete: "Delete this account with its results and messages?", searchUsers: "Search by name or email",
@@ -180,6 +181,7 @@ Object.assign(T.en, { permsTitle: "What can they do?", pm_content: "Files and ev
   err_bad_code: "That code is wrong or has expired.", err_bad_old_password: "The current password is wrong.", err_beta: "This part isn't in the trial version yet.", err_server_error: "Something went wrong. Try again.",
   err_link_bad_credentials: "Wrong old username or password.", err_link_locked: "Too many wrong tries. Wait 10 minutes.", err_link_already_used: "That old account was already moved.", err_link_already_linked: "Your account is already linked to an old one.", err_link_school_email_only: "Sign in with your school email first." });
 Object.assign(T.ar, { permsTitle: "يقدر يعمل إيه؟", pm_content: "الملفات والمواعيد", pm_quizzes: "عمل الكويزات", pm_results: "النتايج والتصحيح", pm_messages: "الرسايل", pm_comp: "يشوف المسابقة", permsNone: "من غير صلاحيات", err_need_perm: "اختار صلاحية واحدة على الأقل، أو شيل الدور خالص.", err_need_club: "اختار نادي واحد على الأقل للصلاحيات دي.", err_too_fast: "فيه طلبات كتير مستنية. استنى الأدمن الرئيسي يرد عليها.", err_bad_request: "الطلب ده مينفعش يتحفظ. راجع البيانات.", noPerms: "الأدمن الرئيسي لسه ماداكش أي صلاحية.",
+  omTitle: "رسايل التطبيق القديم", omNote: "محدش بيشوفها غيرك. اختار شيت الرسايل من التطبيق القديم بعد ما تنزله CSV.", omPick: "اختار ملف الرسايل القديمة (CSV)", omReplace: "اختار ملف أحدث", omShow: "اعرضهم", omHide: "اخفيهم", omDone: "اتضافت {n} رسالة ✓", omAsk: "تبدّل الـ {n} رسالة الموجودين دلوقتي؟", omEmpty: "الملف ده مفيهوش رسايل.", omNoTable: "شغّل ملف 11 في Supabase الأول، وبعدين اعمل تحديث.", omBad: "مش لاقي عمود الرسالة. الأعمدة اللي في الملف: {h}",
   caShow: "إظهار المسابقة للطلاب", caShowYes: "ظاهرة. كل طالب بيشوف نتايج فريقه بس.", caShowNo: "مخفية. بيشوفها الأدمن اللي معاه صلاحية بس.", caRank: "الفرق والنتايج", caQuizzes: "الكويزات", caView: "عرض", caCopy: "انسخه لنادي", caCopied: "اختار النادي وبعدها احفظ. نسخة المسابقة هتفضل زي ما هي.", caNoTeams: "لسه مفيش نتايج. افتح التطبيق القديم، ومن الإدارة ← المسابقة دوس على زرار التنزيل، وبعدها اختار الملف هنا.", caImport: "اختار ملف النتايج (CSV)", caReplace: "غيّر ملف النتايج", caImported: "اتضاف {n} فريق ✓", caBad: "ده مش ملف النتايج بتاع التطبيق القديم.", caAsk: "تبدّل الـ {n} فريق الموجودين دلوقتي؟", caNoteAdmin: "أرقام التليفونات اللي في الملف مش بتتحفظ.", caNoTeam: "مالقيناش فريق لحسابك. لو كنت في فريق، كلّم الأدمن الرئيسي.", caLink: "انقل حسابك القديم الأول (من صفحة حسابي) عشان نعرف فريقك.", caOver: "المسابقة خلصت. شكرًا لكل الفرق 👏", caPlace: "المركز {n} من {m}",
   gateLogin: "سجّل دخولك بالإيميل عشان تكمل. طلاب ستيم أسيوط: بإيميل المدرسة.", email: "الإيميل", err_school_typo: "إيميل المدرسة فيه غلطة. الصح @stemassiut.moe.edu.eg، أو اكتب الجزء اللي قبل الـ @ بس.", newTitle: "التطبيق اتجدّد. اعمل حساب واحد، وهو ده اللي هتستخدمه على طول.", newNote: "اسم المستخدم وكلمة السر القدام مش شغالين هنا. بتعمل الحساب مرة واحدة، وبعدها بتدخل بإيميلك.", regEmailNote: "طلاب ستيم أسيوط: إيميل المدرسة، أو الجزء اللي قبل الـ @ بس. غير كده: إيميلك كامل. هنبعتلك عليه كود مرة واحدة.",
   newPassword8: "كلمة سر جديدة (8 حروف أو أكتر)", accountNote: "نتايجك محدش يشوفها غيرك وأدمن النادي.", cfTitle: "أكّد إيميلك", cfResent: "بعتنا كود جديد.", studentAt: "طالب في {s}", visitor: "زائر", visitors: "الزوار", lkAdmin: "ربط حساب قديم", oldTab: "الأدمن القدامى", oldNote: "اللي كانوا أدمن في التطبيق القديم، وأنهي نادي. لما يعملوا حسابهم الجديد، هتلاقيهم في صفهم، ودوس تغيير الصلاحية.", err_upload_setup: "رفع الملفات لسه ماتجهّزش. حط لينك Drive دلوقتي.", lkAdminAsk: "اتأكد إن الحساب القديم بتاعه فعلًا، لأن صلاحيات الأدمن بتتنقل معاه.\nاسم المستخدم القديم لـ:", lkAdminDone: "اتربط ✓", err_link_not_found: "مفيش حساب قديم بالاسم ده.", err_link_no_confirmed_student: "لطلاب المدرسة اللي أكدوا إيميلهم بس.", err_is_super: "شيل صلاحية الأدمن الرئيسي الأول.", delNote: "حسابك ونتايجك ورسايلك هيتمسحوا نهائي.", confirmDelete: "تمسح الحساب ده بنتايجه ورسايله؟", searchUsers: "ابحث بالاسم أو الإيميل",
@@ -1939,7 +1941,48 @@ function admInbox() {
   const chips = keys.length > 2 ? `<div class="chips" role="group">${keys.map((k) => `<button class="chip${f === k ? " on" : ""}" data-adm="inbox-f" data-v="${esc(k)}">${esc(label(k))}${open(k) ? ` <b>${open(k)}</b>` : ""}</button>`).join("")}</div>` : "";
   const note = isSuper() ? `<p class="note" style="text-align:start;padding:0">${t("msgsSuperNote")}</p>` : `<p class="note" style="text-align:start;padding:0">${t("msgsClubNote")}</p>`;
   const list = I.list.filter((m) => f === "all" || (m.club || "") === f).sort((a, b) => (!!a.reply - !!b.reply) || (a.when < b.when ? 1 : -1));
-  return note + chips + (list.map(admMsgTile).join("") || `<p class="note">${t("noMsgs")}</p>`);
+  return note + chips + (list.map(admMsgTile).join("") || `<p class="note">${t("noMsgs")}</p>`) + oldMsgsHtml();
+}
+// The Support sheet of the old app, kept for the main admin to read. Columns are found by their names.
+const OLD_COLS = {
+  message: ["message", "msg", "text", "question", "الرسالة", "الرساله", "رسالة"], reply: ["reply", "answer", "response", "adminreply", "الرد", "رد"],
+  name: ["name", "fullname", "studentname", "student", "الاسم", "اسم"], username: ["username", "user", "account", "اسمالمستخدم"],
+  club: ["club", "clubs", "clubid", "النادي"], sent: ["timestamp", "date", "time", "when", "createdat", "created", "sentat", "sent", "التاريخ"],
+};
+function oldMsgRows(text) {
+  const rows = csvRows(text), head = (rows[0] || []).map((h) => h.toLowerCase().replace(/[^a-z\u0600-\u06FF]/g, "")), at = {};
+  for (const k in OLD_COLS) at[k] = OLD_COLS[k].map((n) => head.indexOf(n)).find((i) => i >= 0) ?? -1;
+  if (at.message < 0) return { head: (rows[0] || []).join(" , ").slice(0, 200) };
+  return { list: rows.slice(1).map((x) => Object.fromEntries(Object.keys(at).map((k) => [k, at[k] < 0 ? "" : String(x[at[k]] ?? "").trim()]))).filter((m) => m.message) };
+}
+async function oldMsgsLoad() {
+  const A = S.adm; A.oldM = { state: "loading", list: [] };
+  try { const r = await api("oldMessages"); A.oldM = r.ok ? { state: "ok", list: r.list } : { state: "error", list: [] }; } catch { A.oldM.state = "error"; }
+  render(true);
+}
+async function oldMsgsImport(file) {
+  if (!file) return;
+  const A = S.adm; A.oldErr = "";
+  try {
+    const f = oldMsgRows(await file.text()), had = A.oldM?.list.length || 0;
+    if (!f.list) { A.oldErr = t("omBad").replace("{h}", f.head); render(true); return; }
+    if (!f.list.length) { A.oldErr = t("omEmpty"); render(true); return; }
+    if (had && !confirm(t("omAsk").replace("{n}", had))) return;
+    const r = await api("oldMessagesImport", { list: f.list });
+    if (r.ok) { toast(t("omDone").replace("{n}", r.count), 3000); S.open.oldmsgs = true; oldMsgsLoad(); }
+    else if (r.error === "auth") signOut();
+    else toast(admErr(r), 3000);
+  } catch { toast(t("err_generic"), 3000); }
+}
+function oldMsgsHtml() {
+  if (!isSuper()) return "";
+  const M = S.adm.oldM; if (!M) { setTimeout(oldMsgsLoad, 0); return ""; }
+  if (M.state === "loading") return "";
+  const tile = (m) => { const d = /^\d{4}-\d\d-\d\dT/.test(m.sent) ? shortDate(new Date(m.sent)) : m.sent;
+    return `<div class="lo" style="padding:14px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b dir="auto" style="font-size:14px">${esc(m.name || m.username || "—")}</b>${m.username && m.name ? `<span dir="ltr" style="font-size:12px;color:var(--muted)">@${esc(m.username)}</span>` : ""}${m.club ? `<span class="badge">${esc(clubInfo(m.club) ? clubName(m.club) : m.club)}</span>` : ""}<bdi style="font-size:12px;color:var(--muted)">${esc(d)}</bdi></div><div dir="auto" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px">${esc(m.message)}</div>${m.reply ? `<div dir="auto" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;border-inline-start:3px solid var(--muted);padding-inline-start:10px">${esc(m.reply)}</div>` : ""}</div>`; };
+  const open = !!S.open.oldmsgs, n = M.list.length;
+  return `<h2>🗂️ ${t("omTitle")}${n ? ` (${n})` : ""}</h2>${M.state === "error" ? `<div class="warn">${t("omNoTable")}</div>` : `${n ? `<button class="btn ghost" data-lo="oldmsgs" data-open="${open ? "1" : "0"}" aria-expanded="${open}" style="margin:0 0 8px">${t(open ? "omHide" : "omShow")}</button>${open ? M.list.map(tile).join("") : ""}` : `<p class="note" style="text-align:start;padding:0">${t("omNote")}</p>`}
+  ${S.adm.oldErr ? `<div class="warn" role="alert" dir="auto">${esc(S.adm.oldErr)}</div>` : ""}<label class="btn ghost filebtn" for="oldm-file" style="margin:8px 0">📄 ${t(n ? "omReplace" : "omPick")}</label><input id="oldm-file" class="vh" type="file" accept=".csv,text/csv" data-oldm-file>`}`;
 }
 async function openUser(username) {
   const A = S.adm;
@@ -2400,6 +2443,7 @@ document.addEventListener("change", async (e) => {
       if (g === "all" || cur.includes("all") || A.form.grades[0] === "all") render(true);
     } else A.form.grades = cur.filter((x) => x !== g);
   } else if (d.af === "type" && A.form) { A.form.type = el.value; render(true); }
+  else if (el.hasAttribute?.("data-oldm-file")) { const f = el.files && el.files[0]; el.value = ""; oldMsgsImport(f); }
   else if (el.hasAttribute?.("data-arch-file")) { const f = el.files && el.files[0]; el.value = ""; archiveImport(f); }
   else if (el.hasAttribute?.("data-af-file")) admUpload(el.files && el.files[0]);
   else if (d.aperm && A.roleEdit) A.roleEdit.perms = PERMS.filter((p) => (p === d.aperm ? el.checked : A.roleEdit.perms.includes(p)));

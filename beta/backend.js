@@ -269,6 +269,14 @@ const A = {
     const c = await db.rpc("comp_status");
     return c.error ? fail(c.error) : { ok: true, comp: c.data };
   },
+  async oldMessages() {
+    const { data, error } = await db.rpc("old_messages_list");
+    return error ? fail(error) : { ok: true, list: data };
+  },
+  async oldMessagesImport({ list }) {
+    const { data, error } = await db.rpc("old_messages_import", { p_rows: list });
+    return error ? fail(error) : { ok: true, count: data };
+  },
   async compImport({ teams }) {
     const { data, error } = await db.rpc("comp_import", { p_rows: teams });
     return error ? fail(error) : { ok: true, count: data };
